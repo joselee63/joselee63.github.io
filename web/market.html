@@ -774,6 +774,7 @@ $("cal").innerHTML = D.cal.map(c => `<li><span class="d">${c.d}</span><span>${es
 
 renderFlow();
 renderHM();
+window.addEventListener("themechange", () => renderHM());      // 화면 밝기를 바꾸면 히트맵 칸 색(빨강 · 파랑 농도)을 새 색으로
 
 /* ---------- 뉴스 (news.json: 텔레그램 속보의 기사 제목·원문 링크 + 언론사 RSS) ---------- */
 let NW = null;

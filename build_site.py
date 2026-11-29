@@ -1188,8 +1188,18 @@ FLAG_SVG = {
 }
 
 
+# 화면 밝기 전환 (오른쪽 위, 시장 전환 옆) — 동작 · 색은 web/_theme.html (모든 페이지 </head> 앞에 넣음, 기본 다크)
+THEME_BTN = ('<div class="thm" role="group" aria-label="화면 밝기">'
+             '<button type="button" data-t="light" title="라이트 모드" aria-label="라이트 모드">'
+             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="8" cy="8" r="2.9"/>'
+             '<path d="M8 1.3v1.4M8 13.3v1.4M1.3 8h1.4M13.3 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M3.3 12.7l1-1M11.7 4.3l1-1"/></svg></button>'
+             '<button type="button" data-t="dark" title="다크 모드" aria-label="다크 모드">'
+             '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">'
+             '<path d="M13.4 9.7A5.7 5.7 0 0 1 6.3 2.6a5.7 5.7 0 1 0 7.1 7.1z"/></svg></button></div>')
+
+
 def render_page(src, page):
-    """web/ 의 페이지 원본 → 시장별 페이지 (제목 · 국기 · 시장 전환 · 시장 설정 window.MKT)"""
+    """web/ 의 페이지 원본 → 시장별 페이지 (제목 · 국기 · 시장 전환 · 화면 밝기 · 시장 설정 window.MKT)"""
     cfg = {k: MK[k] for k in ("title", "index_name", "index_label", "price_dec", "cap_unit", "amt_unit",
                               "currency", "cash0", "buy_fee", "sell_fee", "tax", "schedule", "source")}
     cfg["vol_ref"] = MK.get("vol_ref")
@@ -1209,7 +1219,9 @@ def render_page(src, page):
     out = (src.replace("한국 증시 섹터 차트", MK["title"])
               .replace("<!--MKT-->", "<script>window.MKT = " + json.dumps(cfg, ensure_ascii=False) + ";</script>")
               .replace("<!--FLAG-->", FLAG_SVG[MARKET])
-              .replace("<!--SWITCH-->", '<nav class="mkt" aria-label="시장 선택">' + "".join(links) + "</nav>"))
+              .replace("<!--SWITCH-->", '<nav class="mkt" aria-label="시장 선택">' + "".join(links) + "</nav>" + THEME_BTN))
+    with open(os.path.join(WEB_DIR, "_theme.html"), encoding="utf-8") as f:
+        out = out.replace("</head>", f.read() + "</head>", 1)
     for a, b in MK.get("replace", {}).items():
         out = out.replace(a, b)
     if MARKET != "kr":                                    # 시황판·브리핑·수급 등은 한국 데이터만 있음

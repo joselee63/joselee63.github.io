@@ -1,0 +1,103 @@
+<!-- 화면 밝기 (다크 · 라이트) — build_site.py 가 모든 페이지의 </head> 바로 앞에 넣는다 (이 파일 자체는 사이트에 올리지 않음).
+     기본 = 다크. 고른 값은 이 브라우저 localStorage 'theme' 에 저장 (사이트 전체 · 한국/미국/코인 공통).
+     방식: 페이지 CSS 의 @media (prefers-color-scheme: dark|light) 규칙을 고른 값에 맞춰 켜고 끈다 → 페이지마다 색을 따로 고칠 필요 없음.
+     스크립트가 페이지 <style> 들 뒤 · 본문 앞에서 돌아 처음 그릴 때부터 고른 색으로 나온다 (번쩍임 없음). -->
+<style>
+.thm{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);flex:none}
+.top .thm{margin-left:6px}
+.thm button{display:inline-flex;align-items:center;justify-content:center;width:30px;height:26px;padding:0;border:0;border-radius:999px;
+  background:transparent;color:var(--hd-mu,rgba(245,245,247,.62));cursor:pointer;transition:background .15s,color .15s}
+.thm svg{width:15px;height:15px;flex:none}
+@media (hover:hover){ .thm button:not(.on):hover{color:var(--hd-fg,#f5f5f7);background:rgba(255,255,255,.08)} }
+.thm button.on{background:rgba(255,255,255,.94);color:#1d1d1f}
+</style>
+<script>
+(function(){
+  var KEY = "theme", DEF = "dark";
+  var RX = /\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/i;
+  function saved(){ try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : DEF; } catch (e) { return DEF; } }
+  var mode = saved();
+  var orig = typeof WeakMap === "function" ? new WeakMap() : null;      // @media 규칙 → 원래 조건 글
+
+  function fix(rules, dark){
+    for (var i = 0; i < rules.length; i++){
+      var r = rules[i];
+      if (r.media && r.cssRules){                                        // @media (iframe 안 규칙도 되게 instanceof 대신 모양으로 판단)
+        var t = orig && orig.has(r) ? orig.get(r) : r.media.mediaText, m = RX.exec(t);
+        if (m){
+          if (orig && !orig.has(r)) orig.set(r, t);
+          var on = (m[1].toLowerCase() === "dark") === dark;
+          var rest = t.replace(RX, "").replace(/^\s*and\s+/i, "").replace(/\s+and\s*$/i, "").trim();
+          r.media.mediaText = on ? (rest || "all") : "not all";
+        }
+        fix(r.cssRules, dark);
+      } else if (r.cssRules) fix(r.cssRules, dark);                      // @supports 등 안쪽
+    }
+  }
+  function applyDoc(doc){
+    var ss = doc.styleSheets, dark = mode === "dark";
+    for (var i = 0; i < ss.length; i++){
+      var rules; try { rules = ss[i].cssRules; } catch (e) { continue; }   // 다른 사이트 CSS(글꼴)는 못 읽음 → 건너뜀
+      if (rules) fix(rules, dark);
+    }
+    var de = doc.documentElement;
+    if (de){ de.setAttribute("data-theme", mode); de.style.colorScheme = mode; }
+  }
+  function applyAll(){
+    applyDoc(document);
+    var fs = document.getElementsByTagName("iframe");                    // 같은 사이트 iframe (Daily briefing 리포트)
+    for (var i = 0; i < fs.length; i++){ try { var d = fs[i].contentDocument; if (d && d.documentElement) applyDoc(d); } catch (e) {} }
+    sync();
+  }
+  function sync(){
+    var bs = document.querySelectorAll(".thm button");
+    for (var i = 0; i < bs.length; i++){
+      var on = bs[i].getAttribute("data-t") === mode;
+      bs[i].classList.toggle("on", on); bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  // 페이지 스크립트가 matchMedia("(prefers-color-scheme: dark)") 로 색을 고르거나 바뀔 때 다시 그리는 경우 → 고른 값을 따르게
+  var mqls = [], nativeMM = window.matchMedia;
+  if (nativeMM) window.matchMedia = function(q){
+    var m = RX.exec(String(q));
+    if (!m) return nativeMM.call(window, q);
+    var want = m[1].toLowerCase(), ls = [];
+    var mql = {media: String(q), onchange: null, _ls: ls,
+      addEventListener: function(t, f){ if (t === "change" && typeof f === "function") ls.push(f); },
+      removeEventListener: function(t, f){ var k = ls.indexOf(f); if (k >= 0) ls.splice(k, 1); },
+      addListener: function(f){ if (typeof f === "function") ls.push(f); },
+      removeListener: function(f){ var k = ls.indexOf(f); if (k >= 0) ls.splice(k, 1); },
+      dispatchEvent: function(){ return true; }};
+    Object.defineProperty(mql, "matches", {get: function(){ return mode === want; }});
+    mqls.push(mql);
+    return mql;
+  };
+  function fire(){
+    mqls.forEach(function(q){
+      var ev = {matches: q.matches, media: q.media};
+      q._ls.slice().forEach(function(f){ try { f.call(q, ev); } catch (e) {} });
+      if (typeof q.onchange === "function") try { q.onchange(ev); } catch (e) {}
+    });
+    try { window.dispatchEvent(new Event("themechange")); } catch (e) {}
+    try { window.dispatchEvent(new Event("resize")); } catch (e) {}      // 캔버스 차트는 대부분 resize 때 CSS 색을 다시 읽어 그림
+  }
+  function set(m){
+    if (m !== "dark" && m !== "light") return;
+    mode = m;
+    try { localStorage.setItem(KEY, m); } catch (e) {}
+    applyAll(); fire();
+  }
+
+  applyDoc(document);                                                    // 지금까지 읽힌 <style> 에 바로 적용
+  document.addEventListener("DOMContentLoaded", function(){ applyAll(); });   // 늦게 붙은 <style> · 버튼 상태
+  document.addEventListener("click", function(e){
+    var b = e.target && e.target.closest ? e.target.closest(".thm button") : null;
+    if (b) { e.preventDefault(); set(b.getAttribute("data-t")); }
+  });
+  window.addEventListener("storage", function(e){                        // 다른 탭에서 바꾸면 여기도
+    if (e.key === KEY){ var m = saved(); if (m !== mode){ mode = m; applyAll(); fire(); } }
+  });
+  window.__theme = {get: function(){ return mode; }, set: set, applyDoc: applyDoc};
+})();
+</script>

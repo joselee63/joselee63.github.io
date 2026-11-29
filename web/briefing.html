@@ -349,6 +349,7 @@ iframe{display:block;width:100%;border:0;min-height:70vh;background:transparent}
     var src = "briefing/" + it[kind] + "?v=" + (it.v || "");
     $("open").href = src;
     msg.style.display = "block"; msg.textContent = "불러오는 중…";
+    fr.style.visibility = "hidden";                      // 고른 화면 밝기를 입힌 뒤 보여 줌 (load 에서)
     fr.src = src;
     document.title = KN[kind] + " " + date + " · Daily briefing";
     var h = "#" + date + "/" + kind;
@@ -362,6 +363,8 @@ iframe{display:block;width:100%;border:0;min-height:70vh;background:transparent}
     msg.style.display = "none";
     try {
       var doc = fr.contentDocument, fit = function(){ fr.style.height = doc.documentElement.scrollHeight + "px"; };
+      try { if (window.__theme) window.__theme.applyDoc(doc); } catch (e) {}   // 리포트 파일엔 전환 버튼이 없어 바깥에서 다크 · 라이트를 입힘
+      fr.style.visibility = "";
       fit();
       if (ro) ro.disconnect();
       if (window.ResizeObserver){ ro = new ResizeObserver(fit); ro.observe(doc.body); }
@@ -375,7 +378,7 @@ iframe{display:block;width:100%;border:0;min-height:70vh;background:transparent}
           });
         } else a.target = "_blank";
       });
-    } catch (e) { fr.style.height = "80vh"; }
+    } catch (e) { fr.style.height = "80vh"; fr.style.visibility = ""; }
   });
 
   function fromHash(){
