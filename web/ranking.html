@@ -137,6 +137,26 @@ h3{font-size:14.5px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
 @media (hover:hover){ .fb:not(.on):hover{background:var(--pill-hover);color:var(--fg)} }
 .fb.on{background:var(--pill-on);color:var(--pill-on-fg)}
 .fb .n{font-size:11.5px;opacity:.7;margin-left:3px;font-weight:600}
+/* 새로고침 */
+.lt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rf{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.rfb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:980px;padding:6px 13px 6px 11px;font-size:13px;font-weight:700;cursor:pointer}
+.rfb svg{width:14px;height:14px;flex:none}
+@media (hover:hover){ .rfb:not(:disabled):hover{background:var(--pill-hover)} }
+.rfb:disabled{cursor:wait;color:var(--muted)}
+.rfb.spin svg{animation:rfspin 1s linear infinite}
+@keyframes rfspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){ .rfb.spin svg{animation:none} }
+.rfm{font-size:12.5px;color:var(--muted)} .rfm b{color:var(--fg)} .rfm a{color:var(--fg)}
+.rfm.ok{color:var(--ok);font-weight:650} .rfm.bad{color:var(--warn);font-weight:650}
+/* 새로 모으기 설정 (주소 끝 #setup 으로만 열림) */
+.setup ol{margin:0 0 12px;padding-left:20px;display:grid;gap:5px;font-size:13.5px;line-height:1.55}
+.setup ol a{color:var(--fg);font-weight:700}
+.tkrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tkrow input{flex:1 1 260px;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 11px;font-size:13.5px}
+.tkrow button{border:0;border-radius:980px;padding:8px 15px;font-size:13px;font-weight:700;cursor:pointer;background:var(--soft);color:var(--fg)}
+.tkrow button.pri{background:var(--pill-on);color:var(--pill-on-fg)}
+#tkMsg{font-size:12.5px;margin:8px 0 0;min-height:1em}
 /* 'i' 설명 말풍선 — 마우스를 올리거나 누르면 보임 */
 .ii{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font-size:10.5px;font-weight:700;font-style:italic;cursor:help;flex:none;letter-spacing:0}
 .ii::after{content:attr(data-tip);display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(320px,80vw);white-space:pre-line;
@@ -285,9 +305,33 @@ ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
 
 <div class="wrap">
   <div class="bar1">
-    <div class="asof" id="asof">불러오는 중…</div>
+    <div class="lt">
+      <div class="asof" id="asof">불러오는 중…</div>
+      <div class="rf">
+        <button type="button" class="rfb" id="rfb"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 8a5.6 5.6 0 1 1-1.7-4"/><path d="M12.4 1.6v2.8H9.6"/></svg><span>새로고침</span></button>
+        <span class="ii" tabindex="0" id="rfTip" data-tip="">i</span>
+        <span class="rfm" id="rfm" aria-live="polite"></span>
+      </div>
+    </div>
     <div class="fbar" id="fbar"></div>
   </div>
+
+  <section class="card setup" id="setup" hidden>
+    <h2>새로 모으기 설정 <span class="sub" id="tkState"></span>
+      <span class="ii" tabindex="0" data-tip="새로고침 버튼으로 GitHub 의 뉴스 모으기 작업을 바로 돌리려면, 이 저장소의 작업(Actions)만 돌릴 수 있는 GitHub 토큰이 필요합니다.&#10;토큰은 이 기기 · 이 브라우저 안에만 저장되고 GitHub 말고는 어디에도 보내지 않습니다. 휴대폰 · PC 마다 한 번씩 넣어야 합니다.&#10;토큰이 없으면 새로고침은 '사이트에 새 데이터가 올라왔나'만 확인합니다.">i</span></h2>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=ranking-refresh&amp;target_name=joselee63&amp;description=ranking.html%20refresh%20button&amp;expires_in=365&amp;actions=write" target="_blank" rel="noopener">GitHub 토큰 만들기</a> 화면을 엽니다 (GitHub 로그인 필요).</li>
+      <li>Repository access → <b>Only select repositories</b> → <b>joselee63.github.io</b> 하나만 고릅니다.</li>
+      <li>Permissions → Repository permissions → <b>Actions</b> 를 <b>Read and write</b> 로 (다른 권한은 그대로 둡니다).</li>
+      <li><b>Generate token</b> → 나온 토큰(github_pat_…)을 복사해 아래에 붙여 넣고 저장합니다.</li>
+    </ol>
+    <div class="tkrow">
+      <input type="password" id="tk" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub 토큰">
+      <button type="button" class="pri" id="tkSave">저장</button>
+      <button type="button" id="tkDel">이 기기에서 지우기</button>
+    </div>
+    <p class="mu" id="tkMsg"></p>
+  </section>
 
   <section class="card">
     <h2>지금 큰 이슈 <span class="sub" id="issSub"></span>
@@ -361,7 +405,7 @@ function renderTop() {
   $("asof").innerHTML = `<span>기준 <b>${esc(R.built.slice(5).replace("-", "/"))}</b> (${ago(R.built)})</span>` +
     (m > 300 ? `<span class="stale">· 갱신이 늦어지고 있어요</span>` : "") +
     `<span>· 최근 24시간 경제 기사 <b>${(s.n24 || 0).toLocaleString()}</b>건 · 매체 <b>${s.media || 0}</b>곳</span>` +
-    `<span class="ii" tabindex="0" data-tip="언론사 · 코인 매체 RSS ${s.feeds || ""}개를 하루 여러 번 모읍니다(평일 낮엔 약 30분마다, 밤 · 주말엔 몇 시간마다).&#10;제목에 주식 · 미국주식 · 코인 · 경제 일반 단어나 종목 · 코인 이름이 있는 기사만 셉니다.">i</span>`;
+    `<span class="ii" tabindex="0" data-tip="언론사 · 코인 매체 RSS ${s.feeds || ""}개를 하루 여러 번 모읍니다.&#10;예약 시각(한국 시간): 평일 ${SCHED.wk.join(" · ")} / 토 ${SCHED.sat.join(" · ")} / 일 ${SCHED.sun.join(" · ")}. GitHub 사정으로 늦게 돌 때가 많습니다.&#10;제목에 주식 · 미국주식 · 코인 · 경제 일반 단어나 종목 · 코인 이름이 있는 기사만 셉니다.">i</span>`;
   const c24 = s.cat24 || {};
   $("fbar").innerHTML = [["all", "전체", s.n24]].concat(CATS.map(c => [c, c, c24[c]]))
     .map(([k, l, n]) => `<button type="button" class="fb${ST.f === k ? " on" : ""}" data-f="${esc(k)}">${esc(l)}<span class="n">${n == null ? "" : n}</span></button>`).join("");
@@ -441,20 +485,172 @@ document.addEventListener("click", e => {
   if (e.target.closest("#issMore")) { ST.nIss += 15; renderIssues(); }
 });
 
+/* 사이트의 rank.json 을 다시 읽음 → "new"(바뀜) / "same" / "err" */
+let lastChk = 0;
 async function load(first) {
+  lastChk = Date.now();
   try {
     const r = await fetch("rank.json?t=" + Date.now(), {cache: "no-store"});
     if (!r.ok) throw new Error(r.status);
     const j = await r.json();
-    if (!first && R && j.built === R.built) { renderTop(); return; }
+    if (!first && R && j.built === R.built) { renderTop(); return "same"; }
     R = j;
     renderAll();
+    return "new";
   } catch (err) {
     if (first) $("asof").textContent = "랭킹 데이터를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.";
+    return "err";
   }
 }
+
+/* ---------- 새로고침 버튼 ----------
+   · 토큰 없음(방문자): 사이트에 새 rank.json 이 올라왔는지 바로 확인
+   · 토큰 있음(주인, ranking.html#setup 에서 넣음): GitHub 워크플로 news.yml 을 바로 돌리고 → 끝나 사이트에 올라올 때까지 기다렸다 바꿈
+   토큰은 이 브라우저 localStorage 에만 두고 api.github.com 말고는 보내지 않음. */
+const GH = {api: "https://api.github.com/repos/joselee63/joselee63.github.io/actions/workflows/news.yml", ref: "main"};
+// news.yml 의 cron 시각(한국 시간) — news.yml 을 바꾸면 여기도 같이 바꿈
+const SCHED = {wk: ["07:10", "08:50", "11:40", "13:40", "15:50", "19:55", "22:10", "23:50"], sat: ["07:10", "10:20", "14:20", "19:20", "23:20"], sun: ["10:20", "14:20", "19:20", "23:20"]};
+const TKK = "rank_refresh_token";
+const tkGet = () => { try { return localStorage.getItem(TKK) || ""; } catch (e) { return ""; } };
+const tkSet = v => { try { if (v) localStorage.setItem(TKK, v); else localStorage.removeItem(TKK); return true; } catch (e) { return false; } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const gh = (path, opt = {}) => fetch(GH.api + path, Object.assign({cache: "no-store"}, opt, {headers: Object.assign(
+  {"Accept": "application/vnd.github+json", "Authorization": "Bearer " + tkGet(), "X-GitHub-Api-Version": "2022-11-28"}, opt.headers || {})}));
+async function runsNow() {
+  const r = await gh("/runs?per_page=6");
+  if (r.status === 401) throw new Error("tok");
+  if (!r.ok) throw new Error("api");
+  return (await r.json()).workflow_runs || [];
+}
+
+function nextRun() {                       // 다음 예약 시각 (한국 시간)
+  const now = Date.now() + 9 * 3600e3;      // 한국 시각을 UTC 칸에 담아 계산
+  for (let d = 0; d < 3; d++) {
+    const t = new Date(now + d * 86400e3), wd = t.getUTCDay();
+    for (const hm of wd === 0 ? SCHED.sun : wd === 6 ? SCHED.sat : SCHED.wk) {
+      const [h, m] = hm.split(":").map(Number);
+      if (Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate(), h, m) > now) return ["", "내일 ", "모레 "][d] + hm;
+    }
+  }
+  return "";
+}
+
+let busy = false;
+function rfMsg(html, cls) { $("rfm").innerHTML = html; $("rfm").className = "rfm" + (cls ? " " + cls : ""); }
+function rfBusy(on, label) {
+  busy = on;
+  $("rfb").disabled = on; $("rfb").classList.toggle("spin", on);
+  $("rfb").querySelector("span").textContent = label || "새로고침";
+}
+function rfTip() {
+  $("rfTip").dataset.tip = tkGet()
+    ? "누르면 지금 바로 언론사 RSS 를 새로 모아 사이트에 올리고 화면을 바꿉니다 (보통 2~4분).\n이 기기에 저장한 GitHub 토큰을 씁니다. 방금(5분 안) 모았으면 새로 돌리지 않고 그 결과를 기다립니다."
+    : "누르면 사이트에 새 데이터가 올라왔는지 바로 확인합니다. 페이지를 열어 두면 5분마다 저절로도 확인합니다.\n새 뉴스 모으기는 예약 시각에 돕니다 (위 '기준' 옆 i 참고).";
+}
+
+async function onRefresh() {
+  if (busy) return;
+  if (!tkGet()) {
+    rfBusy(true, "확인 중…");
+    const s = await load(false);
+    rfBusy(false);
+    const nx = nextRun();
+    if (s === "new") rfMsg("새 데이터로 바꿨어요", "ok");
+    else if (s === "same") rfMsg(`지금 이게 최신이에요${nx ? ` · 다음 예약 <b>${esc(nx)}</b>` : ""}`);
+    else rfMsg("불러오지 못했어요. 잠시 뒤 다시 눌러 주세요", "bad");
+    return;
+  }
+  await collect();
+}
+
+const builtMs = b => Date.parse(b.replace(" ", "T") + ":00+09:00");
+// 이 실행이 만든 rank.json 이 화면에 있나 (built 는 분 단위로 잘려 있어 1분 여유)
+const hasRun = run => !!(R && R.built && builtMs(R.built) >= Date.parse(run.created_at) - 60e3);
+
+async function collect() {
+  const t0 = Date.now();
+  let phase = "GitHub 에 요청하는 중", run = null, tDone = 0, recent = false;
+  const tick = () => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    rfMsg(`${esc(phase)} · ${Math.floor(s / 60)}분 ${String(s % 60).padStart(2, "0")}초 <span class="mu">(보통 2~4분)</span>`);
+  };
+  rfBusy(true, "모으는 중…"); tick();
+  const timer = setInterval(tick, 1000);
+  const end = (html, cls) => { clearInterval(timer); rfBusy(false); rfMsg(html, cls); };
+  try {
+    let runs = await runsNow();
+    run = runs.find(x => x.status !== "completed") || null;          // 이미 돌고 있으면 그걸 기다림
+    if (run) phase = "이미 모으는 중이라 그걸 기다려요";
+    else if (runs[0] && runs[0].conclusion === "success" && Date.now() - Date.parse(runs[0].created_at) < 5 * 60e3) {
+      run = runs[0]; tDone = Date.now(); recent = true; phase = "방금 모은 결과를 사이트에서 기다리는 중";   // 5분 안에 돈 게 있으면 또 돌리지 않음
+    } else {
+      const before = new Set(runs.map(x => x.id));
+      const r = await gh("/dispatches", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({ref: GH.ref})});
+      if (r.status === 401) throw new Error("tok");
+      if (r.status === 403 || r.status === 404) throw new Error("perm");
+      if (!r.ok) throw new Error("api");
+      phase = "GitHub 에서 뉴스 모으는 중";
+      for (let i = 0; i < 12 && !run; i++) {                           // 새로 생긴 실행 찾기
+        await sleep(5000);
+        run = (await runsNow()).find(x => !before.has(x.id)) || null;
+      }
+      if (!run) throw new Error("api");
+    }
+    while (Date.now() - t0 < 12 * 60e3) {
+      if (run.status !== "completed") {
+        await sleep(8000);
+        run = (await runsNow()).find(x => x.id === run.id) || run;
+        if (run.status === "completed") {
+          if (run.conclusion !== "success") throw Object.assign(new Error("fail"), {url: run.html_url});
+          tDone = Date.now(); phase = "사이트에 올리는 중";
+        }
+        continue;
+      }
+      if ((await load(false)) !== "err" && hasRun(run)) {
+        end(recent ? `${esc(ago(R.built))} 새로 모은 게 지금 화면이에요` : `새 뉴스로 바꿨어요 · ${Math.max(1, Math.round((Date.now() - t0) / 60000))}분 걸림`, "ok"); return;
+      }
+      if (Date.now() - tDone > 5 * 60e3) {
+        end("모으기는 끝났는데 랭킹이 바뀌지 않았어요 (새 기사가 없거나 랭킹 단계 오류). 잠시 뒤 다시 눌러 주세요", "bad"); return;
+      }
+      await sleep(10000);
+    }
+    end("생각보다 오래 걸려요. 화면은 5분마다 저절로 다시 확인합니다", "bad");
+  } catch (err) {
+    const m = err && err.message;
+    if (m === "tok") end('GitHub 토큰이 맞지 않거나 만료됐어요 · <a href="#setup">다시 넣기</a>', "bad");
+    else if (m === "perm") end('이 토큰엔 작업 실행 권한이 없어요 (Actions: Read and write) · <a href="#setup">다시 넣기</a>', "bad");
+    else if (m === "fail") end(`GitHub 작업이 실패했어요${err.url ? ` · <a href="${esc(err.url)}" target="_blank" rel="noopener">기록 보기</a>` : ""}`, "bad");
+    else end("GitHub 에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요", "bad");
+  }
+}
+
+/* 설정 칸: 주소 끝이 #setup 일 때만 보임 */
+function tkMsg(t) { $("tkMsg").textContent = t; }
+function showSetup() {
+  const on = location.hash === "#setup";
+  $("setup").hidden = !on;
+  $("tkState").textContent = tkGet() ? "· 이 기기에 토큰 저장됨" : "· 이 기기엔 토큰 없음";
+  rfTip();
+}
+$("tkSave").addEventListener("click", async () => {
+  const v = $("tk").value.trim();
+  if (!/^(github_pat_|ghp_)\w{20,}$/.test(v)) { tkMsg("GitHub 토큰 모양이 아니에요 (github_pat_ 로 시작합니다)"); return; }
+  if (!tkSet(v)) { tkMsg("이 브라우저가 저장을 막고 있어요 (비공개 창이면 일반 창에서 해 주세요)"); return; }
+  $("tk").value = ""; showSetup(); tkMsg("저장했어요. 확인 중…");
+  try {
+    const r = await gh("");
+    if (r.status === 401) { tkSet(""); showSetup(); tkMsg("GitHub 가 이 토큰을 거절해서 저장하지 않았어요 — 복사가 덜 됐거나 만료된 토큰입니다"); return; }
+    tkMsg(r.ok ? "저장했어요. 이제 새로고침을 누르면 바로 새로 모읍니다. (실행 권한은 처음 누를 때 확인됩니다)" : `저장했어요 (GitHub 확인 실패: ${r.status})`);
+  } catch (e) { tkMsg("저장했어요 (지금은 GitHub 에 연결이 안 돼 확인은 못 함)"); }
+});
+$("tkDel").addEventListener("click", () => { tkSet(""); showSetup(); tkMsg("이 기기에서 지웠어요. GitHub 토큰 화면에서 토큰 자체도 지울 수 있습니다."); });
+$("rfb").addEventListener("click", onRefresh);
+window.addEventListener("hashchange", showSetup);
+showSetup();
+
 load(true);
-setInterval(() => { if (!document.hidden) load(false); }, 5 * 60 * 1000);       // 5분마다 새 데이터 확인
+setInterval(() => { if (!document.hidden && !busy) load(false); }, 5 * 60 * 1000);       // 5분마다 새 데이터 확인
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !busy && R && Date.now() - lastChk > 5 * 60e3) load(false); });
 </script>
 </body>
 </html>
