@@ -148,6 +148,7 @@ jobs:
           [ -f cbnew/turtle.bin ] && cp cbnew/turtle.bin site/turtle.bin && echo "터틀 데이터 반영"
           [ -f cbnew/market.json ] && cp cbnew/market.json site/market.json && echo "시황판 데이터 반영"
           [ -f prev/news.json ] && [ ! -f site/news.json ] && cp prev/news.json site/news.json && echo "시황판 뉴스 유지 (news.yml 이 따로 갱신)"
+          [ -f prev/rank.json ] && [ ! -f site/rank.json ] && cp prev/rank.json site/rank.json && echo "랭킹 뉴스 유지 (news.yml 이 따로 갱신)"
           if [ -f rpnew/data.json ]; then mkdir -p site/reports && cp rpnew/*.json site/reports/ && echo "리포트 요약 데이터 반영 (릴리스 reports-data)" || true;
           elif [ -d prev/reports ] && [ ! -d site/reports ]; then cp -r prev/reports site/reports && echo "리포트 요약 데이터 유지 (이전 배포)"; fi
           if [ -d prev/reports/px ] && [ ! -d site/reports/px ]; then mkdir -p site/reports && cp -r prev/reports/px site/reports/px && echo "리포트 종목 일봉 차트 유지 (reports.yml 이 갱신)"; fi

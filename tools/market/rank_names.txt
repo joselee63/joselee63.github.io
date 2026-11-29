@@ -1,0 +1,128 @@
+# 랭킹 뉴스 종목·코인 이름 사전 (tools/market/rank_news.py) — '많이 나온 종목' 순위에 씁니다.
+# 형식: 표시 이름 = 기사에 나오는 다른 이름들(쉼표로 구분). 표시 이름 자체도 찾습니다.
+# 국내 종목은 상장 종목 목록(universe.csv)에서 자동으로 찾고, 여기 [국내 별칭]에는 줄임말만 적습니다.
+# [국내 제외]: 상장사 이름이지만 일반 단어로 더 많이 쓰여 세면 안 되는 이름 (띄어쓰기로 구분).
+
+[국내 별칭]
+삼성전자 = 삼전
+SK하이닉스 = 하이닉스
+LG에너지솔루션 = LG엔솔, 엔솔
+삼성바이오로직스 = 삼바, 삼성바이오
+한화에어로스페이스 = 한화에어로
+현대차 = 현대자동차
+카카오뱅크 = 카뱅
+에코프로비엠 = 에코비엠
+HD현대중공업 = 현대중공업
+두산에너빌리티 = 두산에너
+POSCO홀딩스 = 포스코홀딩스, 포스코홀딩스
+셀트리온 = 셀트
+NAVER = 네이버
+KT = 케이티
+에스엠 = SM엔터, SM엔터테인먼트
+
+[국내 제외]
+대상 동방 신원 선진 대원 경방 부국 삼일 서원 한국 효성 대성 동원 성안 일신 한일 화신 진도 신성 국보 고려 태양 우진
+세방 대호 서한 금비 남선 한창 신라 영풍 대동 동국 대한 미래 조선 상신 한신 유성 진성 원익
+나노 코리아 바른 디오 경동 한솔 삼영 디티 이스트 텔콘 인터지스 모베이스 큐브 아이엠 위니아 비트 제이스
+캠시스 레몬 버킷 시공 에이텍 KB 유진 한화 롯데 GS LS CJ SK LG HD 두산 포스코 현대 삼성
+채비 유나이티드 남성 노을 대교 대덕 동서 동양 러셀 레이 배럴 보령 서남 서산 성우 신흥 씨앗 알트 영광 유신 율촌 전방
+진영 카스 캐리 코디 포톤 핑거 손오공 오로라 유니온 유니크 자비스 정다운 제우스 머큐리 엘리스 프리티 DL DB EG KD TP NEW
+
+[미국 종목]
+엔비디아 = Nvidia, NVDA
+테슬라 = Tesla, TSLA
+애플 = Apple, AAPL
+마이크로소프트 = MSFT, Microsoft
+아마존 = Amazon, AMZN
+알파벳 = 구글, Google, GOOGL
+메타 = 메타플랫폼스, META
+브로드컴 = Broadcom, AVGO
+팔란티어 = Palantir, PLTR
+AMD = 에이엠디
+인텔 = Intel, INTC
+마이크론 = Micron
+TSMC = 대만_TSMC
+퀄컴 = Qualcomm
+ASML = 에이에스엠엘
+넷플릭스 = Netflix
+오라클 = Oracle
+세일즈포스 = Salesforce
+어도비 = Adobe
+IBM = 아이비엠
+슈퍼마이크로 = 슈마컴, SMCI
+코어위브 = CoreWeave
+버티브 = Vertiv
+아이온큐 = IonQ
+리게티 = 리게티컴퓨팅, Rigetti
+디웨이브 = 디웨이브퀀텀
+오클로 = Oklo
+뉴스케일 = 뉴스케일파워
+로켓랩 = Rocket_Lab
+코인베이스 = Coinbase
+스트래티지 = 마이크로스트래티지, MSTR
+로빈후드 = Robinhood
+서클 = 서클인터넷
+비트마인 = 비트마인이머전
+일라이릴리 = 릴리, 일라이_릴리
+노보노디스크 = 노보_노디스크
+유나이티드헬스 = 유나이티드헬스그룹
+버크셔 = 버크셔해서웨이
+JP모건 = JP모간, 제이피모건
+골드만삭스 = 골드만
+모건스탠리 = Morgan_Stanley
+월마트 = Walmart
+코스트코 = Costco
+보잉 = Boeing
+나이키 = Nike
+스타벅스 = Starbucks
+디즈니 = Disney
+쿠팡 = Coupang
+우버 = Uber
+에어비앤비 = Airbnb
+쇼피파이 = Shopify
+소파이 = SoFi
+템퍼스AI = 템퍼스
+알리바바 = Alibaba
+샤오미 = Xiaomi
+BYD = 비야디
+마이크로칩 = Microchip
+델테크놀로지스 = Dell
+HP = 휴렛팩커드
+시스코 = Cisco
+ARM = Arm, 암홀딩스
+스노우플레이크 = Snowflake
+크라우드스트라이크 = CrowdStrike
+
+[코인]
+비트코인 = BTC, Bitcoin
+이더리움 = ETH, Ethereum, 이더
+리플 = XRP, 엑스알피
+솔라나 = Solana
+도지코인 = DOGE
+바이낸스코인 = BNB
+에이다 = 카르다노, ADA
+트론 = TRX
+테더 = USDT
+USDC = 유에스디코인
+체인링크 = LINK
+아발란체 = AVAX
+수이 = SUI
+폴카닷 = DOT
+시바이누 = SHIB
+페페 = PEPE
+월드코인 = WLD
+하이퍼리퀴드 = HYPE
+스텔라루멘 = XLM, 스텔라
+헤데라 = HBAR
+톤코인 = TON
+앱토스 = Aptos
+니어프로토콜 = 니어
+이더리움클래식 = 이클
+비트코인캐시 = BCH
+라이트코인 = LTC
+위믹스 = WEMIX
+트럼프코인 = 트럼프_밈코인, TRUMP
+월드리버티 = WLFI, 월드리버티파이낸셜
+온도파이낸스 = ONDO
+아비트럼 = ARB
+옵티미즘 = Optimism

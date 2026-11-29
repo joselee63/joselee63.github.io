@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>랭킹 뉴스 · 한국 증시 섹터 차트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--MKT-->
+<style>
+:root{
+  --bg:#f4f5f7; --fg:#1d2127; --muted:#6b7280; --line:#e2e5ea; --soft:#f1f3f5; --card:#ffffff;
+  --accent:#1f2937; --accent-fg:#ffffff; --hoverline:#c5cbd4;
+  --am:#f59e0b; --pm:#6366f1; --sel:#1f2937; --sel-fg:#fff; --today:#E5383B;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1114; --fg:#e7e9ec; --muted:#9aa1ab; --line:#2a2f36; --soft:#1c1f24; --card:#171a1e;
+         --accent:#e7e9ec; --accent-fg:#121417; --hoverline:#4a515c; --sel:#e7e9ec; --sel-fg:#121417;
+         --am:#fbbf24; --pm:#818cf8; --today:#ff5a5f; --shadow:none; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:14px;line-height:1.45}
+a{color:inherit}
+button{font-family:inherit}
+
+/* ---------- 상단 바 · 탭 (메인 페이지와 같은 모양) ---------- */
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.top{max-width:1840px;margin:0 auto;padding:11px 18px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.top h1{font-size:18px;margin:0;letter-spacing:-.2px}
+.top h1 a{text-decoration:none}
+@media (hover:hover){ .top h1 a:hover{opacity:.7} }
+.top .meta{color:var(--muted);font-size:12.5px}
+.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(16,24,40,.04)}
+.tabs .in{max-width:1840px;margin:0 auto;padding:8px 18px;display:flex;gap:8px}
+.tab{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);text-decoration:none;
+  box-shadow:0 1px 1px rgba(16,24,40,.05);transition:background .15s,color .15s,border-color .15s}
+@media (hover:hover){ .tab:not(.on):hover{color:var(--fg);border-color:var(--hoverline);background:var(--soft)} }
+.tab svg{width:15px;height:15px;flex:none}
+.tab.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.tab.game{margin-left:auto}
+@media (max-width:1000px){
+  .tabs .in{padding:7px 10px;gap:6px}
+  .tab{flex:1;padding:8px 4px;font-size:13px;gap:5px;white-space:nowrap}
+  .tab.game{margin-left:0}
+  .top .meta{display:none}
+}
+@media (max-width:520px){ .tab svg,.tab .sl{display:none} }
+/* ---------- 디자인 (Apple 사이트풍: 블랙·화이트·그레이 · 둥근 카드 · 알약 탭) ---------- */
+:root{
+  --bg:#fbfbfd; --fg:#1d1d1f; --muted:#6e6e73; --line:rgba(0,0,0,.07); --soft:#f2f2f4; --card:#ffffff; --band:#f5f5f7;
+  --head:#f5f5f7; --zebra:#fafafb; --hover:#eef3fb; --hoverline:#d2d2d7; --accent:#1d1d1f; --accent-fg:#ffffff;
+  --bar:rgba(251,251,253,.82); --pill-hover:rgba(0,0,0,.05); --pill-on:#1d1d1f; --pill-on-fg:#ffffff;
+  --hd-bg:#333336; --hd-fg:#f5f5f7; --hd-mu:rgba(245,245,247,.62); --hd-tag:rgba(255,255,255,.14); --hd-btn:#f5f5f7; --hd-btn-fg:#1d1d1f;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 4px 14px rgba(0,0,0,.04);                  /* 작은 카드 (차트 타일) */
+  --card-shadow:0 1px 3px rgba(0,0,0,.06),0 10px 32px rgba(0,0,0,.08);            /* 구역 카드 — 배경과 확실히 구분 */
+  --lift:0 14px 34px rgba(0,0,0,.11),0 3px 8px rgba(0,0,0,.05);                   /* 마우스 올렸을 때 떠오름 */
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#000000; --fg:#f5f5f7; --muted:#98989d; --line:rgba(255,255,255,.09); --soft:#2c2c2e; --card:#1c1c1e; --band:#232325;
+         --head:#2c2c2e; --zebra:#202022; --hover:#26292f; --hoverline:#48484a; --accent:#f5f5f7; --accent-fg:#1d1d1f;
+         --bar:rgba(0,0,0,.72); --pill-hover:rgba(255,255,255,.08); --pill-on:#f5f5f7; --pill-on-fg:#1d1d1f; --hd-bg:#2c2c2e;
+         --shadow:none; --card-shadow:0 0 0 1px rgba(255,255,255,.05),0 10px 32px rgba(0,0,0,.55);
+         --lift:0 14px 34px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08); }
+}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+header{background:var(--hd-bg);color:var(--hd-fg);border-bottom:0}
+.top{padding:14px 22px}
+.top h1{font-size:19px;font-weight:700;letter-spacing:-.4px}
+header .meta,header .top .meta{color:var(--hd-mu)}
+header .meta b{color:var(--hd-fg)}
+header .tag{background:var(--hd-tag);border-color:transparent;color:var(--hd-fg)}
+header .btn{background:var(--hd-btn);color:var(--hd-btn-fg);border-radius:980px;padding:7px 16px}
+header .lnk,header .status{color:var(--hd-mu)}
+.tabs{background:var(--bar);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);box-shadow:none}
+.tabs .in{padding:8px 22px;gap:4px}
+.tab{border:0;background:transparent;box-shadow:none;border-radius:980px;padding:7px 15px;color:var(--muted)}
+@media (hover:hover){ .tab:not(.on):hover{background:var(--pill-hover);color:var(--fg);border-color:transparent} }
+.tab.on{background:var(--pill-on);color:var(--pill-on-fg);box-shadow:none}
+.tab .n{background:var(--pill-hover);color:var(--muted)}
+.tab.on .n{background:rgba(127,127,127,.28);color:inherit}
+.tab.game{box-shadow:inset 0 0 0 1px var(--line)}
+.tab.game.on{box-shadow:none}
+.card{border-radius:18px;border:1px solid var(--line);box-shadow:var(--card-shadow)}
+.btn,.reset{border-radius:980px}
+.act{border-radius:12px}
+.rb{border-radius:980px}
+.res{border-radius:20px}
+.ev .item{border-radius:12px}
+@media (max-width:1000px){ .tabs .in{padding:7px 10px} }
+/* 국기 · 한국/미국 전환 (오른쪽 위) */
+.flag{display:block;width:24px;height:16px;border-radius:3px;box-shadow:0 0 0 .5px rgba(0,0,0,.25);flex:none}
+.top h1 a{display:inline-flex;align-items:center;gap:10px}
+.mkt{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.1);margin-left:4px}
+.mkt a{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;color:var(--hd-mu);
+  text-decoration:none;font-size:12.5px;font-weight:600;transition:background .15s,color .15s}
+.mkt a .flag{width:18px;height:12px;border-radius:2px}
+@media (hover:hover){ .mkt a:not(.on):hover{color:var(--hd-fg);background:rgba(255,255,255,.08)} }
+.mkt a.on{background:rgba(255,255,255,.94);color:#1d1d1f}
+.top .mkt{margin-left:auto}
+/* 오른쪽 탭 묶음: 유사 차트 · 차트 게임 (별도 페이지) */
+.tab.sim{margin-left:auto;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+.tab.sim + .tab.game{margin-left:0}
+.tab.sim.on{box-shadow:none}
+@media (max-width:1000px){ .tab.sim{margin-left:0} }
+/* ---------- 리포트 ---------- */
+/* 색은 '섹터 강도' 화면과 같게: 빨강 상승 · 파랑 하락 · 초록 · 주황 · 보라(분류용) — 옅은 배경은 같은 색의 반투명 */
+:root{ --up:#E5383B; --dn:#1D63D8; --ok:#16a34a; --warn:#d97706; --acc:#7C3AED;
+  --t-up:rgba(229,56,59,.12); --t-dn:rgba(29,99,216,.12); --t-ok:rgba(22,163,74,.12); --t-warn:rgba(217,119,6,.13); --t-acc:rgba(124,58,237,.11); --t-un:var(--soft); }
+@media (prefers-color-scheme: dark){
+  :root{ --up:#ff5a5f; --dn:#4b8dff; --ok:#3fcf86; --warn:#f0a83a; --acc:#a78bfa;
+    --t-up:rgba(255,90,95,.16); --t-dn:rgba(75,141,255,.16); --t-ok:rgba(63,207,134,.15); --t-warn:rgba(240,168,58,.16); --t-acc:rgba(167,139,250,.17); }
+}
+:root{color-scheme:light dark}
+/* 입력창은 브라우저 기본 글자색(검정)을 쓰므로 다크모드에서 안 보임 → 페이지 글자색을 따르게 */
+input,select,textarea{color:var(--fg);font-family:inherit}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+/* ---------- 랭킹 뉴스 ---------- */
+.mu{color:var(--muted)}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 18px 70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--card-shadow);padding:16px 18px;margin:12px 0}
+h2{font-size:17px;font-weight:700;margin:0 0 10px;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+h2 .sub{font-size:12.5px;font-weight:500;color:var(--muted)}
+h3{font-size:14.5px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g2>.card{margin:0}
+.bar1{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:4px 0 2px}
+.asof{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap} .asof b{color:var(--fg)}
+.asof .stale{color:var(--warn);font-weight:700}
+.fbar{display:flex;flex-wrap:wrap;gap:4px}
+.fb{border:0;background:transparent;padding:7px 14px;border-radius:980px;font-weight:650;color:var(--muted);cursor:pointer;font-size:13.5px}
+@media (hover:hover){ .fb:not(.on):hover{background:var(--pill-hover);color:var(--fg)} }
+.fb.on{background:var(--pill-on);color:var(--pill-on-fg)}
+.fb .n{font-size:11.5px;opacity:.7;margin-left:3px;font-weight:600}
+/* 'i' 설명 말풍선 — 마우스를 올리거나 누르면 보임 */
+.ii{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font-size:10.5px;font-weight:700;font-style:italic;cursor:help;flex:none;letter-spacing:0}
+.ii::after{content:attr(data-tip);display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(320px,80vw);white-space:pre-line;
+  padding:8px 10px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:12.5px;line-height:1.5;font-weight:400;font-style:normal;text-align:left}
+.ii:hover::after,.ii:focus::after,.ii.open::after{display:block}
+.chip{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.chip.c-acc{background:var(--t-acc);color:var(--acc)} .chip.c-ok{background:var(--t-ok);color:var(--ok)}
+.chip.c-warn{background:var(--t-warn);color:var(--warn)} .chip.c-un{background:var(--soft);color:var(--muted)}
+.chip.ent{background:transparent;border:1px solid var(--line);color:var(--fg);font-weight:600}
+.flag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--pill-on);color:var(--pill-on-fg)}
+.hot{font-size:11px;font-weight:800;color:var(--up)}
+a.h{color:var(--fg);text-decoration:none}
+@media (hover:hover){ a.h:hover{text-decoration:underline;text-underline-offset:3px} }
+.empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+
+/* 지금 큰 이슈 */
+ol.iss{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.is{display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:10px 6px;border-radius:12px}
+.is+.is{border-top:1px solid var(--line)}
+.is .rk{font-size:20px;font-weight:800;letter-spacing:-.5px;text-align:center;line-height:1.25;color:var(--muted)}
+.is:nth-child(-n+3) .rk{color:var(--fg)}
+.is .h{font-size:15.5px;font-weight:700;line-height:1.4;letter-spacing:-.2px}
+.is .m{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.is .m b{color:var(--fg)}
+.is details{margin-top:5px}
+.is summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px}
+.is summary::-webkit-details-marker{display:none}
+.is summary::before{content:"▸";font-size:10px}
+.is details[open] summary::before{content:"▾"}
+ul.hl{list-style:none;margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--band);display:grid;gap:5px;font-size:13px}
+ul.hl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
+ul.hl .src{font-size:11.5px;color:var(--muted);white-space:nowrap;min-width:84px}
+.morebtn{display:block;margin:10px auto 0;border:0;border-radius:980px;padding:8px 16px;font-weight:700;font-size:13px;background:var(--soft);color:var(--fg);cursor:pointer}
+
+/* 많이 나온 종목 · 코인 */
+.sorts{display:inline-flex;gap:2px;margin-left:auto;padding:3px;border-radius:99px;background:var(--soft)}
+.sorts button{border:0;background:transparent;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+.sorts button.on{background:var(--card);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ec ol{list-style:none;margin:0;padding:0}
+.ec li>details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr) minmax(40px,90px) 38px 48px;gap:8px;align-items:center;padding:6px 4px;border-radius:8px;font-size:13.5px}
+.ec li>details>summary::-webkit-details-marker{display:none}
+@media (hover:hover){ .ec li>details>summary:hover{background:var(--hover)} }
+.ec .r{color:var(--muted);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ec .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ec .bar{height:8px;border-radius:5px;background:var(--soft);position:relative;overflow:hidden}
+.ec .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--fg);opacity:.75}
+.ec .v{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}
+.ec .x{text-align:right;font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.ec .x.up{color:var(--warn)}
+.ec .x.new{color:var(--pill-on-fg);background:var(--pill-on);border-radius:6px;text-align:center;padding:1px 0}
+.ec ul.hl{margin:2px 0 8px}
+
+/* 급상승 키워드 */
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kc{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:650;cursor:pointer;color:var(--fg);display:inline-flex;gap:6px;align-items:baseline}
+.kc .x{font-size:11.5px;color:var(--warn);font-weight:800}
+.kc .n{font-size:11.5px;color:var(--muted);font-weight:600}
+.kc.on{background:var(--pill-on);color:var(--pill-on-fg);border-color:transparent}
+.kc.on .x,.kc.on .n{color:inherit;opacity:.8}
+.kwreps{margin-top:10px}
+
+/* 속보 · 특징주 · 검색 */
+ul.ls{list-style:none;margin:0;padding:0;display:grid}
+ul.ls li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:baseline}
+ul.ls li:last-child{border-bottom:0}
+ul.ls li.empty{display:block}
+ul.ls .t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+ul.ls .s{font-size:11.5px;color:var(--muted);margin-left:6px;white-space:nowrap}
+ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
+.tr{display:grid;gap:6px}
+.tq{padding:8px 10px;border-radius:12px;background:var(--band)}
+.tq .q{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tq .q .tv{font-size:11.5px;color:var(--muted);font-weight:600}
+.tq .nw{font-size:12.5px;margin-top:3px;color:var(--muted)}
+.tq .nw a{color:var(--fg)}
+.toth{margin-top:10px;font-size:12.5px;color:var(--muted)}
+.scroll{max-height:560px;overflow:auto;margin-right:-8px;padding-right:8px}
+.srcline{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.6}
+
+@media (max-width:1100px){ .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr} }
+@media (max-width:640px){ .wrap{padding:10px 12px 60px} .card{padding:14px 14px} .is{grid-template-columns:26px minmax(0,1fr);gap:4px 8px} .is .rk{font-size:17px} .is .h{font-size:15px}
+  ul.hl li{grid-template-columns:1fr} .fb{padding:6px 11px;font-size:13px} }
+</style>
+<style>
+/* 메뉴가 14개라 노트북 너비(1001~1560px)에서 두 줄로 접히지 않게 간격을 줄이고, 1300px 이하는 아이콘을 숨김 */
+@media (min-width:1001px) and (max-width:1560px){ .tabs .in{gap:2px} .tab{padding:7px 10px;gap:5px} }
+@media (min-width:1001px) and (max-width:1300px){ .tab svg{display:none} }
+/* 휴대폰 · 태블릿: 메뉴 줄이 페이지를 옆으로 넓히지 않고 메뉴 줄 안에서만 옆으로 넘어가게 */
+@media (max-width:1000px){ .tabs .in{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} .tabs .in::-webkit-scrollbar{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1><a href="./"><!--FLAG-->한국 증시 섹터 차트</a></h1>
+    <span class="meta">랭킹 뉴스 — 주식 · 미국주식 · 코인 경제 뉴스 순위 (하루 여러 번 갱신)</span>
+    <!--SWITCH-->
+  </div>
+</header>
+<nav class="tabs" aria-label="페이지 이동">
+  <div class="in">
+    <a class="tab mkb" href="market.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 11.5a5.8 5.8 0 1 1 11.6 0"/><path d="M8 11.5l2.7-3.4"/><circle cx="8" cy="11.5" r=".9" fill="currentColor" stroke="none"/></svg>
+      시황판</a>
+    <a class="tab brf" href="briefing.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="12" height="11" rx="1.6"/><path d="M2 6.5h12M5.2 1.6v2.6M10.8 1.6v2.6"/><path d="M5 9.2h2.2M5 11.6h4.5"/></svg>
+      Daily briefing</a>
+    <a class="tab rpt" href="reports.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 1.8h5.5L13 5.3V14a.9.9 0 0 1-.9.9H4a.9.9 0 0 1-.9-.9V2.7a.9.9 0 0 1 .9-.9z"/><path d="M9.3 1.9v3.6H13M5.6 8.3h4.8M5.6 11h3.2"/></svg>
+      리포트</a>
+    <a class="tab rnk on" aria-current="page" href="ranking.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14.6c-2.7 0-4.6-1.8-4.6-4.4 0-2.4 1.6-3.6 2.6-5.3.4 1.3 1.1 2 1.9 2.3.1-2.3 1.1-4.3 2.7-5.6.1 2.6 2.6 4.4 2.6 7.6 0 3.3-2.3 5.4-5.2 5.4z"/></svg>
+      랭킹 뉴스</a>
+    <a class="tab" href="./#sector">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 14h12M4 11V7M8 11V3M12 11V8"/></svg>
+      섹터 강도</a>
+    <a class="tab" href="./#result">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M2 10h12M6 6.5v7"/></svg>
+      <span class="sl">종목별 </span>결과표</a>
+    <a class="tab" href="./#charts">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 2v12M12 3v11M8 1.5v13"/><rect x="2.8" y="5" width="2.4" height="5" rx=".5" fill="currentColor" stroke="none"/><rect x="6.8" y="3.5" width="2.4" height="5.5" rx=".5" fill="currentColor" stroke="none"/><rect x="10.8" y="6" width="2.4" height="5" rx=".5" fill="currentColor" stroke="none"/></svg>
+      <span class="sl">섹터별 </span>차트</a>
+    <a class="tab scr" href="screener.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.6"/><path d="M10.5 10.5l3.6 3.6"/></svg>
+      종목 검색</a>
+    <a class="tab qnt" href="quant.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13.5h12"/><path d="M2.5 11l3.2-3.6 2.6 2.1L13 4.2"/><path d="M10.2 4h2.9v2.9"/></svg>
+      퀀트</a>
+    <a class="tab sup" href="supply.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8h2.2l1.6-4.5 2.6 9 2.1-6 1.3 3H14.5"/></svg>
+      수급</a>
+    <a class="tab tmp" href="temp.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 9.6V3a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0z"/><circle cx="8" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>
+      체온계</a>
+    <a class="tab trk" href="track.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="3"/><circle cx="8" cy="8" r=".6" fill="currentColor"/></svg>
+      실전</a>
+    <a class="tab sim" href="similar.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 11.5c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0 2.4-3.2 3.4-1.6"/><path d="M1.5 7c1.6-3.2 3.2-3.2 4.8 0s3.2 3.2 4.8 0 2.4-3.2 3.4-1.6" stroke-dasharray="1.4 1.8"/></svg>
+      유사 차트</a>
+    <a class="tab game" href="game.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="4" width="13" height="8.5" rx="3"/><path d="M5 6.8v3M3.5 8.3h3"/><circle cx="10.6" cy="7.3" r=".6" fill="currentColor"/><circle cx="12" cy="9.3" r=".6" fill="currentColor"/></svg>
+      차트 게임</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="bar1">
+    <div class="asof" id="asof">불러오는 중…</div>
+    <div class="fbar" id="fbar"></div>
+  </div>
+
+  <section class="card">
+    <h2>지금 큰 이슈 <span class="sub" id="issSub"></span>
+      <span class="ii" tabindex="0" data-tip="최근 24시간 경제 기사를 제목에 함께 나온 단어로 묶은 '같은 이야기' 순위입니다.&#10;여러 매체가 함께 다룰수록, 최근 3시간에 다시 다뤄질수록 위로 갑니다. 오래된 이야기는 시간이 지날수록 내려갑니다.&#10;네이버 뉴스는 수집을 막고 있어(robots.txt) 조회수 · 댓글 수는 쓰지 않습니다.">i</span></h2>
+    <ol class="iss" id="iss"></ol>
+    <button class="morebtn" id="issMore" hidden>더 보기</button>
+  </section>
+
+  <section class="card" id="entCard">
+    <h2>많이 나온 종목 · 코인 <span class="sub">최근 24시간 기사 제목</span>
+      <span class="ii" tabindex="0" data-tip="기사 제목에 이름이 나온 횟수입니다. 같은 제목을 여러 매체가 그대로 받아 쓴 것은 한 번으로 셉니다.&#10;오른쪽 배수 = 그 전 3일 하루 평균보다 몇 배 많이 나왔나. NEW = 그 전 3일엔 없었음.&#10;종목 이름은 상장 종목 목록에서 찾습니다. '대상' · '한화'처럼 일반 단어나 그룹 이름과 겹치는 이름은 세지 않습니다.">i</span>
+      <span class="sorts" id="sorts"><button type="button" data-s="k" class="on">많이 나온 순</button><button type="button" data-s="x">평소보다 많이</button></span></h2>
+    <div class="g3" id="ents"></div>
+  </section>
+
+  <div class="g2">
+    <section class="card">
+      <h2>급상승 키워드 <span class="sub">최근 6시간</span>
+        <span class="ii" tabindex="0" data-tip="최근 6시간 기사 제목에 나온 횟수가 그 전 48시간 평소보다 몇 배인지(×) 입니다. 2개 이상 매체에서 4번 넘게 나온 단어만.&#10;단어를 누르면 그 단어가 나온 기사를 보여 줍니다.">i</span></h2>
+      <div class="kw" id="kws"></div>
+      <div class="kwreps" id="kwreps"></div>
+    </section>
+    <section class="card">
+      <h2>속보 · 단독 <span class="sub">최근 6시간</span></h2>
+      <div class="scroll"><ul class="ls" id="brk"></ul></div>
+    </section>
+  </div>
+
+  <div class="g2" style="margin-top:12px">
+    <section class="card">
+      <h2>특징주 <span class="sub">최근 24시간</span>
+        <span class="ii" tabindex="0" data-tip="제목에 '특징주'가 들어간 기사 — 그날 주가가 크게 움직인 종목을 언론사가 짚은 기사입니다.">i</span></h2>
+      <div class="scroll"><ul class="ls" id="feat"></ul></div>
+    </section>
+    <section class="card">
+      <h2>검색 급상승 <span class="sub">구글 트렌드 · 한국</span>
+        <span class="ii" tabindex="0" data-tip="구글에서 지금 검색이 급히 늘어난 말입니다. 주식 · 코인 · 경제와 관련된 것만 위에 보이고, 나머지는 아래에 회색으로 둡니다.">i</span></h2>
+      <div class="tr" id="trends"></div>
+    </section>
+  </div>
+
+  <p class="srcline" id="srcline"></p>
+</div>
+
+<script>
+"use strict";
+/* 데이터: rank.json — GitHub 워크플로 news.yml 이 tools/market/rank_news.py 로 하루 여러 번 만듦 */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const CATS = ["국내주식", "미국주식", "코인", "경제 일반"];
+const CC = {"국내주식": "c-acc", "미국주식": "c-ok", "코인": "c-warn", "경제 일반": "c-un"};
+const GROUPS = [["kr", "국내 종목", "국내주식"], ["us", "미국 종목", "미국주식"], ["coin", "코인", "코인"]];
+const ST = {f: "all", sort: "k", nIss: 15, kw: null};
+let R = null;
+
+const catChips = cs => (cs || []).map(c => `<span class="chip ${CC[c] || ""}">${esc(c)}</span>`).join("");
+const link = (h, u) => `<a class="h" href="${esc(u)}" target="_blank" rel="noopener">${esc(h)}</a>`;
+const inF = cs => ST.f === "all" || (cs || []).includes(ST.f);
+function hlist(items) {
+  return `<ul class="hl">${items.map(x => `<li><span class="src">${esc(x.m)} · ${esc(x.t)}</span>${link(x.h, x.u)}</li>`).join("")}</ul>`;
+}
+function ago(built) {
+  const t = new Date(built.replace(" ", "T") + ":00+09:00");
+  const m = Math.round((Date.now() - t.getTime()) / 60000);
+  return m < 1 ? "방금" : m < 60 ? `${m}분 전` : m < 60 * 24 ? `${Math.floor(m / 60)}시간 ${m % 60}분 전` : `${Math.floor(m / 1440)}일 전`;
+}
+
+function renderTop() {
+  const s = R.stats || {};
+  const m = Math.round((Date.now() - new Date(R.built.replace(" ", "T") + ":00+09:00").getTime()) / 60000);
+  $("asof").innerHTML = `<span>기준 <b>${esc(R.built.slice(5).replace("-", "/"))}</b> (${ago(R.built)})</span>` +
+    (m > 300 ? `<span class="stale">· 갱신이 늦어지고 있어요</span>` : "") +
+    `<span>· 최근 24시간 경제 기사 <b>${(s.n24 || 0).toLocaleString()}</b>건 · 매체 <b>${s.media || 0}</b>곳</span>` +
+    `<span class="ii" tabindex="0" data-tip="언론사 · 코인 매체 RSS ${s.feeds || ""}개를 하루 여러 번 모읍니다(평일 낮엔 약 30분마다, 밤 · 주말엔 몇 시간마다).&#10;제목에 주식 · 미국주식 · 코인 · 경제 일반 단어나 종목 · 코인 이름이 있는 기사만 셉니다.">i</span>`;
+  const c24 = s.cat24 || {};
+  $("fbar").innerHTML = [["all", "전체", s.n24]].concat(CATS.map(c => [c, c, c24[c]]))
+    .map(([k, l, n]) => `<button type="button" class="fb${ST.f === k ? " on" : ""}" data-f="${esc(k)}">${esc(l)}<span class="n">${n == null ? "" : n}</span></button>`).join("");
+  const top = (s.mtop || []).map(x => x[0]);
+  $("srcline").textContent = top.length ? `출처: ${top.join(" · ")} (각 언론사 RSS) · 구글 트렌드. 제목과 원문 링크만 보여 줍니다.` : "";
+}
+
+function renderIssues() {
+  const L = (R.issues || []).filter(x => inF(x.cats));
+  $("issSub").textContent = L.length ? `${L.length}개 중 ${Math.min(ST.nIss, L.length)}개` : "";
+  $("iss").innerHTML = L.length ? L.slice(0, ST.nIss).map((x, i) => {
+    const ents = (x.ents || []).map(e => `<span class="chip ent">${esc(e)}</span>`).join("");
+    const more = x.more && x.more.length ? `<details><summary>다른 매체 제목 ${x.more.length}개</summary>${hlist(x.more)}</details>` : "";
+    return `<li class="is"><span class="rk">${i + 1}</span><div>
+      <div>${x.flag ? '<span class="flag">속보</span> ' : ""}${link(x.h, x.u)}</div>
+      <div class="m"><span><b>매체 ${x.nm}곳</b> · 기사 ${x.nd}건</span>${x.r3 >= 2 ? `<span class="hot">최근 3시간 ${x.r3}곳</span>` : ""}
+        <span>${esc(x.m)} ${esc(x.t)} · 첫 보도 ${esc(x.first)}</span>${catChips(x.cats)}${ents}</div>${more}</div></li>`;
+  }).join("") : `<li class="empty">이 분류의 큰 이슈가 아직 없습니다.</li>`;
+  $("issMore").hidden = L.length <= ST.nIss;
+}
+
+function renderEnts() {
+  const show = GROUPS.filter(g => ST.f === "all" || ST.f === "경제 일반" || ST.f === g[2]);
+  $("ents").style.gridTemplateColumns = show.length === 1 ? "minmax(0,1fr)" : "";
+  $("ents").innerHTML = show.map(([g, label]) => {
+    let L = ((R.ents || {})[g] || []).slice();
+    if (ST.sort === "x") L = L.filter(x => x.k >= 2).sort((a, b) => b.x - a.x || b.k - a.k);
+    L = L.slice(0, 12);
+    const mx = Math.max(1, ...L.map(x => x.k));
+    return `<div class="ec"><h3>${esc(label)}</h3>${L.length ? `<ol>${L.map((x, i) => `<li><details><summary>
+      <span class="r">${i + 1}</span><span class="nm" title="${esc(x.n)}">${esc(x.n)}</span>
+      <span class="bar"><i style="width:${Math.round(100 * x.k / mx)}%"></i></span><span class="v">${x.k}건</span>
+      ${x.new ? '<span class="x new">NEW</span>' : x.k < 2 ? '<span class="x">–</span>' : `<span class="x${x.x >= 2 ? " up" : ""}">×${x.x.toFixed(1)}</span>`}</summary>${hlist(x.reps || [])}</details></li>`).join("")}</ol>`
+      : `<div class="empty">아직 없음</div>`}</div>`;
+  }).join("");
+}
+
+function renderKws() {
+  const L = (R.kws || []).filter(k => ST.f === "all" || k.cat === ST.f).slice(0, 24);
+  if (ST.kw && !L.some(k => k.w === ST.kw)) ST.kw = null;
+  $("kws").innerHTML = L.length ? L.map(k => `<button type="button" class="kc${ST.kw === k.w ? " on" : ""}" data-w="${esc(k.w)}"
+      title="${esc((k.also || []).join(", "))}">${esc(k.w)}<span class="n">${k.n}건</span><span class="x">×${k.x >= 10 ? Math.round(k.x) : k.x.toFixed(1)}</span></button>`).join("")
+    : `<div class="empty">지금 평소보다 크게 늘어난 단어가 없습니다.</div>`;
+  const k = L.find(k => k.w === ST.kw);
+  $("kwreps").innerHTML = k ? hlist(k.reps) : "";
+}
+
+function renderLists() {
+  const B = (R.brk || []).filter(x => inF(x.cats));
+  $("brk").innerHTML = B.length ? B.map(x => `<li><span class="t">${esc(x.t)}</span><span><span class="flag">${esc(x.flag)}</span> ${link(x.h.replace(/^\s*[\[【(]\s*(속보|단독|1보|2보|긴급)\s*[\]】)]\s*/, ""), x.u)}<span class="s">${esc(x.m)}</span></span></li>`).join("")
+    : `<li class="empty">최근 6시간 속보 · 단독이 없습니다.</li>`;
+  const showF = ST.f === "all" || ST.f === "국내주식";
+  const FT = showF ? (R.feat || []) : [];
+  $("feat").innerHTML = FT.length ? FT.map(x => `<li><span class="t">${esc(x.t)}</span><span>${(x.ents || []).length ? `<span class="ents">${x.ents.map(e => `<span class="chip ent">${esc(e)}</span>`).join("")}</span>` : ""}${link(x.h, x.u)}<span class="s">${esc(x.m)}</span></span></li>`).join("")
+    : `<li class="empty">${showF ? "최근 24시간 특징주 기사가 없습니다 (장이 열린 날 많이 나옵니다)." : "국내주식 분류에서 보입니다."}</li>`;
+  const T = R.trends || [];
+  const E = T.filter(t => t.econ && (ST.f === "all" || (t.cats || []).includes(ST.f)));
+  const O = T.filter(t => !t.econ);
+  const one = t => `<div class="tq"><div class="q">${esc(t.q)} ${catChips(t.cats)}<span class="tv">${esc(t.tr)}</span></div>
+    ${(t.news || []).slice(0, 1).map(n => `<div class="nw">${link(n.h, n.u)} · ${esc(n.m)}</div>`).join("")}</div>`;
+  $("trends").innerHTML = (E.length ? E.map(one).join("") : `<div class="empty">지금 경제 관련 검색 급상승어가 없습니다.</div>`) +
+    (O.length ? `<div class="toth">다른 검색어: ${O.map(t => esc(t.q)).join(" · ")}</div>` : "");
+}
+
+function renderAll() { renderTop(); renderIssues(); renderEnts(); renderKws(); renderLists(); }
+
+document.addEventListener("click", e => {
+  const ii = e.target.closest(".ii");
+  if (ii) { e.preventDefault(); ii.classList.toggle("open"); return; }
+  document.querySelectorAll(".ii.open").forEach(x => x.classList.remove("open"));
+  const fb = e.target.closest(".fb");
+  if (fb) { ST.f = fb.dataset.f; ST.nIss = 15; renderAll(); return; }
+  const so = e.target.closest("#sorts button");
+  if (so) { ST.sort = so.dataset.s; document.querySelectorAll("#sorts button").forEach(b => b.classList.toggle("on", b === so)); renderEnts(); return; }
+  const kc = e.target.closest(".kc");
+  if (kc) { ST.kw = ST.kw === kc.dataset.w ? null : kc.dataset.w; renderKws(); return; }
+  if (e.target.closest("#issMore")) { ST.nIss += 15; renderIssues(); }
+});
+
+async function load(first) {
+  try {
+    const r = await fetch("rank.json?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    const j = await r.json();
+    if (!first && R && j.built === R.built) { renderTop(); return; }
+    R = j;
+    renderAll();
+  } catch (err) {
+    if (first) $("asof").textContent = "랭킹 데이터를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.";
+  }
+}
+load(true);
+setInterval(() => { if (!document.hidden) load(false); }, 5 * 60 * 1000);       // 5분마다 새 데이터 확인
+</script>
+</body>
+</html>
