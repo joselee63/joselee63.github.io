@@ -1747,6 +1747,7 @@
 {"t": "19:46", "m": "연합뉴스", "h": "재경위, 종부세 거주 차등·전기차 세액 공제 등 與 주도 의결(종합2보)", "u": "https://www.yna.co.kr/view/AKR20261130090352001", "f": "yna_eco"}
 {"t": "19:46", "m": "코인리더스", "h": "QCP캐피털 \"BTC 바닥 가까울 수 있으나 횡보 장기화 가능성\"", "u": "https://www.coinreaders.com/274568", "f": "coinr"}
 {"t": "19:47", "m": "연합뉴스", "h": "모건스탠리, 내년 코스피 목표치 9,000→7,000 하향", "u": "https://www.yna.co.kr/view/AKR20261130169800008", "f": "yna_mkt"}
+{"t": "19:48", "m": "한국경제", "h": "첨단칩도,'증류'도 막힌 中…내년에 美·中 AI격차 더 벌어진다", "u": "https://www.hankyung.com/article/202611309833i", "f": "hk_eco"}
 {"t": "19:49", "m": "연합뉴스", "h": "'美기지 타격에 스타링크 썼나' 묻자 이란 \"정당한 전리품\"", "u": "https://www.yna.co.kr/view/AKR20261130169200079", "f": "yna_int"}
 {"t": "19:49", "m": "경향신문", "h": "인터넷우체국 해킹에 73만여명 개인정보 유출…이름·주소·전화번호 털렸다", "u": "https://www.khan.co.kr/article/202611301949001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "19:50", "m": "한국경제", "h": "美 민주, 억만장자 겨냥…'꼼수' 연금신탁 없앤다", "u": "https://www.hankyung.com/article/2026113001231", "f": "hk_int"}
@@ -1754,3 +1755,59 @@
 {"t": "19:56", "m": "매일경제", "h": "KB국민은행장에 72년생 서기원", "u": "https://www.mk.co.kr/news/economy/12222018", "f": "mk_eco"}
 {"t": "19:56", "m": "뉴시스", "h": "코발트 최대 생산국 콩고, 30일부터 코발트 수출 금지 발표", "u": "https://www.newsis.com/view/NISX20261130_0003889553", "f": "nsis_e"}
 {"t": "19:58", "m": "이데일리", "h": "[TODAY엔비디아]개장전, 다시 150달러 하회…젠슨황, 이번주 미 의회 증언 '주목'", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03936006645650968", "f": "edaily"}
+{"t": "20:00", "m": "한국경제", "h": "캐나다 소도시에도 '메이드 인 코리아' 곳곳에…K라면·화장품 '불티' [현장+]", "u": "https://www.hankyung.com/article/202611308912g", "f": "hk_eco"}
+{"t": "20:02", "m": "매일경제", "h": "전기차 생산세액공제…국회 재경위서 의결", "u": "https://www.mk.co.kr/news/economy/12222019", "f": "mk_eco"}
+{"t": "20:02", "m": "코인리더스", "h": "오일러(EUL) 113.78% 급등…업비트 거래대금 1,128억원 1위", "u": "https://www.coinreaders.com/274569", "f": "coinr"}
+{"t": "20:03", "m": "매일경제", "h": "코스피 9000 간다더니, 7000까지 낮춰잡았다…그래도 비중 늘리라는 모건스탠리", "u": "https://www.mk.co.kr/news/stock/12222020", "f": "mk_stk"}
+{"t": "20:04", "m": "코인리더스", "h": "솔라나 기반 주식 토큰 보유자 220만명 돌파...1달간 26.9% 증가", "u": "https://www.coinreaders.com/274570", "f": "coinr"}
+{"t": "20:07", "m": "매일경제", "h": "'비거주 종부세 공제 12억' 정부 원안 유지", "u": "https://www.mk.co.kr/news/economy/12222030", "f": "mk_eco"}
+{"t": "20:07", "m": "매일경제", "h": "'주가누르기 방지법' 통과 … 低PBR기업 상속세 크게 늘듯", "u": "https://www.mk.co.kr/news/economy/12222029", "f": "mk_eco"}
+{"t": "20:08", "m": "동아일보", "h": "종부세 1주택 공제, 실거주 14억-비거주 12억…정부 차등안대로", "u": "https://www.donga.com/news/Economy/article/all/20261130/135117736/1", "f": "donga"}
+{"t": "20:10", "m": "이데일리", "h": "[美특징주]마이크로칩, 데이터센터 사업부 분사 발표에 개장전 강세…실적 가이던스도 상향", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03972086645650968", "f": "edaily"}
+{"t": "20:11", "m": "코인리더스", "h": "중국 국무원, '국경 간 도박 방지 조례' 공포… 가상자산 통한 도박 자금 이체 감독 강화", "u": "https://www.coinreaders.com/274571", "f": "coinr"}
+{"t": "20:13", "m": "조선비즈", "h": "모건스탠리 “내년 코스피 7000포인트 전망”", "u": "https://biz.chosun.com/stock/stock_general/2026/11/30/GEQSW4NLUZHV5KF552WPTDYG4Q/", "f": "cbiz"}
+{"t": "20:15", "m": "한국경제", "h": "\"코스피 내년엔 7000\" 충격 전망…국내 증시 목표치 '뚝'", "u": "https://www.hankyung.com/article/2026113001637", "f": "hk_fin"}
+{"t": "20:15", "m": "뉴시스", "h": "[올댓차이나] 대만 증시, 美 반도체주 강세에 3일째 급등 마감…4.61%↑", "u": "https://www.newsis.com/view/NISX20261130_0003889586", "f": "nsis_e"}
+{"t": "20:17", "m": "동아일보", "h": "우체국 해킹에 73만명 정보유출…주소-전번 등 피싱 피해 우려", "u": "https://www.donga.com/news/Economy/article/all/20261130/135118245/1", "f": "donga"}
+{"t": "20:18", "m": "경향신문", "h": "KB국민은행장에 서기원씨 내정", "u": "https://www.khan.co.kr/article/202611302018015/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:21", "m": "코인리더스", "h": "BTC 7년 보유 익명 고래, $700만 BTC 매도 추정", "u": "https://www.coinreaders.com/274572", "f": "coinr"}
+{"t": "20:23", "m": "이데일리", "h": "[美특징주]스페이스X, 이란 스타링크 이용 의혹 전면 부인…개장전↓", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03981926645650968", "f": "edaily"}
+{"t": "20:24", "m": "연합뉴스", "h": "부득이한 비거주 인정 3→4년 확대…병원도 가업상속공제 대상", "u": "https://www.yna.co.kr/view/AKR20261130170600002", "f": "yna_eco"}
+{"t": "20:25", "m": "연합뉴스", "h": "교정차랑 몰고 탈주한 美임산부 수감자 나흘만에 붙잡혀", "u": "https://www.yna.co.kr/view/AKR20261130171000009", "f": "yna_int"}
+{"t": "20:25", "m": "매일경제", "h": "2년 뒤 대선 놓고 줄 선 4조원…미래 정치에 돈 거는 월스트리트 [언팩 아메리카]", "u": "https://www.mk.co.kr/news/stock/12222051", "f": "mk_stk"}
+{"t": "20:25", "m": "코인리더스", "h": "빗썸, 12/1 거래 서비스 점검", "u": "https://www.coinreaders.com/274573", "f": "coinr"}
+{"t": "20:26", "m": "파이낸셜뉴스", "h": "모건스탠리, 코스피 눈높이 2000p 낮췄다···\"완만한 회복 예상\"", "u": "https://www.fnnews.com/news/202611302000550351", "f": "fn"}
+{"t": "20:29", "m": "이데일리", "h": "[美특징주]브로드컴, 장기 실적 전망치 상향 기대…개장전 3% 강세", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03985206645650968", "f": "edaily"}
+{"t": "20:30", "m": "블록미디어", "h": "“백악관서 찍은 사진도 소용없다”…카르다노 창립자, 코인업계 조사 폭풍 경고", "u": "https://www.blockmedia.co.kr/archives/1172038?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "20:31", "m": "경향신문", "h": "롯데, 휴머노이드로 주차 안내한다", "u": "https://www.khan.co.kr/article/202611302031025/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:31", "m": "경향신문", "h": "현대차 ‘모베드’ 첫 인도…방사성 시설 감시 투입", "u": "https://www.khan.co.kr/article/202611302031015/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:31", "m": "경향신문", "h": "휴대전화 꺼진 조난자 수색… ‘10분의 1로’ 범위 좁혀 찾아", "u": "https://www.khan.co.kr/article/202611302031005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:33", "m": "경향신문", "h": "신한은행, 기업형 퇴직연금 수수료 인하·할인 확대", "u": "https://www.khan.co.kr/article/202611302033045/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:33", "m": "경향신문", "h": "전세계약 조기 종료 땐 ‘보증보험료’ 환급받으세요", "u": "https://www.khan.co.kr/article/202611302033035/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:33", "m": "경향신문", "h": "효성, 창립 60주년 맞아 역대 최대 규모 임원 승진 인사", "u": "https://www.khan.co.kr/article/202611302033025/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:33", "m": "경향신문", "h": "[포토뉴스]KT, 외국인 전용 ‘웰컴 요금제’ 내놔", "u": "https://www.khan.co.kr/article/202611302033015/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:33", "m": "경향신문", "h": "[뉴스분석]고정 지출 떠안는 건 부적절…‘재정 안정화’ 취지대로 가야", "u": "https://www.khan.co.kr/article/202611302033005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:34", "m": "한국경제", "h": "\"쌀국수 이렇게 만들 줄은…\" 68년 된 노포의 비결 '화제'", "u": "https://www.hankyung.com/article/2026113001767", "f": "hk_int"}
+{"t": "20:37", "m": "경향신문", "h": "중국차 막으려는 ‘EU 수입 제한’, 한국차 수출 ‘방지턱’ 되나", "u": "https://www.khan.co.kr/article/202611302037025/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:37", "m": "경향신문", "h": "HD하이드로젠, 수소 분야 첫 ‘국민성장펀드’ 투자 대상 선정", "u": "https://www.khan.co.kr/article/202611302037015/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:37", "m": "경향신문", "h": "[포토뉴스]나를 되돌아보는 연말…순수한 마음으로 ‘새 시작’ 준비해볼까", "u": "https://www.khan.co.kr/article/202611302037005/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:38", "m": "경향신문", "h": "미국의 반도체 추가 규제에…“중국 AI 발전 속도 둔화할 것”", "u": "https://www.khan.co.kr/article/202611302038015/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:40", "m": "이데일리", "h": "브로드컴, 엔비디아보다 긍정적…\"최근 주가 부진이 반등 기회\"-모건스탠리", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03991766645650968", "f": "edaily"}
+{"t": "20:41", "m": "코인리더스", "h": "영국 RUSI \"가상자산, 일반·사이버 범죄와 적대국 첩보 연결하는 공유 인프라로 진화\" 경고", "u": "https://www.coinreaders.com/274574", "f": "coinr"}
+{"t": "20:42", "m": "이데일리", "h": "[美특징주]알파벳, 스페이스X 컴퓨팅 용량 추가 확보 검토…주가↑", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04004886645650968", "f": "edaily"}
+{"t": "20:42", "m": "이데일리", "h": "\"지금이 저점\" 코스피 9000→7000 낮춘 모건스탠리, 셈법은", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04001606645650968", "f": "edaily"}
+{"t": "20:46", "m": "코인리더스", "h": "바이낸스, BNB체인 0G 컨트랙트 스왑 처리…1:1 교환", "u": "https://www.coinreaders.com/274575", "f": "coinr"}
+{"t": "20:49", "m": "한국경제", "h": "\"수술 후 처음으로 알몸 수영\"…깜짝 고백한 20대 여배우", "u": "https://www.hankyung.com/article/2026113001817", "f": "hk_int"}
+{"t": "20:49", "m": "경향신문", "h": "인천공항, K수출 첫 1조달러 ‘물류 공신’", "u": "https://www.khan.co.kr/article/202611302049035/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:49", "m": "경향신문", "h": "잠자는 카드포인트로 지역경제 살린다", "u": "https://www.khan.co.kr/article/202611302049025/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "20:52", "m": "이데일리", "h": "리오토, 순수 전기차 기업 전환 부담…‘중립’-번스타인", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04021286645650968", "f": "edaily"}
+{"t": "20:57", "m": "매일경제", "h": "“증안펀드, 외국인 주머니로 들어갈라”…매물받이 우려도", "u": "https://www.mk.co.kr/news/stock/12222066", "f": "mk_stk"}
+{"t": "20:58", "m": "코인리더스", "h": "퓨저니스트, 12/1까지 감사 완료 예정…새 ACE 컨트랙트 배포 계획", "u": "https://www.coinreaders.com/274576", "f": "coinr"}
+{"t": "21:02", "m": "이데일리", "h": "[실적프리뷰]몽고DB, 아틀라스 사용량 견조…‘매수’ 유지-로젠블랫", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04034406645650968", "f": "edaily"}
+{"t": "21:02", "m": "코인리더스", "h": "[AI 헬스·취미] 회식·야식에 수면 리듬 흔들리는 12월…‘딱 1가지’만", "u": "https://www.coinreaders.com/274577", "f": "coinr"}
+{"t": "21:03", "m": "연합뉴스", "h": "중국, 한미일 생산 PPS에 반덤핑 관세 5년 연장 결정", "u": "https://www.yna.co.kr/view/AKR20261130171900089", "f": "yna_int"}
+{"t": "21:04", "m": "이데일리", "h": "메타, 추가 자금조달 없이 2029년 현금흐름 창출 가능성…목표주가 885달러-시티즌스", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04040966645650968", "f": "edaily"}
+{"t": "21:05", "m": "코인리더스", "h": "[서학개미 레이더] 크라우드스트라이크(CRWD) 주가 9% 하락…59조 인수 승부수", "u": "https://www.coinreaders.com/274578", "f": "coinr"}
+{"t": "21:06", "m": "연합뉴스", "h": "ICC, 두테르테 필리핀 전 대통령 '반인도 범죄' 재판 시작(종합)", "u": "https://www.yna.co.kr/view/AKR20261130165651098", "f": "yna_int"}
+{"t": "21:08", "m": "한국경제", "h": "교정 차량 몰고 탈주한 美 임산부 수감자…나흘 만에 잡혔다", "u": "https://www.hankyung.com/article/2026113001967", "f": "hk_int"}
+{"t": "21:13", "m": "한국경제", "h": "\"크리스마스 어쩌나\" 부모들 '초비상'…장난감값 '급등'", "u": "https://www.hankyung.com/article/2026113001997", "f": "hk_int"}
