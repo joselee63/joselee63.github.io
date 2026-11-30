@@ -182,10 +182,10 @@ ol.iss{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .is .m{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:4px;font-size:12.5px;color:var(--muted)}
 .is .m b{color:var(--fg)}
 .is details{margin-top:5px}
-.is summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px}
-.is summary::-webkit-details-marker{display:none}
-.is summary::before{content:"▸";font-size:10px}
-.is details[open] summary::before{content:"▾"}
+.is summary,.kr summary{cursor:pointer;font-size:12.5px;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px}
+.is summary::-webkit-details-marker,.kr summary::-webkit-details-marker{display:none}
+.is summary::before,.kr summary::before{content:"▸";font-size:10px}
+.is details[open] summary::before,.kr details[open] summary::before{content:"▾"}
 ul.hl{list-style:none;margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--band);display:grid;gap:5px;font-size:13px}
 ul.hl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline}
 ul.hl .src{font-size:11.5px;color:var(--muted);white-space:nowrap;min-width:84px}
@@ -209,14 +209,27 @@ ul.hl .src{font-size:11.5px;color:var(--muted);white-space:nowrap;min-width:84px
 .ec .x.new{color:var(--pill-on-fg);background:var(--pill-on);border-radius:6px;text-align:center;padding:1px 0}
 .ec ul.hl{margin:2px 0 8px}
 
-/* 급상승 키워드 */
-.kw{display:flex;flex-wrap:wrap;gap:6px}
-.kc{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font-size:13px;font-weight:650;cursor:pointer;color:var(--fg);display:inline-flex;gap:6px;align-items:baseline}
-.kc .x{font-size:11.5px;color:var(--warn);font-weight:800}
-.kc .n{font-size:11.5px;color:var(--muted);font-weight:600}
-.kc.on{background:var(--pill-on);color:var(--pill-on-fg);border-color:transparent}
-.kc.on .x,.kc.on .n{color:inherit;opacity:.8}
-.kwreps{margin-top:10px}
+/* 급상승 키워드 — 순위 · 대표 기사 · 3시간 흐름 막대 */
+ol.kl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.kr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;padding:12px 4px;border-top:1px solid var(--line);align-items:start}
+.kr:nth-child(-n+2){border-top:0}
+.kr.empty{display:block;grid-column:1/-1}
+.kr .rk{font-size:18px;font-weight:800;letter-spacing:-.5px;text-align:center;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.kr:nth-child(-n+3) .rk{color:var(--fg)}
+.kh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.kwd{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+.kh .also{font-size:12.5px;color:var(--muted);font-weight:600}
+.km{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.km b{color:var(--fg)}
+.km .xv{font-weight:800} .km .xv.up{color:var(--warn)}
+.km .xn{font-size:11px;font-weight:800;padding:1px 6px;border-radius:6px;background:var(--pill-on);color:var(--pill-on-fg)}
+.kt{margin-top:6px;font-size:14.5px;font-weight:650;line-height:1.45;letter-spacing:-.15px}
+.kt .src{font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap;margin-left:6px}
+.kx{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.kr details{margin-top:5px}
+.spk{display:block;width:106px;height:30px;margin-top:3px}
+.spk rect{fill:var(--muted);opacity:.5} .spk rect.z{opacity:.22} .spk rect.now{fill:var(--warn);opacity:1}
+@media (max-width:1100px){ ol.kl{grid-template-columns:minmax(0,1fr)} .kr:nth-child(2){border-top:1px solid var(--line)} }
 
 /* 속보 · 특징주 · 검색 */
 ul.ls{list-style:none;margin:0;padding:0;display:grid}
@@ -226,7 +239,7 @@ ul.ls li.empty{display:block}
 ul.ls .t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 ul.ls .s{font-size:11.5px;color:var(--muted);margin-left:6px;white-space:nowrap}
 ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
-.tr{display:grid;gap:6px}
+.tr{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
 .tq{padding:8px 10px;border-radius:12px;background:var(--band)}
 .tq .q{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .tq .q .tv{font-size:11.5px;color:var(--muted);font-weight:600}
@@ -238,7 +251,8 @@ ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
 
 @media (max-width:1100px){ .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr} }
 @media (max-width:640px){ .wrap{padding:10px 12px 60px} .card{padding:14px 14px} .is{grid-template-columns:26px minmax(0,1fr);gap:4px 8px} .is .rk{font-size:17px} .is .h{font-size:15px}
-  ul.hl li{grid-template-columns:1fr} .fb{padding:6px 11px;font-size:13px} }
+  ul.hl li{grid-template-columns:1fr} .fb{padding:6px 11px;font-size:13px}
+  .kr{grid-template-columns:24px minmax(0,1fr) auto;gap:4px 8px} .kr .rk{font-size:16px} .kwd{font-size:15.5px} .kt{font-size:14px} .spk{width:66px;height:24px} }
 </style>
 <style>
 /* 메뉴가 14개라 노트북 너비(1001~1560px)에서 두 줄로 접히지 않게 간격을 줄이고, 1300px 이하는 아이콘을 숨김 */
@@ -347,31 +361,31 @@ ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
     <div class="g3" id="ents"></div>
   </section>
 
+  <section class="card" id="kwCard">
+    <h2>급상승 키워드 <span class="sub" id="kwSub">최근 6시간</span>
+      <span class="ii" tabindex="0" data-tip="최근 6시간 기사 제목에 나온 횟수가 그 전 48시간 평소보다 몇 배인지(×)입니다. 2곳 이상 매체에서 4번 넘게 나온 단어만 셉니다.&#10;같은 기사들에 함께 나온 단어는 한 줄로 합쳐 키워드 옆에 회색으로 붙입니다. 대표 기사 = 함께 나온 말을 가장 많이 담은 제목.&#10;오른쪽 막대 = 최근 54시간 동안 3시간마다 나온 기사 수. 주황 두 칸이 최근 6시간입니다.&#10;NEW = 그 전 48시간엔 한 번도 없던 단어.">i</span>
+      <span class="sorts" id="kwSorts"><button type="button" data-s="sc" class="on">종합</button><button type="button" data-s="x">평소보다 많이</button><button type="button" data-s="n">기사 많은 순</button></span></h2>
+    <ol class="kl" id="kws"></ol>
+    <button class="morebtn" id="kwMore" hidden>더 보기</button>
+  </section>
+
   <div class="g2">
-    <section class="card">
-      <h2>급상승 키워드 <span class="sub">최근 6시간</span>
-        <span class="ii" tabindex="0" data-tip="최근 6시간 기사 제목에 나온 횟수가 그 전 48시간 평소보다 몇 배인지(×) 입니다. 2개 이상 매체에서 4번 넘게 나온 단어만.&#10;단어를 누르면 그 단어가 나온 기사를 보여 줍니다.">i</span></h2>
-      <div class="kw" id="kws"></div>
-      <div class="kwreps" id="kwreps"></div>
-    </section>
     <section class="card">
       <h2>속보 · 단독 <span class="sub">최근 6시간</span></h2>
       <div class="scroll"><ul class="ls" id="brk"></ul></div>
     </section>
-  </div>
-
-  <div class="g2" style="margin-top:12px">
     <section class="card">
       <h2>특징주 <span class="sub">최근 24시간</span>
         <span class="ii" tabindex="0" data-tip="제목에 '특징주'가 들어간 기사 — 그날 주가가 크게 움직인 종목을 언론사가 짚은 기사입니다.">i</span></h2>
       <div class="scroll"><ul class="ls" id="feat"></ul></div>
     </section>
-    <section class="card">
-      <h2>검색 급상승 <span class="sub">구글 트렌드 · 한국</span>
-        <span class="ii" tabindex="0" data-tip="구글에서 지금 검색이 급히 늘어난 말입니다. 주식 · 코인 · 경제와 관련된 것만 위에 보이고, 나머지는 아래에 회색으로 둡니다.">i</span></h2>
-      <div class="tr" id="trends"></div>
-    </section>
   </div>
+
+  <section class="card">
+    <h2>검색 급상승 <span class="sub">구글 트렌드 · 한국</span>
+      <span class="ii" tabindex="0" data-tip="구글에서 지금 검색이 급히 늘어난 말입니다. 주식 · 코인 · 경제와 관련된 것만 위에 보이고, 나머지는 아래에 회색으로 둡니다.">i</span></h2>
+    <div class="tr" id="trends"></div>
+  </section>
 
   <p class="srcline" id="srcline"></p>
 </div>
@@ -384,7 +398,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&am
 const CATS = ["국내주식", "미국주식", "코인", "경제 일반"];
 const CC = {"국내주식": "c-acc", "미국주식": "c-ok", "코인": "c-warn", "경제 일반": "c-un"};
 const GROUPS = [["kr", "국내 종목", "국내주식"], ["us", "미국 종목", "미국주식"], ["coin", "코인", "코인"]];
-const ST = {f: "all", sort: "k", nIss: 15, kw: null};
+const ST = {f: "all", sort: "k", nIss: 15, kwSort: "sc", nKw: 12};
 let R = null;
 
 const catChips = cs => (cs || []).map(c => `<span class="chip ${CC[c] || ""}">${esc(c)}</span>`).join("");
@@ -443,14 +457,35 @@ function renderEnts() {
   }).join("");
 }
 
+/* 3시간씩 기사 수 막대 (마지막 두 칸 = 최근 6시간) */
+function spark(a) {
+  if (!a || !a.length) return "";
+  const W = 4, G = 2, H = 30, n = a.length, mx = Math.max(1, ...a);
+  const bars = a.map((v, i) => {
+    const h = v ? Math.max(3, Math.round(H * v / mx)) : 1.5;
+    return `<rect x="${i * (W + G)}" y="${H - h}" width="${W}" height="${h}" rx="1"${i >= n - 2 ? ' class="now"' : v ? "" : ' class="z"'}/>`;
+  }).join("");
+  return `<svg class="spk" viewBox="0 0 ${n * (W + G) - G} ${H}" preserveAspectRatio="none" role="img" aria-label="3시간별 기사 수 ${a.join(", ")}"><title>3시간별 기사 수 (왼쪽 ${n * 3}시간 전 → 오른쪽 지금)</title>${bars}</svg>`;
+}
 function renderKws() {
-  const L = (R.kws || []).filter(k => ST.f === "all" || k.cat === ST.f).slice(0, 24);
-  if (ST.kw && !L.some(k => k.w === ST.kw)) ST.kw = null;
-  $("kws").innerHTML = L.length ? L.map(k => `<button type="button" class="kc${ST.kw === k.w ? " on" : ""}" data-w="${esc(k.w)}"
-      title="${esc((k.also || []).join(", "))}">${esc(k.w)}<span class="n">${k.n}건</span><span class="x">×${k.x >= 10 ? Math.round(k.x) : k.x.toFixed(1)}</span></button>`).join("")
-    : `<div class="empty">지금 평소보다 크게 늘어난 단어가 없습니다.</div>`;
-  const k = L.find(k => k.w === ST.kw);
-  $("kwreps").innerHTML = k ? hlist(k.reps) : "";
+  const kc = k => k.cats && k.cats.length ? k.cats : k.cat ? [k.cat] : [];
+  let L = (R.kws || []).filter(k => inF(kc(k)));
+  if (ST.kwSort !== "sc") L = L.slice().sort((a, b) => (b[ST.kwSort] || 0) - (a[ST.kwSort] || 0) || b.sc - a.sc);
+  $("kwSub").textContent = "최근 6시간" + (L.length ? ` · ${L.length}개` : "");
+  $("kws").innerHTML = L.length ? L.slice(0, ST.nKw).map((k, i) => {
+    const reps = k.reps || [], top = reps[0];
+    const also = (k.also || []).length ? `<span class="also">${k.also.slice(0, 4).map(esc).join(" · ")}</span>` : "";
+    const x = k.new ? `<span class="xn">NEW</span>` : `<span class="xv${k.x >= 2 ? " up" : ""}">평소의 ×${k.x >= 10 ? Math.round(k.x) : k.x.toFixed(1)}</span>`;
+    const ents = (k.ents || []).filter(e => e !== k.w).map(e => `<span class="chip ent">${esc(e)}</span>`).join("");
+    const co = (k.co || []).length ? `<span>함께 나온 말 ${k.co.map(esc).join(" · ")}</span>` : "";
+    const more = reps.length > 1 ? `<details><summary>다른 기사 ${reps.length - 1}개</summary>${hlist(reps.slice(1))}</details>` : "";
+    return `<li class="kr"><span class="rk">${i + 1}</span><div>
+      <div class="kh"><b class="kwd">${esc(k.w)}</b>${also}${catChips(kc(k))}</div>
+      <div class="km">${x}<span>6시간 <b>${k.n}건</b> · 매체 ${k.md}곳</span>${k.new && k.first ? `<span>첫 기사 ${esc(k.first)}</span>` : ""}</div>
+      ${top ? `<div class="kt">${link(top.h, top.u)}<span class="src">${esc(top.m)} ${esc(top.t)}</span></div>` : ""}
+      ${ents || co ? `<div class="kx">${ents}${co}</div>` : ""}${more}</div>${spark(k.spark)}</li>`;
+  }).join("") : `<li class="kr empty">지금 평소보다 크게 늘어난 단어가 없습니다.</li>`;
+  $("kwMore").hidden = L.length <= ST.nKw;
 }
 
 function renderLists() {
@@ -477,11 +512,12 @@ document.addEventListener("click", e => {
   if (ii) { e.preventDefault(); ii.classList.toggle("open"); return; }
   document.querySelectorAll(".ii.open").forEach(x => x.classList.remove("open"));
   const fb = e.target.closest(".fb");
-  if (fb) { ST.f = fb.dataset.f; ST.nIss = 15; renderAll(); return; }
+  if (fb) { ST.f = fb.dataset.f; ST.nIss = 15; ST.nKw = 12; renderAll(); return; }
   const so = e.target.closest("#sorts button");
   if (so) { ST.sort = so.dataset.s; document.querySelectorAll("#sorts button").forEach(b => b.classList.toggle("on", b === so)); renderEnts(); return; }
-  const kc = e.target.closest(".kc");
-  if (kc) { ST.kw = ST.kw === kc.dataset.w ? null : kc.dataset.w; renderKws(); return; }
+  const ks = e.target.closest("#kwSorts button");
+  if (ks) { ST.kwSort = ks.dataset.s; ST.nKw = 12; document.querySelectorAll("#kwSorts button").forEach(b => b.classList.toggle("on", b === ks)); renderKws(); return; }
+  if (e.target.closest("#kwMore")) { ST.nKw += 12; renderKws(); return; }
   if (e.target.closest("#issMore")) { ST.nIss += 15; renderIssues(); }
 });
 

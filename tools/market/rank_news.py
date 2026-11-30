@@ -9,7 +9,7 @@
 출력 rank.json
   · issues : 지금 큰 이슈 — 최근 24시간 기사를 제목 단어로 묶고 '다룬 매체 수 · 최근 3시간 기사 · 속보' 로 점수
   · ents   : 많이 나온 종목 · 코인 — 최근 24시간 기사 수, 그 전 3일 하루 평균 대비 배수
-  · kws    : 급상승 키워드 — 최근 6시간 vs 그 전 48시간
+  · kws    : 급상승 키워드 — 최근 6시간 vs 그 전 48시간 (대표 기사 · 함께 나온 말 · 종목 · 3시간 흐름 막대)
   · brk    : 속보 · 단독 (최근 6시간)   · feat: 특징주 (최근 24시간)   · trends: 구글 검색 급상승 (경제 관련 표시)
 사용: python tools/market/rank_news.py NEWS_DIR universe.csv OUT.json
 """
@@ -74,7 +74,7 @@ GCAT = {"kr": "국내주식", "us": "미국주식", "coin": "코인"}
 JUNK = re.compile(r"^\s*[\[【(]\s*(게시판|인사|부고|포토|사진|화보|날씨|운세|알림|오늘의|모닝|부음|표|그래픽|인포그래픽|영상|시세|[^\]】)]{0,8}예측)")   # 시세 · 예측 = 코인 매체 자동 기사
 FLAG = re.compile(r"[\[【(]\s*(속보|단독|1보|2보|긴급)\s*[\]】)]")
 FEAT = re.compile(r"특징주")
-VERB = re.compile(r"[가-힣](해도|하고|하며|해서|하면|했던|하던|되면|되고|하자|하려|해야|했나|할까|이라도)$")   # 미달해도 · 하락하며 같은 동사 꼴
+VERB = re.compile(r"[가-힣](해도|하고|하며|해서|하면|했던|하던|되면|되고|하자|하려|해야|했나|할까|이라도|키로|토록)$")   # 미달해도 · 하락하며 같은 동사 꼴
 MOVE = set("급등 급락 상승 하락 반등 폭락 폭등 약세 강세 돌파 회복 경고 전망 우려 기대 확대 축소 증가 감소 최대 최고 최저 사상 "
            "주가 시장 투자 투자자 매수 매도 가격 거래 기업 정부 미국 한국 중국 글로벌 국내 해외 올해 내년 이번 오늘 반토막 트럼프 "
            "AI 인공지능 반도체 개미 큰손 외국인 기관 개인".split())   # 묶음 합칠 때 안 쓰는 흔한 말
@@ -174,6 +174,7 @@ TOPICS = load_topics()
 WEAK = TOPICS.pop("국내주식 약한 단어", [])
 NAMES, ENT = load_names()
 ALIAS = {n: ENT[k][1] for n, k in NAMES if n != ENT[k][1]}       # 다른 이름 → 표시 이름 (BTC → 비트코인)
+SYM = sorted(((n, ENT[k][1]) for n, k in NAMES if re.search(r"[&.\-]", n)), key=lambda x: -len(x[0]))   # KT&G · S-Oil: 단어로 쪼개기 전에 통째로
 FIRST = defaultdict(list)                          # 첫 글자 → 이름들 (빨리 찾기)
 for _n, _k in NAMES:
     FIRST[_n[0]].append((_n, _k))
@@ -331,6 +332,16 @@ def google_trends(log):
 
 
 # ---------------------------------------------------------------- 분석
+def title_toks(h):
+    """제목 → 키워드 후보 단어. 기호가 든 종목 이름(KT&G)은 'KT'로 쪼개지지 않게 먼저 떼어 냄."""
+    extra = set()
+    for n, disp in SYM:
+        if n in h:
+            h = h.replace(n, " ")
+            extra.add(disp)
+    return extra | {ALIAS.get(t, t) for t in nb.toks(h) if not VERB.search(t)}
+
+
 def item(d):
     return {"h": d["h"], "u": d["u"], "m": d["m"], "t": d["dt"].strftime("%H:%M"), "d": d["dt"].strftime("%m/%d")}
 
@@ -345,7 +356,7 @@ def main():
     for d in docs:
         d["es"] = ents_of(d["h"])
         d["cs"] = cats_of(d["h"], d.get("f", ""), d["es"])
-        d["tk"] = {ALIAS.get(t, t) for t in nb.toks(d["h"]) if not VERB.search(t)}
+        d["tk"] = title_toks(d["h"])
     econ = [d for d in docs if d["cs"]]
     d24 = [d for d in econ if d["age"] < 24]
     print(f"기사 {len(docs)}건 · 분류된 기사 {len(econ)} · 최근 24시간 {len(d24)}")
@@ -462,7 +473,8 @@ def main():
         ents[g] = sorted(ents[g], key=lambda x: (-x["k"], -x["x"]))[:30]
 
     # --- 3. 급상승 키워드: 최근 6시간 vs 그 전 48시간
-    WN, BN = 6, 48
+    WN, BN, BIN = 6, 48, 3
+    NB = (WN + BN) // BIN                                            # 흐름 막대: 3시간씩 18칸 (마지막 2칸 = 최근 6시간)
     recent = [d for d in econ if d["age"] < WN]
     basel = [d for d in econ if WN <= d["age"] < WN + BN]
     span = min(BN, max(6.0, max((d["age"] for d in econ), default=WN) - WN))
@@ -471,6 +483,8 @@ def main():
         cr.update(d["tk"])
     for d in basel:
         cb.update(d["tk"])
+    entn = {ENT[e][1] for e in ENT}
+    plain = generic | entn                                           # '함께 나온 말'에서 뺄 흔한 말 · 종목 이름(종목은 따로 보여 줌)
     kws = []
     for w, n in cr.items():
         mine = [d for d in recent if w in d["tk"]]
@@ -481,20 +495,49 @@ def main():
         if rise < 1.5:
             continue
         cc = Counter(c for d in mine for c in d["cs"])
+        co = Counter(t for d in mine for t in d["tk"] if t != w and t not in plain and len(t) >= 2)
+        co = [t for t, c in co.most_common(8) if c >= max(2, 0.25 * n)]
+        if not co and w not in entn and n < 8:                       # 함께 나온 말이 없으면 서로 다른 이야기에 흩어진 흔한 말(토큰 · 주소 · 선물)
+            continue
+        ec = Counter(e for d in mine for e in d["es"])
+        # 대표 기사: 함께 나온 말을 가장 많이 담은 제목(같으면 최신) → 그다음 다른 매체 최신 순, 같은 제목 받아쓰기는 한 번
+        head = max(mine, key=lambda d: (sum(1 for t in co[:5] if t in d["tk"]), -d["age"]))
+        reps, sm, sk = [head], {head["m"]}, {norm(head["h"])[:18]}
+        for d in sorted(mine, key=lambda d: d["age"]):
+            k = norm(d["h"])[:18]
+            if d is head or k in sk or (d["m"] in sm and len(reps) < len(md)):
+                continue
+            reps.append(d)
+            sm.add(d["m"])
+            sk.add(k)
+            if len(reps) >= 7:
+                break
+        spark = [0] * NB
+        for d in econ:
+            if d["age"] < WN + BN and w in d["tk"]:
+                spark[NB - 1 - int(max(0.0, d["age"]) // BIN)] += 1         # 발행 시각이 몇 분 앞선 기사(나이 < 0)는 마지막 칸
         kws.append({"w": w, "n": n, "b": cb[w], "x": f2(rise), "md": len(md), "cat": cc.most_common(1)[0][0] if cc else None,
-                    "sc": round(n * min(rise, 8) ** 0.5, 2), "reps": [item(d) for d in sorted(mine, key=lambda d: d["age"])[:3]]})
+                    "cats": [c for c in CATS if cc[c] >= max(1, 0.3 * n)],
+                    "sc": round(n * min(rise, 8) ** 0.5, 2), "new": cb[w] == 0,
+                    "first": min(d["dt"] for d in mine).strftime("%H:%M"), "co": co[:5],
+                    "ents": [ENT[e][1] for e, c in ec.most_common(4) if c >= max(1, 0.25 * n)][:3],
+                    "spark": spark, "reps": [item(d) for d in reps], "_u": {d["u"] for d in mine}})
     kws.sort(key=lambda x: -x["sc"])
     picked = []
     for k in kws:
-        mine = {r["u"] for r in k["reps"]}
-        twin = next((p for p in picked if (len(mine & {r["u"] for r in p["reps"]}) >= 2 and abs(p["n"] - k["n"]) <= max(2, p["n"] * .3))
-                     or ((k["w"].startswith(p["w"]) or p["w"].startswith(k["w"])) and mine & {r["u"] for r in p["reps"]})), None)
+        mine = k["_u"]
+        # 같은 기사들에서 함께 나온 단어(예: 상장공시시스템 · 악성코드)는 위 줄에 합침 — 단 '비트코인'처럼 훨씬 큰 말엔 안 합침
+        twin = next((p for p in picked if (len(mine & p["_u"]) >= max(2, 0.6 * len(mine)) and p["n"] <= 3.5 * k["n"] and k["w"] not in entn)
+                     or ((k["w"].startswith(p["w"]) or p["w"].startswith(k["w"])) and mine & p["_u"])), None)
         if twin:
             twin.setdefault("also", []).append(k["w"])
             continue
         picked.append(k)
         if len(picked) >= 40:
             break
+    for k in picked:
+        del k["_u"]
+        k["co"] = [t for t in k["co"] if t not in k.get("also", []) and t != k["w"]][:4]
 
     # --- 4. 속보 · 단독 (최근 6시간) · 특징주 (최근 24시간)
     brk, feat, s1, s2 = [], [], set(), set()
