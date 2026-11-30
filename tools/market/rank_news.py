@@ -11,6 +11,7 @@
   · ents   : 많이 나온 종목 · 코인 — 최근 24시간 기사 수, 그 전 3일 하루 평균 대비 배수
   · kws    : 급상승 키워드 — 최근 6시간 vs 그 전 48시간 (대표 기사 · 함께 나온 말 · 종목 · 3시간 흐름 막대)
   · brk    : 속보 · 단독 (최근 6시간)   · feat: 특징주 (최근 24시간)   · trends: 구글 검색 급상승 (경제 관련 표시)
+  · buzz   : 댓글 폭발 — 주식 · 코인 커뮤니티 개념글 중 댓글이 빨리 늘어난 글 (rank_buzz.py, 기록 news/buzz/seen.json)
 사용: python tools/market/rank_news.py NEWS_DIR universe.csv OUT.json
 """
 import csv
@@ -555,9 +556,29 @@ def main():
                 feat.append({**item(d), "ents": [ENT[e][1] for e in d["es"] if ENT[e][0] == "kr"][:3]})
 
     trends = google_trends(log)
+
+    # --- 5. 댓글 폭발: 주식 · 코인 커뮤니티 (rank_buzz.py) — 실패해도 나머지는 그대로
+    buzz, bsrc = [], {}
+    try:
+        import rank_buzz
+        raw, bsrc = rank_buzz.collect(NEWS / "buzz", NOW, log)
+        for x in raw:
+            es = ents_of(x["h"])
+            cs = cats_of(x["h"], "", es)
+            if x["k"] == "arca" and not (cs or x["head"] in rank_buzz.OK_HEAD or rank_buzz.REL.search(x["h"])):
+                continue                                             # 아카라이브 잡담 중 돈 · 시장 이야기가 아닌 글
+            dcat = x.pop("dc", None)                                 # 출처 기본 분류 (디시 한국주식 → 국내주식 …)
+            if dcat:
+                cs.add(dcat)
+            x["cats"] = [c for c in CATS if c in cs]
+            x["ents"] = [ENT[e][1] for e in es][:3]
+            buzz.append(x)
+    except Exception as e:  # noqa: BLE001
+        log.append(f"댓글 폭발 실패 {type(e).__name__}: {e}"[:120])
     hist_h = max((d["age"] for d in docs), default=0)
     m24 = Counter(d["m"] for d in d24)
     out = {"built": f"{NOW:%Y-%m-%d %H:%M}", "issues": issues, "ents": ents, "kws": picked, "brk": brk, "feat": feat, "trends": trends,
+           "buzz": buzz[:60], "bsrc": bsrc,
            "stats": {"n24": len(d24), "all24": sum(1 for d in docs if d["age"] < 24), "media": len(m24), "mtop": m24.most_common(30),
                      "feeds": len(FEEDS), "hist_h": round(hist_h), "cat24": {c: sum(1 for d in d24 if c in d["cs"]) for c in CATS}},
            "log": log}

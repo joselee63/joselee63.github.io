@@ -1,6 +1,7 @@
 name: news
 # 시황판 뉴스(news.json) · 랭킹 뉴스(rank.json)만 사이트에 바로 반영 — 전체 빌드(daily.yml)를 기다리지 않음
 #   랭킹 뉴스: 언론사 · 코인 매체 RSS 를 data 브랜치 news/rank/ 에 쌓고 tools/market/rank_news.py 로 순위 (실패해도 시황판 뉴스는 진행)
+#             + 댓글 폭발: 주식 · 코인 커뮤니티 개념글 댓글 수(tools/market/rank_buzz.py, 기록 news/buzz/seen.json)
 #   입력: 언론사 RSS(실행 때마다 받아 data 브랜치 news/rss/ 에 쌓음)
 #         + 내 PC 종베 레이더가 올린 텔레그램 속보의 '기사 제목 · 원문 링크'(data 브랜치 news/tg/, tools/market/news_tg.py)
 #         + 릴리스 closebet-data 의 market.json (섹터 구성 · 등락)
@@ -59,7 +60,7 @@ jobs:
 
       - name: 패키지 · data 브랜치 news/ · market.json 받기
         run: |
-          pip install -q requests
+          pip install -q requests beautifulsoup4
           git clone -q --depth 5 --filter=blob:none --sparse -b data \
             "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" datab
           git -C datab sparse-checkout set news
@@ -73,12 +74,13 @@ jobs:
         continue-on-error: true
         run: python src/tools/market/rank_news.py datab/news mk/universe.csv rank.json
 
-      - name: RSS 기록 저장 (data 브랜치 news/rss · news/rank)
+      - name: RSS 기록 저장 (data 브랜치 news/rss · news/rank · news/buzz)
         continue-on-error: true
         run: |
           cd datab
           git add -A news/rss
           if [ -d news/rank ]; then git add -A news/rank; fi
+          if [ -d news/buzz ]; then git add -A news/buzz; fi
           if git diff --cached --quiet; then echo "새 RSS 기사 없음"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -q -m "news rss $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"

@@ -215,8 +215,8 @@ ol.kl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repe
 .kr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;padding:12px 4px;border-top:1px solid var(--line);align-items:start}
 .kr:nth-child(-n+2){border-top:0}
 .kr.empty{display:block;grid-column:1/-1}
-.kr .rk{font-size:18px;font-weight:800;letter-spacing:-.5px;text-align:center;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
-.kr:nth-child(-n+3) .rk{color:var(--fg)}
+.kr .rk,.bzr .rk{font-size:18px;font-weight:800;letter-spacing:-.5px;text-align:center;line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}
+.kr:nth-child(-n+3) .rk,.bzr:nth-child(-n+3) .rk{color:var(--fg)}
 .kh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .kwd{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
 .kh .also{font-size:12.5px;color:var(--muted);font-weight:600}
@@ -231,6 +231,26 @@ ol.kl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repe
 .spk{display:block;width:106px;height:30px;margin-top:3px}
 .spk rect{fill:var(--muted);opacity:.5} .spk rect.z{opacity:.22} .spk rect.now{fill:var(--warn);opacity:1}
 @media (max-width:1100px){ ol.kl{grid-template-columns:minmax(0,1fr)} .kr:nth-child(2){border-top:1px solid var(--line)} }
+
+/* 댓글 폭발 — 커뮤니티 개념글 */
+.bzf{display:flex;flex-wrap:wrap;gap:4px;margin:-2px 0 6px}
+.bzf button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:650;color:var(--muted);cursor:pointer}
+@media (hover:hover){ .bzf button:not(.on):hover{background:var(--pill-hover);color:var(--fg)} }
+.bzf button.on{background:var(--pill-on);color:var(--pill-on-fg);border-color:transparent}
+.bzf .n{opacity:.7;margin-left:4px;font-size:11px}
+ol.bz{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.bzr{display:grid;grid-template-columns:30px minmax(0,1fr) 66px;gap:4px 10px;padding:11px 4px;border-top:1px solid var(--line);align-items:center}
+.bzr:nth-child(-n+2){border-top:0}
+.bzr.empty{display:block;grid-column:1/-1}
+.bzr .h{font-size:14.5px;font-weight:650;line-height:1.45;letter-spacing:-.15px}
+.bzr .m{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;margin-top:4px;font-size:12px;color:var(--muted)}
+.bzr .m .sn{font-weight:700;color:var(--fg)}
+.cmn{text-align:right;font-variant-numeric:tabular-nums;line-height:1.2}
+.cmn b{display:block;font-size:18px;font-weight:800;letter-spacing:-.4px}
+.cmn small{display:block;font-size:11px;color:var(--muted)}
+.cmn em{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--muted);margin-top:3px;white-space:nowrap}
+.cmn em.up{color:var(--warn)}
+@media (max-width:1100px){ ol.bz{grid-template-columns:minmax(0,1fr)} .bzr:nth-child(2){border-top:1px solid var(--line)} }
 
 /* 속보 · 특징주 · 검색 */
 ul.ls{list-style:none;margin:0;padding:0;display:grid}
@@ -253,7 +273,8 @@ ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
 @media (max-width:1100px){ .g3{grid-template-columns:1fr} .g2{grid-template-columns:1fr} }
 @media (max-width:640px){ .wrap{padding:10px 12px 60px} .card{padding:14px 14px} .is{grid-template-columns:26px minmax(0,1fr);gap:4px 8px} .is .rk{font-size:17px} .is .h{font-size:15px}
   ul.hl li{grid-template-columns:1fr} .fb{padding:6px 11px;font-size:13px}
-  .kr{grid-template-columns:24px minmax(0,1fr) auto;gap:4px 8px} .kr .rk{font-size:16px} .kwd{font-size:15.5px} .kt{font-size:14px} .spk{width:66px;height:24px} }
+  .kr{grid-template-columns:24px minmax(0,1fr) auto;gap:4px 8px} .kr .rk{font-size:16px} .kwd{font-size:15.5px} .kt{font-size:14px} .spk{width:66px;height:24px}
+  .bzr{grid-template-columns:24px minmax(0,1fr) 58px;gap:4px 8px} .bzr .rk{font-size:16px} .bzr .h{font-size:14px} }
 </style>
 <style>
 /* 메뉴가 14개라 노트북 너비(1001~1560px)에서 두 줄로 접히지 않게 간격을 줄이고, 1300px 이하는 아이콘을 숨김 */
@@ -370,6 +391,15 @@ ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
     <button class="morebtn" id="kwMore" hidden>더 보기</button>
   </section>
 
+  <section class="card" id="bzCard">
+    <h2>댓글 폭발 <span class="sub" id="bzSub">주식 · 코인 커뮤니티 · 최근 24시간</span>
+      <span class="ii" tabindex="0" data-tip="주식 · 코인 커뮤니티의 개념글(추천을 많이 받은 글) 중 최근 24시간에 올라온 글을 댓글이 빨리 늘어난 순서로 보여 줍니다.&#10;출처: 디시인사이드 한국주식 · 미국주식 · 비트코인 갤러리, 아카라이브 주식 채널, 코인판 HOT. 모두 수집을 허용하는 곳이고, 수집할 때마다 목록 첫 쪽만 한 번 읽습니다.&#10;시간당 = 지난 수집 뒤 늘어난 댓글 ÷ 지난 시간. 처음 본 글은 올린 뒤 평균입니다.&#10;제목과 링크만 보여 줍니다. 욕설은 ○ 로 가리고, 혐오 · 성적인 제목과 주식과 상관없는 잡담은 뺍니다. 커뮤니티 글에는 개인 의견과 소문이 섞여 있습니다.&#10;네이버 · 네이트 뉴스 댓글은 수집을 막고 있어(robots.txt) 쓰지 않습니다.">i</span>
+      <span class="sorts" id="bzSorts"><button type="button" data-s="sp" class="on">지금 빠른 순</button><button type="button" data-s="cm">댓글 많은 순</button></span></h2>
+    <div class="bzf" id="bzSrc"></div>
+    <ol class="bz" id="buzz"></ol>
+    <button class="morebtn" id="bzMore" hidden>더 보기</button>
+  </section>
+
   <div class="g2">
     <section class="card">
       <h2>속보 · 단독 <span class="sub">최근 6시간</span></h2>
@@ -399,7 +429,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&am
 const CATS = ["국내주식", "미국주식", "코인", "경제 일반"];
 const CC = {"국내주식": "c-acc", "미국주식": "c-ok", "코인": "c-warn", "경제 일반": "c-un"};
 const GROUPS = [["kr", "국내 종목", "국내주식"], ["us", "미국 종목", "미국주식"], ["coin", "코인", "코인"]];
-const ST = {f: "all", sort: "k", nIss: 15, kwSort: "sc", nKw: 12};
+const ST = {f: "all", sort: "k", nIss: 15, kwSort: "sc", nKw: 12, bzSort: "sp", bzSrc: "all", nBz: 12};
 let R = null;
 
 const catChips = cs => (cs || []).map(c => `<span class="chip ${CC[c] || ""}">${esc(c)}</span>`).join("");
@@ -425,7 +455,7 @@ function renderTop() {
   $("fbar").innerHTML = [["all", "전체", s.n24]].concat(CATS.map(c => [c, c, c24[c]]))
     .map(([k, l, n]) => `<button type="button" class="fb${ST.f === k ? " on" : ""}" data-f="${esc(k)}">${esc(l)}<span class="n">${n == null ? "" : n}</span></button>`).join("");
   const top = (s.mtop || []).map(x => x[0]);
-  $("srcline").textContent = top.length ? `출처: ${top.join(" · ")} (각 언론사 RSS) · 구글 트렌드. 제목과 원문 링크만 보여 줍니다.` : "";
+  $("srcline").textContent = top.length ? `출처: ${top.join(" · ")} (각 언론사 RSS) · 구글 트렌드 · 커뮤니티(디시인사이드 · 아카라이브 · 코인판). 제목과 원문 링크만 보여 줍니다.` : "";
 }
 
 function renderIssues() {
@@ -489,6 +519,38 @@ function renderKws() {
   $("kwMore").hidden = L.length <= ST.nKw;
 }
 
+/* 댓글 폭발 — 커뮤니티 개념글, 출처별로 거를 수 있음 */
+function postAgo(t) {                      // t = "MM/DD HH:MM" (한국 시간)
+  const y = +R.built.slice(0, 4);
+  let d = new Date(`${y}-${t.slice(0, 2)}-${t.slice(3, 5)}T${t.slice(6)}:00+09:00`);
+  if (d - Date.now() > 864e5) d = new Date(`${y - 1}-${t.slice(0, 2)}-${t.slice(3, 5)}T${t.slice(6)}:00+09:00`);
+  const m = Math.max(0, Math.round((Date.now() - d) / 6e4));
+  return m < 60 ? `${Math.max(1, m)}분 전` : m < 1440 ? `${Math.floor(m / 60)}시간 전` : `${Math.floor(m / 1440)}일 전`;
+}
+function renderBuzz() {
+  if (!R.buzz) {
+    $("bzSrc").innerHTML = "";
+    $("buzz").innerHTML = `<li class="bzr empty">다음 수집 때부터 보입니다.</li>`;
+    $("bzMore").hidden = true;
+    return;
+  }
+  const all = R.buzz.filter(x => inF(x.cats));
+  const srcs = Object.keys(R.bsrc || {}).filter(s => all.some(x => x.src === s));
+  if (ST.bzSrc !== "all" && !srcs.includes(ST.bzSrc)) ST.bzSrc = "all";
+  $("bzSrc").innerHTML = [["all", "전체", all.length]].concat(srcs.map(s => [s, s, all.filter(x => x.src === s).length]))
+    .map(([k, l, n]) => `<button type="button" data-b="${esc(k)}"${ST.bzSrc === k ? ' class="on"' : ""}>${esc(l)}<span class="n">${n}</span></button>`).join("");
+  let L = all.filter(x => ST.bzSrc === "all" || x.src === ST.bzSrc);
+  if (ST.bzSort === "cm") L = L.slice().sort((a, b) => b.cm - a.cm || b.sp - a.sp);
+  const sp = v => v >= 10 ? Math.round(v) : v.toFixed(1);
+  $("buzz").innerHTML = L.length ? L.slice(0, ST.nBz).map((x, i) => `<li class="bzr"><span class="rk">${i + 1}</span><div>
+      ${link(x.h, x.u)}
+      <div class="m"><span class="sn">${esc(x.src)}</span>${x.head && x.head !== "일반" ? `<span>${esc(x.head)}</span>` : ""}<span>${postAgo(x.t)}</span>
+        <span>조회 ${x.v.toLocaleString()} · 추천 ${x.r.toLocaleString()}</span>${(x.ents || []).map(e => `<span class="chip ent">${esc(e)}</span>`).join("")}</div></div>
+      <div class="cmn"><b>${x.cm.toLocaleString()}</b><small>댓글</small><em class="${x.sp >= 10 ? "up" : ""}" title="${x.how === "since" ? "지난 수집 뒤 늘어난 속도" : "올린 뒤 평균 속도"}">시간당 +${sp(x.sp)}</em></div></li>`).join("")
+    : `<li class="bzr empty">${R.buzz.length ? "이 분류에 해당하는 글이 없습니다." : "지금 댓글이 몰린 커뮤니티 글이 없습니다."}</li>`;
+  $("bzMore").hidden = L.length <= ST.nBz;
+}
+
 function renderLists() {
   const B = (R.brk || []).filter(x => inF(x.cats));
   $("brk").innerHTML = B.length ? B.map(x => `<li><span class="t">${esc(x.t)}</span><span><span class="flag">${esc(x.flag)}</span> ${link(x.h.replace(/^\s*[\[【(]\s*(속보|단독|1보|2보|긴급)\s*[\]】)]\s*/, ""), x.u)}<span class="s">${esc(x.m)}</span></span></li>`).join("")
@@ -506,19 +568,24 @@ function renderLists() {
     (O.length ? `<div class="toth">다른 검색어: ${O.map(t => esc(t.q)).join(" · ")}</div>` : "");
 }
 
-function renderAll() { renderTop(); renderIssues(); renderEnts(); renderKws(); renderLists(); }
+function renderAll() { renderTop(); renderIssues(); renderEnts(); renderKws(); renderBuzz(); renderLists(); }
 
 document.addEventListener("click", e => {
   const ii = e.target.closest(".ii");
   if (ii) { e.preventDefault(); ii.classList.toggle("open"); return; }
   document.querySelectorAll(".ii.open").forEach(x => x.classList.remove("open"));
   const fb = e.target.closest(".fb");
-  if (fb) { ST.f = fb.dataset.f; ST.nIss = 15; ST.nKw = 12; renderAll(); return; }
+  if (fb) { ST.f = fb.dataset.f; ST.nIss = 15; ST.nKw = 12; ST.nBz = 12; renderAll(); return; }
   const so = e.target.closest("#sorts button");
   if (so) { ST.sort = so.dataset.s; document.querySelectorAll("#sorts button").forEach(b => b.classList.toggle("on", b === so)); renderEnts(); return; }
   const ks = e.target.closest("#kwSorts button");
   if (ks) { ST.kwSort = ks.dataset.s; ST.nKw = 12; document.querySelectorAll("#kwSorts button").forEach(b => b.classList.toggle("on", b === ks)); renderKws(); return; }
   if (e.target.closest("#kwMore")) { ST.nKw += 12; renderKws(); return; }
+  const bs = e.target.closest("#bzSorts button");
+  if (bs) { ST.bzSort = bs.dataset.s; ST.nBz = 12; document.querySelectorAll("#bzSorts button").forEach(b => b.classList.toggle("on", b === bs)); renderBuzz(); return; }
+  const bf = e.target.closest("#bzSrc button");
+  if (bf) { ST.bzSrc = bf.dataset.b; ST.nBz = 12; renderBuzz(); return; }
+  if (e.target.closest("#bzMore")) { ST.nBz += 12; renderBuzz(); return; }
   if (e.target.closest("#issMore")) { ST.nIss += 15; renderIssues(); }
 });
 
