@@ -393,7 +393,7 @@ ul.ls .ents{display:inline-flex;gap:4px;margin-right:6px}
 
   <section class="card" id="bzCard">
     <h2>댓글 폭발 <span class="sub" id="bzSub">주식 · 코인 커뮤니티 · 최근 24시간</span>
-      <span class="ii" tabindex="0" data-tip="주식 · 코인 커뮤니티의 개념글(추천을 많이 받은 글) 중 최근 24시간에 올라온 글을 댓글이 빨리 늘어난 순서로 보여 줍니다.&#10;출처: 디시인사이드 한국주식 · 미국주식 · 비트코인 갤러리, 아카라이브 주식 채널, 코인판 HOT. 모두 수집을 허용하는 곳이고, 수집할 때마다 목록 첫 쪽만 한 번 읽습니다.&#10;시간당 = 지난 수집 뒤 늘어난 댓글 ÷ 지난 시간. 처음 본 글은 올린 뒤 평균입니다.&#10;제목과 링크만 보여 줍니다. 욕설은 ○ 로 가리고, 혐오 · 성적인 제목과 주식과 상관없는 잡담은 뺍니다. 커뮤니티 글에는 개인 의견과 소문이 섞여 있습니다.&#10;네이버 · 네이트 뉴스 댓글은 수집을 막고 있어(robots.txt) 쓰지 않습니다.">i</span>
+      <span class="ii" tabindex="0" data-tip="주식 · 코인 커뮤니티의 개념글(추천을 많이 받은 글) 중 최근 24시간에 올라온 글을 댓글이 빨리 늘어난 순서로 보여 줍니다.&#10;출처: 디시인사이드 한국주식 · 코스피 · 미국주식 · 해외주식 · 나스닥 · 비트코인 갤러리. 수집을 허용하는 곳이고, 수집할 때마다 개념글 목록 첫 쪽만 한 번 읽습니다.&#10;시간당 = 지난 수집 뒤 늘어난 댓글 ÷ 지난 시간. 처음 본 글은 올린 뒤 평균입니다.&#10;제목과 링크만 보여 줍니다. 욕설은 ○ 로 가리고, 혐오 · 성적인 제목과 게시판 운영 글은 뺍니다. 커뮤니티 글에는 개인 의견과 소문이 섞여 있습니다.&#10;네이버 · 네이트 뉴스 댓글은 수집을 막고 있어(robots.txt) 쓰지 않습니다.">i</span>
       <span class="sorts" id="bzSorts"><button type="button" data-s="sp" class="on">지금 빠른 순</button><button type="button" data-s="cm">댓글 많은 순</button></span></h2>
     <div class="bzf" id="bzSrc"></div>
     <ol class="bz" id="buzz"></ol>
@@ -455,7 +455,7 @@ function renderTop() {
   $("fbar").innerHTML = [["all", "전체", s.n24]].concat(CATS.map(c => [c, c, c24[c]]))
     .map(([k, l, n]) => `<button type="button" class="fb${ST.f === k ? " on" : ""}" data-f="${esc(k)}">${esc(l)}<span class="n">${n == null ? "" : n}</span></button>`).join("");
   const top = (s.mtop || []).map(x => x[0]);
-  $("srcline").textContent = top.length ? `출처: ${top.join(" · ")} (각 언론사 RSS) · 구글 트렌드 · 커뮤니티(디시인사이드 · 아카라이브 · 코인판). 제목과 원문 링크만 보여 줍니다.` : "";
+  $("srcline").textContent = top.length ? `출처: ${top.join(" · ")} (각 언론사 RSS) · 구글 트렌드 · 커뮤니티(디시인사이드). 제목과 원문 링크만 보여 줍니다.` : "";
 }
 
 function renderIssues() {

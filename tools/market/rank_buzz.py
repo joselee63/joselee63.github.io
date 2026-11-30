@@ -1,9 +1,9 @@
 """댓글 폭발 (랭킹 뉴스 rank.json 의 buzz) — 주식 · 코인 커뮤니티에서 댓글이 빨리 늘어난 글. rank_news.py 가 부름
 
 출처 (2026-11-30 robots.txt 허용 확인, 실행마다 목록 첫 쪽만 한 번씩 요청 · 글 본문은 받지 않음)
-  · 디시인사이드 한국주식 · 미국주식 마이너 갤러리, 비트코인 갤러리 — 개념글 목록
-  · 아카라이브 주식 채널 — 개념글 목록
-  · 코인판 — HOT 게시물
+  · 디시인사이드 한국주식 · 코스피 · 미국주식 · 해외주식 · 나스닥 마이너 갤러리, 비트코인 갤러리 — 개념글 목록 (100개)
+  · 아카라이브 주식 채널 개념글 · 코인판 HOT 도 robots.txt 는 허용하지만 GitHub 서버 접속을 거부(HTTPError)해서 꺼 둠.
+    차단을 우회하지 않는다. 내 PC 에서는 받아짐 — 파서는 남겨 둠.
   네이버 · 네이트 뉴스 댓글은 robots.txt 가 수집을 막고, 다음은 댓글 순위 페이지가 없어져서 쓰지 않는다.
   클리앙 주식한당은 글 · 댓글이 너무 적어(첫 쪽 30글이 일주일치, 댓글 0~1개) 뺐다.
 보여 주는 것: 제목(욕설은 ○ 로 가림, 혐오 표현 · 성적인 제목은 뺌) · 원문 링크 · 댓글 · 조회 · 추천 수
@@ -23,10 +23,14 @@ DC = "https://gall.dcinside.com"
 # (키, 표시 이름, 주소, 기본 분류, 읽는 방식)
 SRC = [
     ("dc_kr", "디시 한국주식", DC + "/mgallery/board/lists/?id=krstock&exception_mode=recommend&list_num=100", "국내주식", "dc"),
+    ("dc_kospi", "디시 코스피", DC + "/mgallery/board/lists/?id=kospi&exception_mode=recommend&list_num=100", "국내주식", "dc"),
     ("dc_us", "디시 미국주식", DC + "/mgallery/board/lists/?id=stockus&exception_mode=recommend&list_num=100", "미국주식", "dc"),
+    ("dc_ten", "디시 해외주식", DC + "/mgallery/board/lists/?id=tenbagger&exception_mode=recommend&list_num=100", "미국주식", "dc"),
+    ("dc_ndq", "디시 나스닥", DC + "/mgallery/board/lists/?id=nasdaq&exception_mode=recommend&list_num=100", "미국주식", "dc"),
     ("dc_btc", "디시 비트코인", DC + "/board/lists/?id=bitcoins_new1&exception_mode=recommend", "코인", "dc"),
-    ("arca", "아카라이브 주식", "https://arca.live/b/stock?mode=best", None, "arca"),
-    ("coinpan", "코인판", "https://coinpan.com/hot", "코인", "coinpan"),
+    # GitHub 서버에서 거부됨(2026-11-30) — 다시 받아지면 켬
+    # ("arca", "아카라이브 주식", "https://arca.live/b/stock?mode=best", None, "arca"),
+    # ("coinpan", "코인판", "https://coinpan.com/hot", "코인", "coinpan"),
 ]
 WINDOW_H, KEEP_H, MIN_CM = 24, 48, 5
 SKIP_HEAD = re.compile(r"공지|AD|설문|광고|이벤트|홍보")
@@ -36,7 +40,7 @@ MASK = re.compile(r"씨\s?발|시발(?!점)|씨바|씹|ㅅㅂ|ㅆㅂ|ㅄ|ㅂㅅ|
                   r"(?<![가-힣ㄱ-ㅎㅏ-ㅣ])ㅗ+(?![가-힣ㄱ-ㅎㅏ-ㅣ])")
 # 혐오 · 성적인 표현 · 극단적인 말이 든 제목은 아예 뺌
 DROP = re.compile(r"홍어|짱깨|짱개|쪽바리|틀딱|한남충|김치녀|된장녀|메갈|일베충|급식충|맘충|똥남아|ㅗㅜㅑ|섹스|섹드립|창녀|오나홀|야동|딸딸|떡치|"
-                  r"자살|뒤져라|죽어라|한강\s?(물|가|간다|각|행)|"
+                  r"(?<![가-힣])[보자]지(?=[^\s가-힣]|$)|자살|뒤져라|죽어라|한강\s?(물|가|간다|각|행)|"
                   r"차단\s?예정|차단당|파딱|매니저|갤\s?규칙|이용\s?규칙|^주챈")          # 끝 줄 = 게시판 운영 이야기
 # 아카라이브는 잡담(💬)이 많아서, 이 머리말이거나 제목에 돈 · 시장 이야기가 있는 글만 (디시 · 코인판은 주식 · 코인 게시판 개념글이라 그대로)
 OK_HEAD = {"포폴·계좌인증", "분석", "정보", "지식보관소"}
@@ -65,7 +69,8 @@ def parse_dc(soup, base, now):
         d = r.select_one("td.gall_date")
         if not (no and a and d and d.get("title")) or not no.get_text(strip=True).isdigit():
             continue
-        head = (r.select_one("td.gall_subject") or no).get_text(strip=True)
+        hs = list((r.select_one("td.gall_subject") or no).stripped_strings)
+        head = re.sub(r"[^\w가-힣·&]+", "", hs[-1]) if hs else ""         # 말머리는 짧은 이름 · 긴 이름 두 번 들어 있음 → 마지막(긴 것)만
         if SKIP_HEAD.search(head):
             continue
         m = re.search(r"[?&]id=([\w-]+).*?[&?]no=(\d+)", a["href"])
