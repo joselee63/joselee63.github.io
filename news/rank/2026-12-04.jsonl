@@ -1084,6 +1084,7 @@
 {"t": "14:10", "m": "뉴시스", "h": "피노, 무역의 날 '5천만불 수출의 탑' 수상", "u": "https://www.newsis.com/view/NISX20261204_0003896137", "f": "nsis_b"}
 {"t": "14:10", "m": "뉴시스", "h": "우리금융, 3500억 글로벌 사모대출 펀드 2호 조성", "u": "https://www.newsis.com/view/NISX20261204_0003896116", "f": "nsis_b"}
 {"t": "14:10", "m": "코인리더스", "h": "ETH 현물 ETF 2047억원 순유출", "u": "https://www.coinreaders.com/275846", "f": "coinr"}
+{"t": "14:10", "m": "한국경제", "h": "수출 6배 뛰었다…삼성 손잡은 '이곳' 대박 났다", "u": "https://www.hankyung.com/article/202612049877i", "f": "hk_eco"}
 {"t": "14:11", "m": "연합뉴스", "h": "자체 효모·감압 증류 프리미엄 소주…나라셀라, '나라25' 출시", "u": "https://www.yna.co.kr/view/AKR20261204080900030", "f": "yna_eco"}
 {"t": "14:11", "m": "동아일보", "h": "‘300억 사기 혐의’ 차가원 회사, 대출금 못 갚아 한남동 빌라 또 경매", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143711/1", "f": "donga"}
 {"t": "14:11", "m": "뉴시스", "h": "노무라 \"美규제에 中 반도체 지출 내부 업체로…年26조원 규모\"", "u": "https://www.newsis.com/view/NISX20261204_0003896008", "f": "nsis_e"}
@@ -1095,11 +1096,13 @@
 {"t": "14:15", "m": "코인리더스", "h": "세일러 \"AI·양자, 비트코인(BTC) 실제 위협 확인된 바 없어\"", "u": "https://www.coinreaders.com/275844", "f": "coinr"}
 {"t": "14:16", "m": "동아일보", "h": "신현송 “기후 위험, 지평선 너머 일 아냐…통화정책에도 영향”", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143762/1", "f": "donga"}
 {"t": "14:16", "m": "조선비즈", "h": "[속보] 코스닥, 4% 급락에 ‘매도 사이드카’ 발동…710선", "u": "https://biz.chosun.com/stock/stock_general/2026/12/04/RGX65OT4B5GEPNZ47KGGMCQEPI/", "f": "cbiz"}
+{"t": "14:16", "m": "한국경제", "h": "\"그냥 마운자로 맞을래요\" 돌변하자…직격탄 맞은 업계 [이슈+]", "u": "https://www.hankyung.com/article/202612049180g", "f": "hk_eco"}
 {"t": "14:18", "m": "연합뉴스", "h": "관세청, 무도 유단자·특수부대 출신 15명 마약수사관 임용", "u": "https://www.yna.co.kr/view/AKR20261204102600002", "f": "yna_eco"}
 {"t": "14:19", "m": "연합뉴스", "h": "현대건설, 5조5천억원 압구정3 재건축 도급계약…역대 최대 규모", "u": "https://www.yna.co.kr/view/AKR20261204104900003", "f": "yna_eco"}
 {"t": "14:19", "m": "블록미디어", "h": "[속보] 코스피 4.8% 급락에 매도 사이드카 발동", "u": "https://www.blockmedia.co.kr/archives/1174490?utm_source=general&utm_medium=rss", "f": "block"}
 {"t": "14:20", "m": "연합뉴스", "h": "소노 비발디파크 '더블랙반', 건설정보모델링 어워즈 최우수상", "u": "https://www.yna.co.kr/view/AKR20261204101900030", "f": "yna_eco"}
 {"t": "14:20", "m": "연합뉴스", "h": "부산항만공사, 북항 돔 아레나 건립 계획 조건부 동의", "u": "https://www.yna.co.kr/view/AKR20261204103400051", "f": "yna_eco"}
+{"t": "14:20", "m": "한국경제", "h": "뤼튼, IPO 주관사단에 모간스탠리 합류…해외 투자자 공략", "u": "https://www.hankyung.com/article/202612049911i", "f": "hk_eco"}
 {"t": "14:21", "m": "연합뉴스", "h": "전남광주 경제교육센터 통합…운영기관 광주연구원 선정", "u": "https://www.yna.co.kr/view/AKR20261204104700054", "f": "yna_eco"}
 {"t": "14:21", "m": "연합뉴스", "h": "HUG, 미분양관리지역 5곳 지정…천안·거제 추가", "u": "https://www.yna.co.kr/view/AKR20261204105600003", "f": "yna_eco"}
 {"t": "14:22", "m": "매일경제", "h": "“합성인줄 알았는데”…‘무단 사용논란’ 팔로우 1억2천 유명 방송인, 날벼락", "u": "https://www.mk.co.kr/news/world/12226137", "f": "mk_int"}
@@ -1115,9 +1118,57 @@
 {"t": "14:26", "m": "연합뉴스", "h": "'사형선고' 하시나 전 방글라 총리 \"귀국 일자·경로 안 밝혀\"", "u": "https://www.yna.co.kr/view/AKR20261204100900009", "f": "yna_int"}
 {"t": "14:27", "m": "뉴시스", "h": "신한은행, 체험형 청년인턴 60명 채용…외국인 유학생까지 확대", "u": "https://www.newsis.com/view/NISX20261204_0003896172", "f": "nsis_b"}
 {"t": "14:28", "m": "동아일보", "h": "‘약국 뷰티’ 뜨는데…약처럼 광고한 화장품, 잇단 광고정지 처분", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143829/1", "f": "donga"}
+{"t": "14:28", "m": "연합뉴스", "h": "시큐레터, 3억원 유상증자…임차성에 제3자배정", "u": "https://www.yna.co.kr/view/AKR20261204107200008", "f": "yna_eco"}
 {"t": "14:29", "m": "매일경제", "h": "[속보] 코스닥 4.8% 급락…매도 사이드카 발동", "u": "https://www.mk.co.kr/news/stock/12226141", "f": "mk_stk"}
 {"t": "14:29", "m": "뉴시스", "h": "알테오젠, 1억불 수출의 탑 수상…\"파트너십 성과\"", "u": "https://www.newsis.com/view/NISX20261204_0003896176", "f": "nsis_b"}
 {"t": "14:30", "m": "조선비즈", "h": "증시 대기자금 8거래일 새 7.8조 증가… ‘빚투’는 10일 연속 줄었다", "u": "https://biz.chosun.com/stock/stock_general/2026/12/04/GYAFFM27YBGF7OY3C652IBUYFM/", "f": "cbiz"}
 {"t": "14:30", "m": "뉴시스", "h": "'바이오 한파' 무섭다…이노보도, IPO 철회키로", "u": "https://www.newsis.com/view/NISX20261204_0003896119", "f": "nsis_b"}
+{"t": "14:30", "m": "연합뉴스", "h": "나이스신평 \"내년 대형 증권사 실적 둔화…기업금융 수익 점검\"", "u": "https://www.yna.co.kr/view/AKR20261204105000008", "f": "yna_eco"}
+{"t": "14:30", "m": "연합뉴스", "h": "[연합뉴스 이 시각 헤드라인] - 14:30", "u": "https://www.yna.co.kr/view/AKR20261204103300011", "f": "yna_eco"}
+{"t": "14:30", "m": "연합뉴스", "h": "WSJ \"오픈AI 성장 정체…4분기 매출, 내부 목표 20% 미달\"", "u": "https://www.yna.co.kr/view/AKR20261204106000009", "f": "yna_mkt"}
 {"t": "14:31", "m": "코인리더스", "h": "[AI 자산관리] AI가 내 카드로 결제…‘챗GPT 월렛’ 미국서 먼저", "u": "https://www.coinreaders.com/275848", "f": "coinr"}
 {"t": "14:31", "m": "코인리더스", "h": "[ETF 플로우] 비트코인(BTC) ETF 9,430억원 순유출…이더리움(ETH) 13거래일 연속 유출", "u": "https://www.coinreaders.com/275847", "f": "coinr"}
+{"t": "14:32", "m": "연합뉴스", "h": "中, 군사용 휴머노이드 첫 공개…'로봇늑대'와 협동작전 시연", "u": "https://www.yna.co.kr/view/AKR20261204103800083", "f": "yna_int"}
+{"t": "14:32", "m": "동아일보", "h": "오픈AI 매출 부진 소식에 코스닥 급락…매도 사이드카 발동", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143856/1", "f": "donga"}
+{"t": "14:32", "m": "이데일리", "h": "김정관 장관, 수출 1조달러 이후 청사진…“교역국과 함께 성장”", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03073366645675240", "f": "edaily"}
+{"t": "14:34", "m": "이데일리", "h": "AI가 생산 조건 찾고 설비 제어…인터엑스, 제조 AI로 코스닥 노크[IPO 출사표]", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03093046645675240", "f": "edaily"}
+{"t": "14:35", "m": "코인리더스", "h": "코인베이스(COIN)·트럼프 미디어(DJT) 밀착 논란...\"은행 인가 한 달 만에 대출\"", "u": "https://www.coinreaders.com/275849", "f": "coinr"}
+{"t": "14:37", "m": "동아일보", "h": "윤호중 행안 “추미애, 경기도 재정위기 과장해 유감”", "u": "https://www.donga.com/news/Society/article/all/20261204/135143634/1", "f": "donga"}
+{"t": "14:38", "m": "뉴시스", "h": "코스닥, 매도 사이드카 발동…장중 5%대 급락", "u": "https://www.newsis.com/view/NISX20261204_0003896222", "f": "nsis_b"}
+{"t": "14:40", "m": "한국경제", "h": "대학 등록금 벌려 집 벽면에 광고 붙인 美 17세…몇 주 만에 1만8000달러 벌어", "u": "https://www.hankyung.com/article/202612048845i", "f": "hk_int"}
+{"t": "14:42", "m": "연합뉴스", "h": "수출 1조달러 유공자에 628점 포상…삼전닉스 부사장 금탑훈장(종합)", "u": "https://www.yna.co.kr/view/AKR20261204040651003", "f": "yna_eco"}
+{"t": "14:42", "m": "코인리더스", "h": "암호화폐 거래소 제미니, 클라우드플레어 서비스 아마존 이전 검토", "u": "https://www.coinreaders.com/275851", "f": "coinr"}
+{"t": "14:43", "m": "동아일보", "h": "개인정보보호까지 빗장 단단히…한국모바일인증, 국가 인증 ISMS-P 획득", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143928/1", "f": "donga"}
+{"t": "14:44", "m": "연합뉴스", "h": "K바이오 과제는…전문가 \"바이오 원부자재 국산화 추진해야\"", "u": "https://www.yna.co.kr/view/AKR20261204098600017", "f": "yna_eco"}
+{"t": "14:44", "m": "연합뉴스", "h": "[속보] 코스닥 이어 코스피도 매도 사이드카…4%대 급락", "u": "https://www.yna.co.kr/view/AKR20261204110800008", "f": "yna_eco"}
+{"t": "14:44", "m": "조선비즈", "h": "[속보] 코스닥 이어 코스피도 ‘매도 사이드카’…4% 급락해 5200선", "u": "https://biz.chosun.com/stock/stock_general/2026/12/04/ZBBXBX6WR5FAVD7AESNXYWH45M/", "f": "cbiz"}
+{"t": "14:44", "m": "뉴시스", "h": "[속보]코스닥 이어 코스피도 매도 사이드카 발동…4.8% 급락", "u": "https://www.newsis.com/view/NISX20261204_0003896204", "f": "nsis_b"}
+{"t": "14:44", "m": "뉴시스", "h": "[인사]라이나생명", "u": "https://www.newsis.com/view/NISX20261204_0003896208", "f": "nsis_b"}
+{"t": "14:45", "m": "연합뉴스", "h": "전북은행 \"카드 쓰면 추첨해 캐시백\" 연말 감사 이벤트", "u": "https://www.yna.co.kr/view/AKR20261204109200055", "f": "yna_eco"}
+{"t": "14:45", "m": "연합뉴스", "h": "강북구, 2027년 노인일자리 참여자 4천77명 모집", "u": "https://www.yna.co.kr/view/AKR20261204111000004", "f": "yna_eco"}
+{"t": "14:45", "m": "연합뉴스", "h": "부산항만공사, 북항 돔 조건부 동의…부산시 \"검토해볼 만\"(종합)", "u": "https://www.yna.co.kr/view/AKR20261204103451051", "f": "yna_eco"}
+{"t": "14:45", "m": "매일경제", "h": "日언론 “한일, 1월 초 일본 온천마을서 정상회담”", "u": "https://www.mk.co.kr/news/world/12226159", "f": "mk_int"}
+{"t": "14:45", "m": "디지털애셋", "h": "[영상] 가상자산 양자 위협 공포 원인 톺아보기", "u": "https://www.digitalasset.works/news/articleView.html?idxno=44804", "f": "dasset"}
+{"t": "14:47", "m": "연합뉴스", "h": "日법원 \"재일교포에 차별적 요구 호텔, 사과하고 250만원 지급\"", "u": "https://www.yna.co.kr/view/AKR20261204106500009", "f": "yna_int"}
+{"t": "14:47", "m": "한국경제", "h": "오픈AI 무슨 일?…\"신버전 부진에 4분기 내부 목표 20% 미달\"", "u": "https://www.hankyung.com/article/2026120499827", "f": "hk_int"}
+{"t": "14:47", "m": "파이낸셜뉴스", "h": "[속보] 코스피도 매도 사이드카... 4%대 급락", "u": "https://www.fnnews.com/news/202612041446528275", "f": "fn"}
+{"t": "14:47", "m": "코인리더스", "h": "신규 익명 주소 3개, $779만 ZEC 출금", "u": "https://www.coinreaders.com/275852", "f": "coinr"}
+{"t": "14:48", "m": "매일경제", "h": "[속보] 코스닥 이어 코스피도 매도 사이드카…4%대 급락", "u": "https://www.mk.co.kr/news/stock/12226166", "f": "mk_stk"}
+{"t": "14:48", "m": "코인리더스", "h": "코스피 매도 사이드카 발동", "u": "https://www.coinreaders.com/275853", "f": "coinr"}
+{"t": "14:49", "m": "연합뉴스", "h": "광주 가전·뿌리기업 58% \"향후 중장년 채용 가능성 있다\"", "u": "https://www.yna.co.kr/view/AKR20261204110300054", "f": "yna_eco"}
+{"t": "14:49", "m": "동아일보", "h": "[속보]코스닥 이어 코스피도 매도 사이드카…4%대 급락", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143953/1", "f": "donga"}
+{"t": "14:51", "m": "이데일리", "h": "[인사] 산업통상부", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03191446645675240", "f": "edaily"}
+{"t": "14:54", "m": "연합뉴스", "h": "[게시판] 신한은행, 동계 체험형 청년인턴 채용", "u": "https://www.yna.co.kr/view/AKR20261204112600002", "f": "yna_eco"}
+{"t": "14:55", "m": "동아일보", "h": "한국정보인증, 공동인증서용 ‘양자내성암호’ 솔루션 상용화", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143851/1", "f": "donga"}
+{"t": "14:55", "m": "헤럴드경제", "h": "“1000만원 맡겼더니 300만원 차이?” 같은 저위험 퇴직연금의 배신 [예은이]", "u": "https://biz.heraldcorp.com/article/10959452", "f": "herald"}
+{"t": "14:55", "m": "코인리더스", "h": "올해 25% 줄었는데...도요타(TM), 2027년 RAV4 판매 신기록 확신", "u": "https://www.coinreaders.com/275850", "f": "coinr"}
+{"t": "14:56", "m": "뉴시스", "h": "인도, 기준금리 6.0%로 0.5%P↑…\"추가 인상 여지 열어놔\"", "u": "https://www.newsis.com/view/NISX20261204_0003896273", "f": "nsis_e"}
+{"t": "14:56", "m": "이데일리", "h": "\"내년에도 반도체가 성장 이끌 것…소비 회복 속도가 변수\"", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03207846645675240", "f": "edaily"}
+{"t": "14:57", "m": "헤럴드경제", "h": "[헤럴드pic] 13% 가까이 떨어진 비트코인", "u": "https://biz.heraldcorp.com/article/10959484", "f": "herald"}
+{"t": "14:57", "m": "코인리더스", "h": "비트코인, 원화마켓서 7,000만원선 반납…2024년 2월 이후 처음", "u": "https://www.coinreaders.com/275854", "f": "coinr"}
+{"t": "14:58", "m": "헤럴드경제", "h": "[헤럴드pic] 폭락한 비트코인", "u": "https://biz.heraldcorp.com/article/10959485", "f": "herald"}
+{"t": "14:58", "m": "코인리더스", "h": "3대 선물 거래소 BTC 무기한 선물 롱숏 비율", "u": "https://www.coinreaders.com/275855", "f": "coinr"}
+{"t": "14:59", "m": "동아일보", "h": "KT, 상무보·경영임원 25% 줄였다…임원 슬림화 속 AX 강화", "u": "https://www.donga.com/news/Economy/article/all/20261204/135144021/1", "f": "donga"}
+{"t": "15:00", "m": "코인리더스", "h": "관세청, 무도 유단자·특수부대 출신 15명 마약수사관 임용", "u": "https://www.coinreaders.com/275858", "f": "coinr"}
+{"t": "15:00", "m": "코인리더스", "h": "관세청, 무도 유단자·특수부대 출신 15명 마약수사관 임용", "u": "https://www.coinreaders.com/275857", "f": "coinr"}
+{"t": "15:00", "m": "코인리더스", "h": "'AI 위협론' 가상자산 시장서 3조원대 청산…거래량은 '쑥'", "u": "https://www.coinreaders.com/275856", "f": "coinr"}
