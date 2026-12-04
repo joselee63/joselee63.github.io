@@ -1,0 +1,47 @@
+name: macro
+# 데일리 매크로(macro.html) 글·숫자만 사이트에 바로 반영 — 전체 빌드(daily.yml)를 기다리지 않음
+#   내 PC 의 tools/macro (Claude 예약 작업, 평일 아침)가 main 의 macro/ 를 바꿔 push 하면
+#   gh-pages 의 macro/ 만 교체한다. (daily.yml 전체 빌드 때도 build_site.py 가 macro/ 를 복사하므로 사라지지 않음)
+on:
+  push:
+    branches: [main]
+    paths: ["macro/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: macro-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: src
+          sparse-checkout: macro
+
+      - name: gh-pages 에 macro/ 만 반영
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in 1 2 3; do
+            rm -rf pages
+            git clone -q --depth 1 --filter=blob:none --sparse -b gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages
+            git -C pages sparse-checkout set macro
+            rm -rf pages/macro && cp -r src/macro pages/macro
+            cd pages
+            git add -A macro
+            if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -q -m "macro ${GITHUB_SHA::7}"
+            if git push -q origin gh-pages; then echo "매크로 반영 완료"; exit 0; fi
+            cd ..
+            echo "push 실패(전체 빌드와 겹침?) — ${i}번째 재시도"; sleep 15
+          done
+          exit 1
