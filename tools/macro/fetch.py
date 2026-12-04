@@ -11,10 +11,12 @@ from collect import S, allowed, clean
 
 
 def text_of(html):
-    html = re.sub(r"(?is)<(script|style|noscript|svg|nav|footer|header|form|aside)\b.*?</\1>", " ", html)
+    h1 = re.search(r"(?is)<h1\b[^>]*>(.*?)</h1>", html)              # 글 제목 다음부터 읽음 → 앞쪽 메뉴 글자를 건너뜀
+    title = clean(h1.group(1)) if h1 else ""
+    html = re.sub(r"(?is)<(script|style|noscript|svg|nav|footer|header|form|aside)\b.*?</\1>", " ", html[h1.end():] if h1 else html)
     m = re.search(r"(?is)<(article|main)\b.*?</\1>", html)
     body = m.group(0) if m and len(m.group(0)) > 2000 else html
-    parts = []
+    parts = ["## " + title] if title else []
     for tag, inner in re.findall(r"(?is)<(h1|h2|h3|p|li|blockquote)\b[^>]*>(.*?)</\1>", body):
         t = clean(inner)
         if len(t) < 25 and tag in ("p", "li"):

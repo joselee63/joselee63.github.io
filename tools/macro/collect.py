@@ -10,8 +10,12 @@ python collect.py [--date YYYY-MM-DD] [--hours N]
   선물·환율·원자재·지수 야후 차트 (사이트의 다른 화면도 이미 씀)
   연준 경로             30일 연방기금 선물(ZQ) 월물 → 100 − 가격 = 그 달 평균 정책금리 기대
   이익 전망             매매 데스크가 모으는 선행 EPS(야후) — 시총 상위 합계의 30일 변화만 (이 PC 자료)
-헤드라인
-  중앙은행·해외 리서치·해외 뉴스·한국 매크로 RSS. robots.txt 가 막은 곳은 건너뜀.
+헤드라인 (robots.txt 가 막은 곳은 건너뜀 · 한국 언론 기사는 모으지 않음)
+  중앙은행 RSS · 해외 은행·운용사 리서치(ING·아문디 RSS, MUFG·골드만삭스·JP모건 사이트맵)
+  반도체 업계(트렌드포스 보도자료 목록·DRAMeXchange RSS·카운터포인트 사이트맵) · 해외 언론 RSS
+이 PC 자료 (input.md 에만 — 사이트에는 안 올림)
+  메모리 현물가   DRAMeXchange 첫 화면 표 → macro-work/memory_spot.json 에 날마다 쌓아 1주·1달 변화 계산
+  국내 증권사 리포트 요약   리포트 탭(tools/report_digest) 결과 %LOCALAPPDATA%/krsc-reports/out — 2차 자료
 """
 import argparse
 import csv
@@ -21,6 +25,7 @@ import html
 import io
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -92,7 +97,9 @@ FEEDS = [
     ("boe", "영란은행", "cb", "https://www.bankofengland.co.uk/rss/news"),
     ("bis", "BIS (중앙은행 연설)", "cb", "https://www.bis.org/doclist/cbspeeches.rss"),
     ("ing", "ING THINK", "rs", "https://think.ing.com/rss/"),
+    ("amundi", "Amundi 리서치", "rs", "https://research-center.amundi.com/rss.xml"),
     ("eia", "미 에너지정보청", "rs", "https://www.eia.gov/rss/todayinenergy.xml"),
+    ("dramx", "DRAMeXchange (트렌드포스)", "sc", "https://www.dramexchange.com/rss.xml"),
     ("cnbc_e", "CNBC (경제)", "nw", "https://www.cnbc.com/id/20910258/device/rss/rss.html"),
     ("cnbc_f", "CNBC (금융)", "nw", "https://www.cnbc.com/id/10000664/device/rss/rss.html"),
     ("ft", "FT (마켓)", "nw", "https://www.ft.com/markets?format=rss"),
@@ -103,10 +110,34 @@ FEEDS = [
     ("nikkei", "Nikkei Asia", "nw", "https://asia.nikkei.com/rss/feed/nar"),
     ("scmp", "SCMP (중국 경제)", "nw", "https://www.scmp.com/rss/318421/feed"),
     ("bbc", "BBC (비즈니스)", "nw", "https://feeds.bbci.co.uk/news/business/rss.xml"),
-    ("einfo", "연합인포맥스", "kr", "https://news.einfomax.co.kr/rss/allArticle.xml"),
-    ("yna", "연합뉴스 (경제)", "kr", "https://www.yna.co.kr/rss/economy.xml"),
+    # 한국 언론(연합인포맥스·연합뉴스 등)은 2026-12-04 사용자 요청으로 뺌 — 가공·왜곡이 심해 원문 우선
 ]
-KIND = {"cb": "중앙은행", "rs": "해외 리서치", "nw": "해외 뉴스", "kr": "한국"}
+# RSS 가 없는 곳: 사이트맵(<loc>·<lastmod>)에서 새 글 주소 → 글 페이지의 og:title·description
+#   (키, 이름, 종류, 사이트맵들, 주소 패턴, 최대 건수, 제목·요약에 있어야 할 말(없으면 None))
+SITEMAPS = [
+    ("mufg", "MUFG Research", "rs", ["https://www.mufgresearch.com/sitemap"],
+     r"mufgresearch\.com/(fx|macro|rates|commodities|em|credit|economics)/[^/]+/?$", 10, None),
+    ("gs", "Goldman Sachs Insights", "rs", ["https://www.goldmansachs.com/sitemap-1.xml"],
+     r"goldmansachs\.com/insights/articles/[\w-]+/?$", 5, None),
+    ("jpm", "J.P. Morgan Research", "rs", ["https://www.jpmorgan.com/US/en/sitemap.xml"],
+     r"jpmorgan\.com/insights/(global-research|markets-and-economy)/", 5, None),
+    ("cpr", "Counterpoint Research", "sc", ["https://counterpointresearch.com/en/insights/sitemap/{this}.xml",
+                                            "https://counterpointresearch.com/en/insights/sitemap/{prev}.xml"],
+     r"counterpointresearch\.com/en/insights/", 6,
+     r"\b(semiconductors?|chips?|chipmakers?|foundr(y|ies)|memory|dram|nand|hbm|wafers?|gpus?|ai|servers?|data ?cent(er|re)s?|"
+     r"hyperscalers?|nvidia|tsmc|samsung|sk hynix|micron|capex|export controls?)\b"),
+]
+TRENDFORCE = "https://www.trendforce.com/presscenter/news"          # 보도자료 목록(주소에 날짜) — 반도체 말이 든 것만
+DRAMX = "https://www.dramexchange.com/"                              # 메모리 현물가 표
+MEM_ITEMS = [                                                        # (표 속 이름, 우리 이름)
+    ("DDR5 16Gb (2Gx8) 4800/5600", "DDR5 16Gb 칩 현물"),
+    ("DDR4 16Gb (2Gx8) 3200", "DDR4 16Gb 칩 현물"),
+    ("DDR5 RDIMM 32GB 4800/5600", "서버용 DDR5 32GB 모듈"),
+    ("512Gb TLC", "낸드 512Gb TLC 웨이퍼"),
+    ("MLC 64Gb 8GBx8", "낸드 MLC 64Gb 칩"),
+]
+DIGEST = Path(os.environ.get("KRSC_REPORTS_HOME") or Path(os.environ.get("LOCALAPPDATA", str(Path.home()))) / "krsc-reports") / "out"
+KIND = {"cb": "중앙은행", "rs": "해외 리서치 (은행·운용사·통계기관)", "sc": "반도체 업계", "nw": "해외 뉴스"}
 # 분류 (위에서부터 처음 맞는 것). 한국 매체·해외 뉴스는 어디에도 안 맞으면 버림
 #   (키, 이름, 영어 기사용, 한국 기사 제목용 — 한국 쪽은 '수출 1조달러 포상' 같은 기사가 섞이지 않게 좁게)
 CATS = [
@@ -392,8 +423,7 @@ def tag(blk, *names):
 
 
 def feed(key, name, kind, url, since):
-    if kind in ("cb", "rs"):                                  # 중앙은행·리서치는 글이 드물어 최소 4일
-        since = min(since, now_kst() - dt.timedelta(hours=96))
+    since = slow_since(kind, since)
     if not allowed(url):
         log(f"  {name}: robots 금지 → 건너뜀")
         return []
@@ -408,22 +438,195 @@ def feed(key, name, kind, url, since):
     for i, blk in enumerate(blks):
         title = clean(tag(blk, "title"))
         link = clean(tag(blk, "link", "guid"))
+        if link.startswith("/"):                                   # 상대 주소 피드(DRAMeXchange)
+            link = up.urljoin(url, link)
         d = pdate(tag(blk, "pubDate", "published", "updated", "dc:date"))
         if d is None and undated and i < 12:
             d = now_kst()                                   # 날짜를 안 주는 피드(닛케이 아시아): 맨 위 12건만 '지금'으로
         if not title or not link.startswith("http") or not d or d < since or title.startswith("[게시판]"):
             continue
         desc = clean(tag(blk, "description", "summary", "content:encoded", "content"))[:600]
-        text = title if kind == "kr" else f"{title} {desc[:200]}"          # 한국 기사는 본문 첫줄이 잡다해 제목만
-        cat = next((k for k, rx in (CAT_RE_KO if kind == "kr" else CAT_RE) if rx.search(text)), None)
-        if cat is None:
-            if kind in ("nw", "kr"):
-                continue
-            cat = "rates" if kind == "cb" else "etc"
-        out.append({"src": name, "skey": key, "kind": kind, "cat": cat, "title": title, "link": link,
-                    "t": d.strftime("%Y-%m-%d %H:%M"), "desc": desc})
+        h = item(key, name, kind, title, link, d, desc)
+        if h:
+            out.append(h)
     log(f"  {name}: {len(out)}건")
     return out
+
+
+def slow_since(kind, since):
+    """중앙은행·리서치·반도체 업계는 글이 드물어 최소 4일"""
+    return min(since, now_kst() - dt.timedelta(hours=96)) if kind in ("cb", "rs", "sc") else since
+
+
+def item(key, name, kind, title, link, d, desc, need=None):
+    text = f"{title} {desc[:200]}"
+    if need and not re.search(need, title, re.I):                  # 거르는 말은 제목에서만 (리뷰·기기 글 빼기)
+        return None
+    cat = next((k for k, rx in CAT_RE if rx.search(text)), None)
+    if cat is None:
+        if kind in ("nw", "sc"):                                # 뉴스·반도체 업계는 분류에 안 맞으면 버림
+            return None
+        cat = "rates" if kind == "cb" else "etc"
+    return {"src": name, "skey": key, "kind": kind, "cat": cat, "title": title, "link": link,
+            "t": d.strftime("%Y-%m-%d %H:%M"), "desc": desc}
+
+
+def page_meta(u):
+    """글 페이지의 제목·요약 (og:title·og:description → <title>·description)"""
+    if not allowed(u):
+        return None, ""
+    r = S.get(u, timeout=25)
+    if r.status_code >= 400:
+        return None, ""
+    t = r.text[:400000]
+
+    def meta(*names):
+        for n in names:
+            m = (re.search(rf'<meta[^>]+(?:property|name)="{n}"[^>]+content="([^"]*)"', t, re.I)
+                 or re.search(rf'<meta[^>]+content="([^"]*)"[^>]+(?:property|name)="{n}"', t, re.I))
+            if m and m.group(1).strip():
+                return clean(m.group(1))
+        return ""
+    title = meta("og:title", "twitter:title") or clean((re.search(r"<title[^>]*>(.*?)</title>", t, re.S | re.I) or [None, ""])[1])
+    title = re.sub(r"\s*[|–—-]\s*(Goldman Sachs|J\.P\. Morgan|JPMorgan Chase|MUFG Research|Counterpoint Research|Counterpoint)\s*$", "", title, flags=re.I)
+    if not title or re.search(r"\b(404|page not found)\b", title, re.I):
+        return None, ""
+    return title, meta("og:description", "description", "twitter:description")[:600]
+
+
+def sitemap_src(key, name, kind, urls, pat, cap, need, since):
+    since = slow_since(kind, since)
+    today = now_kst().date()
+    prev = (today.replace(day=1) - dt.timedelta(days=1))
+    es = {}
+    for u in urls:
+        u = u.format(this=today.strftime("%Y-%m"), prev=prev.strftime("%Y-%m"))
+        if not allowed(u):
+            log(f"  {name}: robots 금지 → 건너뜀")
+            return []
+        try:
+            t = S.get(u, timeout=30).text
+        except Exception as e:                                  # noqa: BLE001
+            log(f"  {name}: 사이트맵 못 받음 {e}")
+            continue
+        for blk in re.findall(r"<url>(.*?)</url>", t, re.S):
+            loc = re.search(r"<loc>\s*([^<]+?)\s*</loc>", blk)
+            lm = re.search(r"<lastmod>\s*([^<]+?)\s*</lastmod>", blk)
+            if not loc or not lm:
+                continue
+            link = html.unescape(loc.group(1))
+            d = pdate(html.unescape(lm.group(1)))
+            if d and d >= since and re.search(pat, link):
+                es[link] = max(d, es.get(link, d))
+        time.sleep(0.2)
+    out = []
+    for link, d in sorted(es.items(), key=lambda x: x[1], reverse=True)[:cap * 2]:
+        try:
+            title, desc = page_meta(link)
+        except Exception as e:                                  # noqa: BLE001
+            log(f"  {name}: 글 못 받음 {link} {e}")
+            continue
+        time.sleep(0.25)
+        if not title:
+            continue
+        h = item(key, name, kind, title, link, d, desc, need)
+        if h:
+            out.append(h)
+        if len(out) >= cap:
+            break
+    log(f"  {name}: {len(out)}건 (사이트맵 새 글 {len(es)})")
+    return out
+
+
+def trendforce(since):
+    since = slow_since("sc", since)
+    if not allowed(TRENDFORCE):
+        return []
+    try:
+        t = S.get(TRENDFORCE, timeout=25).text
+    except Exception as e:                                      # noqa: BLE001
+        log("  트렌드포스: 못 받음", e)
+        return []
+    out, seen = [], set()
+    for m in re.finditer(r'<a\b[^>]*href="([^"]*/presscenter/news/(\d{8})-\d+\.html)"[^>]*>(.*?)</a>', t, re.S | re.I):
+        link = up.urljoin(TRENDFORCE, html.unescape(m.group(1)))
+        title = clean(m.group(3))
+        if link in seen or len(title) < 20:
+            continue
+        seen.add(link)
+        d = dt.datetime.strptime(m.group(2), "%Y%m%d").replace(hour=12, tzinfo=dt.timezone(dt.timedelta(hours=8))).astimezone(KST)
+        if d < since:
+            continue
+        h = item("tf", "TrendForce", "sc", title, link, d, "")
+        if h:
+            out.append(h)
+    log(f"  트렌드포스: {len(out)}건")
+    return out
+
+
+def mem_spot(day):
+    """DRAMeXchange 첫 화면 현물가 표 → 기록 파일에 쌓고 1주·1달 변화 (사이트에는 안 올림)"""
+    if not allowed(DRAMX):
+        return []
+    t = S.get(DRAMX, timeout=25).text
+    stamps = [(m.start(), clean(m.group(1))) for m in re.finditer(r"Last Update:?\s*([^<]{0,40})", t)]
+    rows = {}
+    for tm in re.finditer(r"<table\b.*?</table>", t, re.S | re.I):
+        before = [s for s in stamps if s[0] < tm.start()]           # 갱신 시각은 표 바로 앞에 있음
+        near = before[-1][1] if before else ""
+        for r in re.findall(r"<tr\b.*?</tr>", tm.group(0), re.S | re.I):
+            c = [clean(x) for x in re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", r, re.S | re.I)]
+            if len(c) >= 7:
+                rows.setdefault(c[0], (c, near))
+    hist_f = WORK / "memory_spot.json"
+    hist = json.loads(hist_f.read_text(encoding="utf-8")) if hist_f.exists() else {}
+    out = []
+    for raw, ko in MEM_ITEMS:
+        if raw not in rows:
+            continue
+        c, upd = rows[raw]
+        try:
+            avg = float(c[5].replace(",", ""))
+        except ValueError:
+            continue
+        m = re.match(r"([A-Za-z]{3})\w*\.?\s*(\d{1,2})\s+(\d{4})", upd)
+        try:
+            ud = dt.datetime.strptime(f"{m.group(1)} {m.group(2)} {m.group(3)}", "%b %d %Y").date().isoformat() if m else day
+        except ValueError:
+            ud = day
+        h = hist.setdefault(raw, {})
+        h[ud] = avg                                                  # 표 갱신 날짜로 기록 (멈춘 표가 가짜 '변화 없음'을 만들지 않게)
+        ds = sorted(h)
+
+        def ago(n):
+            ref = (dt.date.fromisoformat(ud) - dt.timedelta(days=n)).isoformat()
+            back = [x for x in ds if x <= ref]
+            return round((avg / h[back[-1]] - 1) * 100, 1) if back else None
+        stale = (dt.date.fromisoformat(day) - dt.date.fromisoformat(ud)).days > 7
+        out.append({"name": ko, "raw": raw, "avg": avg, "chg": c[6], "upd": ud, "stale": stale,
+                    "w1": ago(7), "m1": ago(30), "n": len(ds)})
+    WORK.mkdir(parents=True, exist_ok=True)
+    hist_f.write_text(json.dumps(hist, ensure_ascii=False, indent=0), encoding="utf-8", newline="\n")
+    return out
+
+
+def digest(hours):
+    """국내 증권사 리포트 요약(리포트 탭) — 우리 말 정리본. 2차 자료"""
+    af, df = DIGEST / "ai.json", DIGEST / "data.json"
+    if not af.exists():
+        return None
+    a = json.loads(af.read_text(encoding="utf-8"))
+    d = json.loads(df.read_text(encoding="utf-8")) if df.exists() else {}
+    since = (now_kst() - dt.timedelta(hours=hours)).strftime("%Y-%m-%d %H:%M")
+    recs = [r for r in d.get("recs", []) if r.get("d", "") >= since and r.get("k") in ("매크로", "산업", "해외종목") and r.get("rw")]
+    pri = lambda r: (0 if r["k"] == "매크로" else 1 if (r.get("ind") or "") in ("반도체", "소프트웨어·AI") else 2, r["d"])
+    recs.sort(key=lambda r: r["d"], reverse=True)
+    recs.sort(key=lambda r: pri(r)[0])
+    days = a.get("days") or {}
+    last_day = max(days) if days else None
+    return {"built": d.get("built"), "macro": a.get("macro"), "industry": {k: v for k, v in (a.get("industry") or {}).items()
+                                                                            if k in ("반도체", "소프트웨어·AI", "정유·화학")},
+            "day": days.get(last_day) if last_day else None, "recs": recs[:30]}
 
 
 def headlines(hours):
@@ -432,6 +635,15 @@ def headlines(hours):
     for k, n, kind, u in FEEDS:
         allh += feed(k, n, kind, u, since)
         time.sleep(0.2)
+    for k, n, kind, urls, pat, cap, need in SITEMAPS:
+        try:
+            allh += sitemap_src(k, n, kind, urls, pat, cap, need, since)
+        except Exception as e:                                  # noqa: BLE001
+            log(f"  {n}: 실패 {e}")
+    try:
+        allh += trendforce(since)
+    except Exception as e:                                      # noqa: BLE001
+        log("  트렌드포스: 실패", e)
     seen, out = set(), []
     for h in sorted(allh, key=lambda x: x["t"], reverse=True):
         nt = re.sub(r"\W+", "", h["title"].lower())[:70]
@@ -535,6 +747,20 @@ def main():
     log(f"[헤드라인] 최근 {hours}시간")
     H = headlines(hours)
     log("  합계", len(H))
+    log("[반도체] 메모리 현물가 (DRAMeXchange)")
+    try:
+        mem = mem_spot(a.date)
+        log("  ", [(m["name"], m["avg"], m["chg"]) for m in mem])
+    except Exception as e:                                      # noqa: BLE001
+        log("  못 받음", e)
+        mem = []
+    log("[국내 증권사 리포트 요약] 리포트 탭 결과")
+    try:
+        dg = digest(max(hours, 40))
+        log("  ", dg and f"{dg['built']} · 리포트 {len(dg['recs'])}건")
+    except Exception as e:                                      # noqa: BLE001
+        log("  못 읽음", e)
+        dg = None
 
     built = now_kst().strftime("%Y-%m-%d %H:%M")
     names = {k: (n, g, u) for k, n, g, _, _, u in INSTR}
@@ -551,7 +777,8 @@ def main():
 
     wd = WORK / a.date
     wd.mkdir(parents=True, exist_ok=True)
-    (wd / "input.json").write_text(json.dumps({**site, "eps": eps, "heads": H}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (wd / "input.json").write_text(json.dumps({**site, "eps": eps, "heads": H, "mem": mem, "digest": dg}, ensure_ascii=False, indent=1),
+                                   encoding="utf-8", newline="\n")
 
     # Claude 가 읽을 요약본
     L = [f"# 매크로 자료 {a.date} (모은 시각 {built} KST, 헤드라인 최근 {hours}시간)", ""]
@@ -580,18 +807,53 @@ def main():
     for c in chk:
         L.append(f"- {c['name']}: {'우호' if c['s'] > 0 else '비우호' if c['s'] < 0 else '중립'} — {c['val']}")
     L.append("")
+    if mem:
+        L.append("## 메모리 현물가 (DRAMeXchange 첫 화면 · 달러 · 이 PC 기록으로 1주·1달 변화 — 사이트 숫자판에는 안 올림, 글에 쓸 때 'DRAMeXchange 현물가 기준'이라고 밝힘)")
+        for m in mem:
+            ch = lambda x: "기록 부족" if x is None else f"{x:+.1f}%"
+            L.append(f"- {m['name']} ({m['raw']}): 평균 {m['avg']:,.3f} · 직전 대비 {m['chg']} · 1주 {ch(m['w1'])} · 1달 {ch(m['m1'])} · 표 갱신 {m['upd']}"
+                     + (" · ⚠ 오래된 표(7일 넘음) — 글에 쓰지 않음" if m["stale"] else "") + f" · 기록 {m['n']}일")
+        L.append("")
     L.append("## 헤드라인 (id · 시각 KST · 매체 · 제목 — 요약 · 링크)")
-    for kind in ("cb", "rs", "nw", "kr"):
+    for kind in KIND:
         hs = [h for h in H if h["kind"] == kind]
         if not hs:
             continue
         L.append(f"### {KIND[kind]} ({len(hs)}건)")
-        cap = 80 if kind in ("nw", "kr") else 60
+        cap = 80 if kind == "nw" else 60
         for h in hs[:cap]:
             d = h["desc"][:180]
             L.append(f"- [{h['id']}] {h['t'][5:]} · {h['src']} · [{CAT_NAME[h['cat']]}] {h['title']}" + (f" — {d}" if d and d[:60] not in h["title"] else "") + f" · {h['link']}")
         L.append("")
-    (wd / "input.md").write_text("\n".join(L), encoding="utf-8")
+    if dg:
+        L.append(f"## 국내 증권사 리포트 요약 (리포트 탭 · 우리 말 정리본 · {dg['built']} 기준) — 2차 자료")
+        L.append("- 쓰는 법: 한국 고유 사실(한국은행·국고채·수출·업종 이익 전망)과 '어떤 해외 원문을 찾아볼지' 단서로만 씁니다. "
+                 "증권사가 옮긴 해외 IB 견해는 그 회사 원문이나 해외 매체로 확인한 뒤에만 씁니다. "
+                 "근거로 쓰면 reads 에 src '국내 증권사 리포트 요약 (증권사명)', url https://joselee63.github.io/reports.html#macro (또는 #today/날짜, #ind).")
+        mc = dg.get("macro") or {}
+        wk = mc.get("week") or {}
+        if wk:
+            L.append(f"### 이번 주 매크로: {wk.get('headline', '')}")
+            L += [f"- {p}" for p in wk.get("points", [])]
+        for tn, tv in (mc.get("topics") or {}).items():
+            L.append(f"### 주제 · {tn} ({tv.get('tone', '')}): {tv.get('headline', '')}")
+            L += [f"- {p}" for p in tv.get("points", [])[:3]]
+        for iname, iv in (dg.get("industry") or {}).items():
+            L.append(f"### 업종 · {iname} ({iv.get('tone', '')}): {iv.get('headline', '')}")
+            L += [f"- {p}" for p in iv.get("points", [])[:3]]
+        day_ = dg.get("day") or {}
+        if day_:
+            L.append(f"### 그날 요약 {day_.get('date', '')}: {day_.get('headline', '')}")
+            L += [f"- {p}" for p in day_.get("summary", [])]
+        if dg["recs"]:
+            L.append(f"### 최근 리포트 ({len(dg['recs'])}건 · 매크로 → 반도체·AI → 그 밖)")
+            for r in dg["recs"]:
+                rw = r.get("rw") or {}
+                nums = " / ".join((rw.get("numbers") or [])[:3])
+                L.append(f"- {r['d'][5:]} · {r.get('b', '')} · {r['k']}·{r.get('ind') or ''} · {r.get('t', '')} — {rw.get('thesis', '')}"
+                         + (f" [숫자] {nums}" if nums else "") + (f" [요지] {rw['take']}" if rw.get("take") else ""))
+        L.append("")
+    (wd / "input.md").write_text("\n".join(L), encoding="utf-8", newline="\n")
     log(f"[완료] {wd / 'input.md'}  ·  {SITE / 'data.json'}")
 
 

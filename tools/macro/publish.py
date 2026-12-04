@@ -4,7 +4,7 @@ python publish.py [날짜] [--no-push]
   읽음  Claude_Code/macro-work/<날짜>/report.json (Claude 가 씀) · input.json (collect.py)
   씀    kr-sector-charts/macro/reports/<날짜>.json · macro/list.json  (+ collect.py 가 쓴 macro/data.json)
   push  main 의 macro/ 만 commit → GitHub Actions 'macro' 워크플로가 몇 분 안에 사이트(gh-pages/macro/)에 반영
-검사  필수 칸 · 시나리오 확률 합 · 링크 모양 · 근거 id · 기사 요약문과 8어절 이상 같은 문장(베낌) → 하나라도 걸리면 멈춤
+검사  필수 칸 · 시나리오 확률 합 · 링크 모양 · 근거 id · 한국 언론 링크 · 기사 요약문과 8어절 이상 같은 문장(베낌) → 하나라도 걸리면 멈춤
 """
 import datetime as dt
 import json
@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -33,6 +34,20 @@ def words(s):
     return re.findall(r"[0-9A-Za-z가-힣%.]+", (s or "").lower())
 
 
+# 한국 언론은 쓰지 않음 (2026-12-04 사용자 요청 — 가공·왜곡이 심함). 공공기관(.go.kr·.or.kr·.re.kr·.ac.kr)과 우리 사이트는 허용
+KR_NEWS = ("hankyung.com", "chosun.com", "joins.com", "donga.com", "sedaily.com", "newsis.com", "fnnews.com",
+           "heraldcorp.com", "koreaherald.com", "inews24.com", "etnews.com", "newspim.com", "naver.com", "daum.net",
+           "kedglobal.com", "ajunews.com", "imbc.com", "bloter.net", "hankookilbo.com", "munhwa.com", "segye.com",
+           "newstomato.com", "thelec.net", "businesspost.co.kr", "mt.co.kr", "einfomax.co.kr", "yna.co.kr")
+
+
+def korean_press(url):
+    host = (urlsplit(str(url or "")).hostname or "").lower()
+    if not host or host.endswith(("github.io", ".go.kr", ".or.kr", ".re.kr", ".ac.kr")):
+        return False
+    return host.endswith(".kr") or any(host == d or host.endswith("." + d) for d in KR_NEWS)
+
+
 def check(R, I):
     E = []
     need = ("date", "title", "summary", "stance", "sections", "reads", "scenarios", "watch", "calendar")
@@ -51,12 +66,15 @@ def check(R, I):
         if k not in keys:
             E.append(f"sections 에 '{k}' 없음")
     ids = {r.get("id") for r in R["reads"]} | {h["id"] for h in I.get("heads", [])}
+    kr_heads = {h["id"] for h in I.get("heads", []) if korean_press(h.get("link"))}
     for s in R["sections"]:
         if not s.get("lead") or not s.get("body"):
             E.append(f"섹션 {s.get('key')}: lead·body 필요")
         for x in s.get("refs", []):
             if x not in ids:
                 E.append(f"섹션 {s.get('key')}: 근거 id '{x}' 없음")
+            elif x in kr_heads:
+                E.append(f"섹션 {s.get('key')}: 근거 '{x}' 는 한국 언론 기사 → 해외 원문으로 바꾸기")
     if not (3 <= len(R["reads"]) <= 10):
         E.append("reads 는 3~10개")
     for r in R["reads"]:
@@ -65,6 +83,8 @@ def check(R, I):
                 E.append(f"read {r.get('id')}: '{k}' 필요")
         if not str(r.get("url", "")).startswith("http"):
             E.append(f"read {r.get('id')}: 링크가 http 로 시작하지 않음")
+        if korean_press(r.get("url")):
+            E.append(f"read {r.get('id')}: 한국 언론 기사({urlsplit(r['url']).hostname}) → 해외 원문이나 리포트 요약으로 바꾸기")
         if len(r.get("gist", "")) > 420:
             E.append(f"read {r.get('id')}: gist 가 너무 김(420자 안)")
     p = sum(int(s.get("prob", 0)) for s in R["scenarios"])
