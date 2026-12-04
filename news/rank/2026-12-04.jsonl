@@ -1557,6 +1557,7 @@
 {"t": "17:45", "m": "매일경제", "h": "[표] 외국환율고시표", "u": "https://www.mk.co.kr/news/economy/12226433", "f": "mk_eco"}
 {"t": "17:45", "m": "매일경제", "h": "\"핵심광물 공급망 자립 위해 민관 '원팀'으로 대응 절실\"", "u": "https://www.mk.co.kr/news/economy/12226434", "f": "mk_eco"}
 {"t": "17:45", "m": "매일경제", "h": "[속보] 산업은행 “퇴직연금·뱅킹 시스템 해킹 정황…유출 가능성 조사”", "u": "https://www.mk.co.kr/news/economy/12226430", "f": "mk_eco"}
+{"t": "17:45", "m": "매일경제", "h": "[포토] 李대통령 무역의 날 기념식서 \"韓, 대체불가 무역강국으로 우뚝\"", "u": "https://www.mk.co.kr/news/economy/12226432", "f": "mk_eco"}
 {"t": "17:46", "m": "매일경제", "h": "제5차 국가철도망 구축 계획 … 문제는 돈", "u": "https://www.mk.co.kr/news/economy/12226444", "f": "mk_eco"}
 {"t": "17:47", "m": "연합뉴스", "h": "산업은행 \"퇴직연금·뱅킹 시스템 해킹 정황…유출 가능성 조사\"", "u": "https://www.yna.co.kr/view/AKR20261204156900002", "f": "yna_eco"}
 {"t": "17:47", "m": "동아일보", "h": "위드컬처, ‘한국공공브랜드 대상’ 정책 브랜드 부문 3년 연속 수상", "u": "https://www.donga.com/news/Economy/article/all/20261204/135144998/1", "f": "donga"}
@@ -1625,7 +1626,9 @@
 {"t": "18:45", "m": "코인리더스", "h": "미 국가안보국 전 국장 \"시장, 경고 과도하게 해석...아직 암호 체계 견고\"", "u": "https://www.coinreaders.com/275928", "f": "coinr"}
 {"t": "18:46", "m": "코인리더스", "h": "스테이블 21% 밀렸다…40.2원 출발해 31.7원", "u": "https://www.coinreaders.com/275926", "f": "coinr"}
 {"t": "18:47", "m": "코인리더스", "h": "비트겟, 비트코인 양자내성 보안 전담 연구소 설립", "u": "https://www.coinreaders.com/275929", "f": "coinr"}
+{"t": "18:53", "m": "연합뉴스", "h": "유럽 13개국 \"AI기업이 창작자에 보상토록 EU 저작권법 손봐야\"", "u": "https://www.yna.co.kr/view/AKR20261204164700098", "f": "yna_int"}
 {"t": "18:55", "m": "코인리더스", "h": "스트래티지, BTC로 27.8조원 손실 중...비트마인은 ETH로 14.6조원 손실", "u": "https://www.coinreaders.com/275930", "f": "coinr"}
+{"t": "18:55", "m": "한국경제", "h": "日키옥시아, 18조원 자사주 매입…美 ADS 상장도 추진", "u": "https://www.hankyung.com/article/202612040733i", "f": "hk_fin"}
 {"t": "18:57", "m": "매일경제", "h": "대사관 앞마당에 러시아 드론 떨어지자 ‘발끈’…독일, 우크라에 방공망 지원", "u": "https://www.mk.co.kr/news/world/12226489", "f": "mk_int"}
 {"t": "18:57", "m": "조선비즈", "h": "산업은행에 해킹 공격… 퇴직연금 가입정보 유출", "u": "https://biz.chosun.com/stock/finance/2026/12/04/ZAON4KMRLVCSBCACYGKHRMA4CA/", "f": "cbiz"}
 {"t": "18:58", "m": "이데일리", "h": "시장금리 뛰자 리츠도 '긴장'…내년 대출 갈아타기 '비상'", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04211526645675240", "f": "edaily"}
@@ -1634,3 +1637,23 @@
 {"t": "19:00", "m": "경향신문", "h": "OECD, 올해 한국 성장률 3.8%·내년 3.1%로 ‘2년 연속 3%’ 전망", "u": "https://www.khan.co.kr/article/202612041900001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "19:00", "m": "디지털애셋", "h": "4대 거래소 비트코인 김프 평균 '2.87%'", "u": "https://www.digitalasset.works/news/articleView.html?idxno=44809", "f": "dasset"}
 {"t": "19:00", "m": "코인리더스", "h": "트럼프, 젠슨황 청문회 중 엄호…\"엔비디아 성장에 집중케 해야\"", "u": "https://www.coinreaders.com/275932", "f": "coinr"}
+{"t": "19:00", "m": "연합뉴스", "h": "OECD, 한국 성장률 전망 올해 3.8%로 올려…내년 3.1%로 상향", "u": "https://www.yna.co.kr/view/AKR20261204130700002", "f": "yna_eco"}
+{"t": "19:00", "m": "연합뉴스", "h": "OECD, 세계 경제성장률 올해 3.2％→내년 3.3％ 회복 전망", "u": "https://www.yna.co.kr/view/AKR20261204006200082", "f": "yna_int"}
+{"t": "19:00", "m": "동아일보", "h": "OECD, 내년 韓 경제 성장률, 3.1%로 전망…2년 연속 3%대 예측", "u": "https://www.donga.com/news/Economy/article/all/20261204/135143879/1", "f": "donga"}
+{"t": "19:00", "m": "뉴시스", "h": "OECD, 내년 韓 성장 전망 2.6→3.1% 상향…올해는 3.8%", "u": "https://www.newsis.com/view/NISX20261204_0003896031", "f": "nsis_e"}
+{"t": "19:00", "m": "뉴시스", "h": "OECD도 韓 잠재성장률 반등 전망…올해 2.1%→2028년 2.3%", "u": "https://www.newsis.com/view/NISX20261204_0003896200", "f": "nsis_e"}
+{"t": "19:02", "m": "연합뉴스", "h": "인도서 또 '가짜 술' 마시고 최소 25명 사망·36명 입원", "u": "https://www.yna.co.kr/view/AKR20261204165600084", "f": "yna_int"}
+{"t": "19:02", "m": "코인리더스", "h": "[코인 예측] 비트코인(BTC) 5만 달러 터치 92%…하루 새 21%p 뛰었다", "u": "https://www.coinreaders.com/275933", "f": "coinr"}
+{"t": "19:03", "m": "코인리더스", "h": "이더판다옵스, 12/8 두 번째 양자내성 데브넷 출시 계획", "u": "https://www.coinreaders.com/275938", "f": "coinr"}
+{"t": "19:03", "m": "코인리더스", "h": "[서학개미 레이더] 엔비디아(NVDA) 젠슨 황 15시간 추궁…의원들 전언 ‘中 우회 시인’", "u": "https://www.coinreaders.com/275934", "f": "coinr"}
+{"t": "19:04", "m": "코인리더스", "h": "[빅테크 예측] 엔비디아(NVDA) 정부 지분 확률 15%…하루 새 14%p 내렸다", "u": "https://www.coinreaders.com/275935", "f": "coinr"}
+{"t": "19:05", "m": "매일경제", "h": "[속보] OECD, 한국 성장률 전망 올해 3.8%로 올려…내년 3.1%로 상향", "u": "https://www.mk.co.kr/news/economy/12226491", "f": "mk_eco"}
+{"t": "19:05", "m": "코인리더스", "h": "스택스, 4차 BTC 스테이킹 1045 BTC 유치", "u": "https://www.coinreaders.com/275939", "f": "coinr"}
+{"t": "19:06", "m": "코인리더스", "h": "[AI 예측] 젠슨 황 ‘연내 퇴진’ 12%…청문회 뒤 7%p 뛰었다", "u": "https://www.coinreaders.com/275936", "f": "coinr"}
+{"t": "19:07", "m": "연합뉴스", "h": "마크롱·버넘 비밀대화?…러 \"핵전쟁 계획\", 영프 \"가짜뉴스\"", "u": "https://www.yna.co.kr/view/AKR20261204166200085", "f": "yna_int"}
+{"t": "19:12", "m": "코인리더스", "h": "세일러 \"BTC 양자컴퓨팅 위협은 없어...앤트로픽 마케팅\"", "u": "https://www.coinreaders.com/275940", "f": "coinr"}
+{"t": "19:13", "m": "매일경제", "h": "또 또 ‘가짜 술’로 난리…인도서 최소 25명 사망·36명 입원", "u": "https://www.mk.co.kr/news/world/12226493", "f": "mk_int"}
+{"t": "19:16", "m": "코인리더스", "h": "[서학개미 레이더] 아마존 발사 120회 더 샀다…위성 5천 기 수송 확보", "u": "https://www.coinreaders.com/275937", "f": "coinr"}
+{"t": "19:20", "m": "매일경제", "h": "중국과 합의하고 칩도 밀수되고…젠슨 황, 美 의회서 코너 몰렸다", "u": "https://www.mk.co.kr/news/world/12226498", "f": "mk_int"}
+{"t": "19:20", "m": "동아일보", "h": "산은, 퇴직연금-뱅킹 시스템 해킹 의심… NH투자증권도 추가 유출 확인", "u": "https://www.donga.com/news/Economy/article/all/20261204/135145978/1", "f": "donga"}
+{"t": "19:28", "m": "동아일보", "h": "쿠팡이츠, 한집배달비 지역별 차등 적용…일부 지역 1000원→1490원", "u": "https://www.donga.com/news/Economy/article/all/20261204/135146441/1", "f": "donga"}
