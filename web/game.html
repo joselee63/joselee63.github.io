@@ -316,9 +316,9 @@ header .lnk,header .status{color:var(--hd-mu)}
 .tab.brf{text-decoration:none}
 </style>
 <style>
-/* 메뉴가 15개라 노트북 너비(1001~1560px)에서 두 줄로 접히지 않게 간격을 줄이고, 1300px 이하는 아이콘을 숨김 */
-@media (min-width:1001px) and (max-width:1560px){ .tabs .in{gap:2px} .tab{padding:7px 10px;gap:5px} }
-@media (min-width:1001px) and (max-width:1300px){ .tab svg{display:none} }
+/* 메뉴가 15개라 노트북 너비(1001~1560px)에서 두 줄로 접히지 않게 간격을 줄이고, 1360px 이하는 아이콘을 숨김 */
+@media (min-width:1001px) and (max-width:1560px){ .tabs .in{gap:2px} .tab{padding:7px 10px;gap:5px;white-space:nowrap} }
+@media (min-width:1001px) and (max-width:1360px){ .tab svg{display:none} .tab{padding:7px 8px} }
 /* 휴대폰 · 태블릿: 메뉴 줄이 페이지를 옆으로 넓히지 않고 메뉴 줄 안에서만 옆으로 넘어가게 */
 @media (max-width:1000px){ .tabs .in{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} .tabs .in::-webkit-scrollbar{display:none} }
 </style>
