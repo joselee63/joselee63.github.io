@@ -667,13 +667,25 @@ def fmt(b, unit):
     return f"{s} | 1일 {ch(b['d1'])} | 1주 {ch(b['w1'])} | 1달 {ch(b['m1'])} | 3달 {ch(b['m3'])} | 1년 위치 {b['pct']}% ({b['date']})"
 
 
+def news_hours(day):
+    """헤드라인 기간: 직전에 올린 글 시각부터(+6시간 겹침). 매일(주말 포함) 쓰므로 보통 30시간, 하루 이상 빠졌으면 그만큼 늘림"""
+    try:
+        L = json.loads((SITE / "list.json").read_text(encoding="utf-8"))
+        prev = max((x for x in L if x.get("date", "") < day.isoformat()), key=lambda x: x["date"])
+        made = dt.datetime.strptime(prev.get("made") or prev["date"] + " 08:30", "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+        h = (now_kst() - made).total_seconds() / 3600 + 6
+    except Exception:                                           # noqa: BLE001  (첫 글·목록 없음)
+        h = 30
+    return int(min(96, max(30, h)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", default=now_kst().date().isoformat())
-    ap.add_argument("--hours", type=int, default=None, help="헤드라인 기간 (기본: 월요일 80시간, 그 밖 30시간)")
+    ap.add_argument("--hours", type=int, default=None, help="헤드라인 기간 (기본: 직전 글 이후 + 6시간, 30~96시간)")
     a = ap.parse_args()
     day = dt.date.fromisoformat(a.date)
-    hours = a.hours or (80 if day.weekday() == 0 else 30)
+    hours = a.hours or news_hours(day)
 
     log("[숫자] 미 재무부 금리 곡선")
     B, SER, ust_rows = {}, {}, []

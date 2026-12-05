@@ -1,4 +1,4 @@
-# 예약 작업: 데일리 매크로 (평일 아침)
+# 예약 작업: 데일리 매크로 (매일 아침, 주말 포함)
 
 1. `C:\Users\nankb\OneDrive\문서\Claude_Code\kr-sector-charts\tools\macro\prompts\daily.md` 를 Read 하고 그대로 따릅니다.
 2. 오늘 날짜(한국 시각)로 씁니다. 같은 날짜 report.json 이 이미 있고 macro/reports/<오늘>.json 도 있으면 이미 올린 것이므로 "이미 게시됨"이라고 답하고 끝냅니다.
