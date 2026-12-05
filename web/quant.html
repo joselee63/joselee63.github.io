@@ -742,6 +742,7 @@ header .lnk,header .status{color:var(--hd-mu)}
           <div class="qgrid">
             <div class="qf"><span class="lbl">시가총액 (신호 전날)</span><div class="line"><input type="number" id="cbmc" min="0" step="500" value="5000" style="width:90px"><span>억 원 이상</span></div></div>
             <div class="qf"><span class="lbl">20일 평균 거래대금</span><div class="line"><input type="number" id="cbtv" min="10" step="10" value="300" style="width:90px"><span>억 원 이상 (최소 10억)</span></div></div>
+            <div class="qf"><span class="lbl">당일 거래대금 (매수일 · 종가×거래량)</span><div class="line"><label title="매수하는 날 하루 거래대금 — 마감 기준 값이라 15:20 판단 때보다 조금 큼"><input type="checkbox" id="cbtdon"> 사용</label><input type="number" id="cbtd" min="0" step="50" value="500" style="width:90px"><span>억 원 이상</span></div></div>
             <div class="qf"><span class="lbl">당일 상승률</span><div class="line"><input type="number" id="cbd" min="3" max="25" step="0.5" value="3"><span>% 이상 ·</span><select id="cbdx"><option value="2850" selected>상한가 잠김만 제외 (+28.5% 미만)</option><option value="2500">+25% 이상 제외</option><option value="2000">+20% 이상 제외</option></select></div></div>
             <div class="qf"><span class="lbl">거래량 (20일 평균 대비)</span><div class="line"><label><input type="checkbox" id="cbvon"> 사용</label><input type="number" id="cbv" min="1" max="20" step="0.5" value="2"><span>배 이상</span></div></div>
             <div class="qf"><span class="lbl">고가권 마감 (저가 0 ~ 고가 1)</span><div class="line"><label><input type="checkbox" id="cbpon"> 사용</label><input type="number" id="cbp" min="0" max="1" step="0.05" value="0.7"><span>이상</span></div></div>
@@ -1078,7 +1079,7 @@ header .lnk,header .status{color:var(--hd-mu)}
       var R = d.rows, n = R.i.length;
       CB = { asof: d.asof, dates: d.dates.map(Number), st: d.stocks, reg: d.reg, kq: d.kq, ks: d.ks, n: n,
              i: Int32Array.from(R.i), j: Int32Array.from(R.j), d: Int32Array.from(R.d), p: Int32Array.from(R.p), v: Int32Array.from(R.v),
-             tv: Int32Array.from(R.tv), mc: Int32Array.from(R.mc), h: Int32Array.from(R.h), th: Int32Array.from(R.th), o: Uint8Array.from(R.o), hx: Uint8Array.from(R.hx),
+             tv: Int32Array.from(R.tv), a: R.a ? Int32Array.from(R.a) : null, mc: Int32Array.from(R.mc), h: Int32Array.from(R.h), th: Int32Array.from(R.th), o: Uint8Array.from(R.o), hx: Uint8Array.from(R.hx),
              r: Float64Array.from(R.r, function(x){ return x === null ? NaN : x / 1e4; }), g: d.grade };
       CB.year = CB.dates.map(function(x){ return Math.floor(x / 10000); });
       CB.w20 = stepW(CB.kq, [20, 40, 60, 90, 120]);         // 계단20 비중 (코스닥)
@@ -1088,12 +1089,13 @@ header .lnk,header .status{color:var(--hd-mu)}
       $("cbto").value = iso(CB.dates[CB.dates.length - 1]);
       $("cbfrom").min = iso(CB.dates[0]); $("cbto").max = iso(CB.dates[CB.dates.length - 1]);
       CB.pn = d.panic || null;
+      if (!CB.a) { $("cbtdon").checked = false; $("cbtdon").disabled = $("cbtd").disabled = true; $("cbtdon").parentNode.title = "데이터가 아직 갱신 전이라 쓸 수 없음 (다음 갱신 뒤 사용 가능)"; }
       CBLOADING = false; $("cbgo").disabled = false; cbDesc(); pnInit();
     }).catch(function(e){ CBLOADING = false; $("cbdesc").textContent = "데이터를 불러오지 못했습니다 (" + e.message + "). 새로고침해 보세요."; });
   }
   function cbCfg(){
     var num = function(id, d){ var v = parseFloat($(id).value); return isFinite(v) ? v : d; };
-    return { mc: Math.max(0, num("cbmc", 0)), tv: Math.max(10, num("cbtv", 10)), dmin: Math.max(3, num("cbd", 3)), dx: +$("cbdx").value,
+    return { mc: Math.max(0, num("cbmc", 0)), tv: Math.max(10, num("cbtv", 10)), tdon: $("cbtdon").checked && !!CB && !!CB.a, td: Math.max(0, num("cbtd", 0)), dmin: Math.max(3, num("cbd", 3)), dx: +$("cbdx").value,
              von: $("cbvon").checked, vmin: num("cbv", 2), pon: $("cbpon").checked, pmin: num("cbp", 0.7), lt: $("cblt").checked, old: $("cbold").checked,
              reg: $("cbreg").value, grade: $("cbg").checked, gtop: Math.min(100, Math.max(1, num("cbgt", 20))), gn: Math.max(1, Math.round(num("cbgn", 60))),
              sort: $("cbsort").value, k: Math.max(1, Math.min(10, Math.round(num("cbk", 3)))), cost: num("cbcost", 0.25) / 100,
@@ -1102,16 +1104,16 @@ header .lnk,header .status{color:var(--hd-mu)}
   var REGN = { step20: "계단20 비중(코스닥)", kq20: "코스닥 20일선 위", ks60: "코스피 60일선 위", old: "이전 체계 밤갭 레짐", none: "레짐 없음" };
   var SORTN = { grade: "등급순", top: "종가=고가→테마→등락률", pos: "고가권→등락률", day: "등락률순", vol: "거래량 배수순" };
   function cbRule(c){
-    return [c.mc ? "시총 " + c.mc.toLocaleString() + "억↑" : "", "거래대금 " + c.tv.toLocaleString() + "억↑", "+" + c.dmin + "%↑" + (c.dx < 2850 ? "(+" + c.dx / 100 + "%↑ 제외)" : ""),
+    return [c.mc ? "시총 " + c.mc.toLocaleString() + "억↑" : "", "거래대금 " + c.tv.toLocaleString() + "억↑", c.tdon ? "당일 거래대금 " + c.td.toLocaleString() + "억↑" : "", "+" + c.dmin + "%↑" + (c.dx < 2850 ? "(+" + c.dx / 100 + "%↑ 제외)" : ""),
             c.von ? "거래량 " + c.vmin + "배↑" : "", c.pon ? "고가권 " + c.pmin + "↑" : "", c.lt ? "상한가 터치 제외" : "", c.old ? "상장 1년↑" : "",
             REGN[c.reg], c.grade ? "등급 상위 " + c.gtop + "%" : "", SORTN[c.sort] + " " + c.k + "개", "비용 " + (c.cost * 100).toFixed(2) + "%"].filter(Boolean).join(" · ");
   }
   function cbDesc(){ if (CB) $("cbdesc").textContent = cbRule(cbCfg()) + " — 데이터 " + ymd(CB.dates[0]) + " ~ " + ymd(CB.dates[CB.dates.length - 1]); }
-  ["cbmc", "cbtv", "cbd", "cbdx", "cbvon", "cbv", "cbpon", "cbp", "cblt", "cbold", "cbreg", "cbg", "cbgt", "cbgn", "cbsort", "cbk", "cbcost", "cbfrom", "cbto", "cbbench"].forEach(function(id){ $(id).addEventListener("change", cbDesc); });
+  ["cbmc", "cbtv", "cbtdon", "cbtd", "cbd", "cbdx", "cbvon", "cbv", "cbpon", "cbp", "cblt", "cbold", "cbreg", "cbg", "cbgt", "cbgn", "cbsort", "cbk", "cbcost", "cbfrom", "cbto", "cbbench"].forEach(function(id){ $(id).addEventListener("change", cbDesc); });
   var CBPRE = {
-    large: { cbmc: 5000, cbtv: 300, cbd: 3, cbdx: "2850", cbvon: false, cbpon: false, cblt: false, cbold: false, cbreg: "step20", cbg: true, cbgt: 20, cbgn: 60, cbsort: "grade", cbk: 3 },
-    final: { cbmc: 0, cbtv: 10, cbd: 3, cbdx: "2500", cbvon: true, cbv: 2, cbpon: true, cbp: 0.7, cblt: true, cbold: true, cbreg: "kq20", cbg: false, cbsort: "top", cbk: 3 },
-    base:  { cbmc: 0, cbtv: 10, cbd: 3, cbdx: "2850", cbvon: true, cbv: 2, cbpon: true, cbp: 0.7, cblt: false, cbold: true, cbreg: "ks60", cbg: false, cbsort: "pos", cbk: 3 }
+    large: { cbmc: 5000, cbtv: 300, cbtdon: false, cbd: 3, cbdx: "2850", cbvon: false, cbpon: false, cblt: false, cbold: false, cbreg: "step20", cbg: true, cbgt: 20, cbgn: 60, cbsort: "grade", cbk: 3 },
+    final: { cbmc: 0, cbtv: 10, cbtdon: false, cbd: 3, cbdx: "2500", cbvon: true, cbv: 2, cbpon: true, cbp: 0.7, cblt: true, cbold: true, cbreg: "kq20", cbg: false, cbsort: "top", cbk: 3 },
+    base:  { cbmc: 0, cbtv: 10, cbtdon: false, cbd: 3, cbdx: "2850", cbvon: true, cbv: 2, cbpon: true, cbp: 0.7, cblt: false, cbold: true, cbreg: "ks60", cbg: false, cbsort: "pos", cbk: 3 }
   };
   $("cbpre").addEventListener("click", function(e){
     var b = e.target.closest("button[data-p]"); if (!b) return;
@@ -1165,6 +1167,7 @@ header .lnk,header .status{color:var(--hd-mu)}
     var dmin = Math.round(c.dmin * 100), vmin = Math.round(c.vmin * 100), pmin = Math.round(c.pmin * 1000), gt = 1 - c.gtop / 100 - 1e-12;
     for (var k = CB.first[t], e = CB.first[t + 1]; k < e; k++) {
       if (CB.d[k] < dmin || CB.d[k] >= c.dx || CB.tv[k] < c.tv || (c.mc > 0 && !(CB.mc[k] >= c.mc))) continue;
+      if (c.tdon && !(CB.a[k] >= c.td)) continue;
       if (c.von && CB.v[k] < vmin) continue;
       if (c.pon && CB.p[k] < pmin) continue;
       if (c.lt && CB.h[k] >= 2850) continue;
@@ -1302,9 +1305,9 @@ header .lnk,header .status{color:var(--hd-mu)}
     if (c.reg === "step20" && CB.w20[t] <= 0) { $("cbcand").innerHTML = '<tbody><tr><td class="l">계단20 비중 0% — 코스닥이 20·40·60·90·120일선을 모두 깬 상태라 쉬는 날</td></tr></tbody>'; return; }
     if (RG && !RG[t]) { $("cbcand").innerHTML = '<tbody><tr><td class="l">레짐 꺼짐 (' + REGN[c.reg] + " 아님) — 이날은 매수하지 않음</td></tr></tbody>"; return; }
     if (!cs.length) { $("cbcand").innerHTML = '<tbody><tr><td class="l">조건을 통과한 종목 없음</td></tr></tbody>'; return; }
-    $("cbcand").innerHTML = '<thead><tr><th class="l">순위</th><th class="l">종목</th><th>등락률</th><th>고가권</th><th>거래량</th><th>거래대금(20일)</th><th>시총</th><th>등급(백분위)</th><th>테마 연속</th></tr></thead><tbody>' +
+    $("cbcand").innerHTML = '<thead><tr><th class="l">순위</th><th class="l">종목</th><th>등락률</th><th>고가권</th><th>거래량</th><th>거래대금(당일)</th><th>거래대금(20일)</th><th>시총</th><th>등급(백분위)</th><th>테마 연속</th></tr></thead><tbody>' +
       cs.slice(0, 20).map(function(x, i){ var k = x.k, s = CB.st[CB.j[k]];
-        return "<tr" + (i < c.k ? ' style="font-weight:700"' : "") + '><td class="l">' + (i + 1) + (i < c.k ? ' <span class="chip up">매수</span>' : "") + '</td><td class="l">' + esc(s.n) + ' <span class="c">' + s.c + " · " + (s.m === "Q" ? "코스닥" : "코스피") + "</span></td><td>" + cpc(CB.d[k] / 1e4, 1) + "</td><td>" + (CB.p[k] / 1000).toFixed(2) + "</td><td>" + (CB.v[k] / 100).toFixed(1) + "배</td><td>" +
+        return "<tr" + (i < c.k ? ' style="font-weight:700"' : "") + '><td class="l">' + (i + 1) + (i < c.k ? ' <span class="chip up">매수</span>' : "") + '</td><td class="l">' + esc(s.n) + ' <span class="c">' + s.c + " · " + (s.m === "Q" ? "코스닥" : "코스피") + "</span></td><td>" + cpc(CB.d[k] / 1e4, 1) + "</td><td>" + (CB.p[k] / 1000).toFixed(2) + "</td><td>" + (CB.v[k] / 100).toFixed(1) + "배</td><td>" + (CB.a ? CB.a[k].toLocaleString() + "억" : "-") + "</td><td>" +
           CB.tv[k].toLocaleString() + "억</td><td>" + (CB.mc[k] >= 0 ? CB.mc[k].toLocaleString() + "억" : "-") + "</td><td>" + (isFinite(x.gp) ? "상위 " + Math.max(1, Math.round((1 - x.gp) * 100)) + "%" : "-") + "</td><td>" + (CB.th[k] || "-") + "</td></tr>"; }).join("") + "</tbody>";
     $("cbnote").innerHTML = "· 등급: 그해 1월 1일까지 '+3% 마감 다음 날 시가' 평균 수익을 거래대금 10억+ 종목끼리 비교한 백분위 (신호 " + c.gn + "건 이상) · 테마 연속: 주가가 비슷하게 움직이는 종목 10개 중 3개 이상이 +3% 오른 날이 며칠째 이어지는지<br>" +
       "· 연구 결과(2018~2026, 비용 0.25%): 대형주 등급 규칙 밤당 +0.29% · 승률 58% · MDD −18% / 전 종목 개선 규칙 +0.47% / 기준선 +0.18%";

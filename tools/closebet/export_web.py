@@ -4,7 +4,7 @@ python tools/closebet/export_web.py   (CLOSEBET_OUT 으로 출력 경로, BACKTE
 
 무편향 일봉(상장폐지 포함, data-backtest/)에서 '후보가 될 수 있는 행'만 뽑아 브라우저가 조건을 바꿔 가며 백테스트할 수 있게 함.
   후보 행(마지막 날은 수익 null): 당일 +3% 이상 · 체결 가능(+28.5% 미만) · 상장 60일+ · 20일 평균 거래대금 10억+ · 청산 수익을 알 수 있음
-  열(정수 압축): 날짜·종목 번호, 등락(×1e4), 고가권 위치(×1000), 거래량 배수(×100), 20일 평균 거래대금(억), 전날 시총(억),
+  열(정수 압축): 날짜·종목 번호, 등락(×1e4), 고가권 위치(×1000), 거래량 배수(×100), 20일 평균 거래대금(억), 당일 거래대금(억, 종가×거래량), 전날 시총(억),
                  장중 고가 등락(×1e4, 상한가 터치 판정), 수익(종가→다음 시가, 거래정지·상폐 반영, ×1e4), 테마 연속일, 상장 261일+
   등급 원자료: 종목·연도별 '체결 가능 +3% 신호'의 (건수, 다음날 시가 갭 합) — 브라우저가 연 1회 워크포워드 등급을 계산
   날짜별: 레짐 3종(KOSDAQ>20일선, KOSPI>60일선, 이전 체계 밤갭), 코스닥·코스피 종가
@@ -81,7 +81,7 @@ out = {
     "ks": [None if pd.isna(v) else round(float(v), 2) for v in idxc("1001")],
     "rows": {
         "i": ii.tolist(), "j": remap[jj].tolist(),
-        "d": q(P.day, 1e4), "p": q(P.pos, 1000), "v": q(VM, 100, hi=99999), "tv": q(P.tv20, 1e-8),
+        "d": q(P.day, 1e4), "p": q(P.pos, 1000), "v": q(VM, 100, hi=99999), "tv": q(P.tv20, 1e-8), "a": q(P.amt, 1e-8),
         "mc": q(L.MC1, 1e-8), "h": q(HI_T, 1e4), "r": q(L.RET, 1e4, lo="null", rnd=True), "th": L.THEME[ii, jj].astype(int).tolist(),
         "o": (P.run[ii, jj] >= 261).astype(int).tolist(),
         "hx": (L.HALT[ii, jj] | L.DELIST[ii, jj]).astype(int).tolist(),
