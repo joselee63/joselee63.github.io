@@ -733,7 +733,8 @@ header .lnk,header .status{color:var(--hd-mu)}
           대상은 이 사이트 종목이 아니라 <b>상장폐지 종목까지 포함한 코스피·코스닥 전 종목</b>(2015~)이라 생존 편향이 없고, 연구 보고서(docs/closing-bet-research.md)와 같은 데이터·같은 계산입니다.
           거래정지는 재개 후 첫 시가, 상장폐지는 마지막 종가로 청산해 손실을 그대로 반영합니다.</p>
         <div class="cbpre" id="cbpre">
-          <button type="button" data-p="large"><b>대형주 · 등급</b> (연구 추천: 시총 5천억·거래대금 300억)</button>
+          <button type="button" data-p="largeh" title="2026-12 개선 탐색에서 채택 — 등급을 신호 20건↑ 종목까지 주고 표본이 적으면 0 쪽으로 당긴 점수(축소 20)로 매긴 뒤 상위 40% · 확인 기간(2022~) 연 +53.7%·샤프 2.43 vs 이전 등급 +38.8%·1.98"><b>대형주 · 등급 축소</b> (연구 추천: 시총 5천억·거래대금 300억)</button>
+          <button type="button" data-p="large"><b>대형주 · 등급</b> (이전 규칙)</button>
           <button type="button" data-p="final"><b>전 종목 개선 규칙</b> (종가=고가→테마→등락률)</button>
           <button type="button" data-p="base"><b>기준선</b> (+3%·거래량 2배·고가권·코스피 60일선)</button>
         </div>
@@ -754,8 +755,8 @@ header .lnk,header .status{color:var(--hd-mu)}
           <div class="qgrid">
             <div class="qf"><span class="lbl">레짐 (시장 필터 — 꺼지면 그날은 쉼)</span><div class="line"><select id="cbreg">
               <option value="step20" selected>계단20 비중 조절 — 코스닥이 20·40·60·90·120일선을 하나 깰 때마다 −20%</option><option value="kq20">코스닥 지수 &gt; 20일선 (아래면 쉼)</option><option value="ks60">코스피 지수 &gt; 60일선</option><option value="old">이전 체계 — 지수 밤갭 평균 &gt; 0</option><option value="none">사용 안 함</option></select></div></div>
-            <div class="qf"><span class="lbl">종목 랭킹(등급) — 과거 '+3% 마감 다음 날 시가' 평균 수익의 백분위</span><div class="line"><label><input type="checkbox" id="cbg" checked> 사용 ·</label><span>상위</span><input type="number" id="cbgt" min="5" max="100" step="5" value="20"><span>% 만 (S·A = 20%)</span></div></div>
-            <div class="qf"><span class="lbl">등급 계산 — 해마다 1월 1일에 그 전 데이터로 다시 계산</span><div class="line"><span>신호</span><input type="number" id="cbgn" min="10" max="300" step="10" value="60"><span>건 이상 종목만 등급 부여</span></div></div>
+            <div class="qf"><span class="lbl">종목 랭킹(등급) — 과거 '+3% 마감 다음 날 시가' 수익 점수의 백분위</span><div class="line"><label><input type="checkbox" id="cbg" checked> 사용 ·</label><span>상위</span><input type="number" id="cbgt" min="5" max="100" step="5" value="40"><span>% 만 (이전 규칙 S·A = 20%)</span></div></div>
+            <div class="qf"><span class="lbl">등급 계산 — 해마다 1월 1일에 그 전 데이터로 다시 계산</span><div class="line"><span>신호</span><input type="number" id="cbgn" min="10" max="300" step="10" value="20"><span>건 이상 종목만 등급 부여 ·</span><label title="등급 점수 = Σ(다음 날 시가 수익 − 0.25%) ÷ (신호 수 + 이 값). 신호가 적은 종목은 운 좋은 몇 번으로 1등이 되지 않도록 0 쪽으로 당겨짐. 0 이면 단순 평균(이전 규칙)">축소</label><input type="number" id="cbgs" min="0" max="200" step="10" value="20" style="width:64px"></div></div>
             <div class="qf"><span class="lbl">후보가 많을 때 정렬</span><div class="line"><select id="cbsort">
               <option value="grade" selected>등급 높은 순</option><option value="top">종가=고가 → 테마 연속일 → 등락률</option><option value="pos">고가권 → 등락률</option><option value="day">등락률 큰 순</option><option value="vol">거래량 배수 큰 순</option></select></div></div>
             <div class="qf"><span class="lbl">하루 매수 종목 수</span><div class="line"><input type="number" id="cbk" min="1" max="10" value="3"><span>개 · 각 1/N 비중 (후보가 적으면 남는 몫은 현금)</span></div></div>
@@ -1097,7 +1098,7 @@ header .lnk,header .status{color:var(--hd-mu)}
     var num = function(id, d){ var v = parseFloat($(id).value); return isFinite(v) ? v : d; };
     return { mc: Math.max(0, num("cbmc", 0)), tv: Math.max(10, num("cbtv", 10)), tdon: $("cbtdon").checked && !!CB && !!CB.a, td: Math.max(0, num("cbtd", 0)), dmin: Math.max(3, num("cbd", 3)), dx: +$("cbdx").value,
              von: $("cbvon").checked, vmin: num("cbv", 2), pon: $("cbpon").checked, pmin: num("cbp", 0.7), lt: $("cblt").checked, old: $("cbold").checked,
-             reg: $("cbreg").value, grade: $("cbg").checked, gtop: Math.min(100, Math.max(1, num("cbgt", 20))), gn: Math.max(1, Math.round(num("cbgn", 60))),
+             reg: $("cbreg").value, grade: $("cbg").checked, gtop: Math.min(100, Math.max(1, num("cbgt", 20))), gn: Math.max(1, Math.round(num("cbgn", 60))), gs: Math.max(0, Math.round(num("cbgs", 0))),
              sort: $("cbsort").value, k: Math.max(1, Math.min(10, Math.round(num("cbk", 3)))), cost: num("cbcost", 0.25) / 100,
              from: fromIso($("cbfrom").value || "2018-01-02"), to: fromIso($("cbto").value || "29991231"), bench: $("cbbench").value };
   }
@@ -1106,12 +1107,13 @@ header .lnk,header .status{color:var(--hd-mu)}
   function cbRule(c){
     return [c.mc ? "시총 " + c.mc.toLocaleString() + "억↑" : "", "거래대금 " + c.tv.toLocaleString() + "억↑", c.tdon ? "당일 거래대금 " + c.td.toLocaleString() + "억↑" : "", "+" + c.dmin + "%↑" + (c.dx < 2850 ? "(+" + c.dx / 100 + "%↑ 제외)" : ""),
             c.von ? "거래량 " + c.vmin + "배↑" : "", c.pon ? "고가권 " + c.pmin + "↑" : "", c.lt ? "상한가 터치 제외" : "", c.old ? "상장 1년↑" : "",
-            REGN[c.reg], c.grade ? "등급 상위 " + c.gtop + "%" : "", SORTN[c.sort] + " " + c.k + "개", "비용 " + (c.cost * 100).toFixed(2) + "%"].filter(Boolean).join(" · ");
+            REGN[c.reg], c.grade ? "등급 상위 " + c.gtop + "%" + (c.gs > 0 ? "(축소 " + c.gs + "·" + c.gn + "건↑)" : "(" + c.gn + "건↑)") : "", SORTN[c.sort] + " " + c.k + "개", "비용 " + (c.cost * 100).toFixed(2) + "%"].filter(Boolean).join(" · ");
   }
   function cbDesc(){ if (CB) $("cbdesc").textContent = cbRule(cbCfg()) + " — 데이터 " + ymd(CB.dates[0]) + " ~ " + ymd(CB.dates[CB.dates.length - 1]); }
-  ["cbmc", "cbtv", "cbtdon", "cbtd", "cbd", "cbdx", "cbvon", "cbv", "cbpon", "cbp", "cblt", "cbold", "cbreg", "cbg", "cbgt", "cbgn", "cbsort", "cbk", "cbcost", "cbfrom", "cbto", "cbbench"].forEach(function(id){ $(id).addEventListener("change", cbDesc); });
+  ["cbmc", "cbtv", "cbtdon", "cbtd", "cbd", "cbdx", "cbvon", "cbv", "cbpon", "cbp", "cblt", "cbold", "cbreg", "cbg", "cbgt", "cbgn", "cbgs", "cbsort", "cbk", "cbcost", "cbfrom", "cbto", "cbbench"].forEach(function(id){ $(id).addEventListener("change", cbDesc); });
   var CBPRE = {
-    large: { cbmc: 5000, cbtv: 300, cbtdon: false, cbd: 3, cbdx: "2850", cbvon: false, cbpon: false, cblt: false, cbold: false, cbreg: "step20", cbg: true, cbgt: 20, cbgn: 60, cbsort: "grade", cbk: 3 },
+    largeh: { cbmc: 5000, cbtv: 300, cbtdon: false, cbd: 3, cbdx: "2850", cbvon: false, cbpon: false, cblt: false, cbold: false, cbreg: "step20", cbg: true, cbgt: 40, cbgn: 20, cbgs: 20, cbsort: "grade", cbk: 3 },
+    large: { cbmc: 5000, cbtv: 300, cbtdon: false, cbd: 3, cbdx: "2850", cbvon: false, cbpon: false, cblt: false, cbold: false, cbreg: "step20", cbg: true, cbgt: 20, cbgn: 60, cbgs: 0, cbsort: "grade", cbk: 3 },
     final: { cbmc: 0, cbtv: 10, cbtdon: false, cbd: 3, cbdx: "2500", cbvon: true, cbv: 2, cbpon: true, cbp: 0.7, cblt: true, cbold: true, cbreg: "kq20", cbg: false, cbsort: "top", cbk: 3 },
     base:  { cbmc: 0, cbtv: 10, cbtdon: false, cbd: 3, cbdx: "2850", cbvon: true, cbv: 2, cbpon: true, cbp: 0.7, cblt: false, cbold: true, cbreg: "ks60", cbg: false, cbsort: "pos", cbk: 3 }
   };
@@ -1123,15 +1125,16 @@ header .lnk,header .status{color:var(--hd-mu)}
     cbDesc(); if (CB) cbRun();
   });
 
-  function cbGrades(minn){                               // {연도: {gm: Float64Array(종목), gp: Float64Array}} — 연 1회 워크포워드
-    if (CBG[minn]) return CBG[minn];
+  function cbGrades(minn, n0){                           // {연도: {gm: Float64Array(종목), gp: Float64Array}} — 연 1회 워크포워드
+    n0 = n0 || 0; var ck = minn + "|" + n0;              // n0 > 0: 축소 점수 Σ(갭 − 0.25%) ÷ (신호 수 + n0) (2026-12 개선 탐색 'H')
+    if (CBG[ck]) return CBG[ck];
     var g = CB.g, NS = CB.st.length, ny = g.n[0].length, out = {};
     var cn = new Float64Array(NS), cs = new Float64Array(NS);
     for (var y = 1; y < ny; y++) {                       // y년 등급 = y0 ~ (y-1)년 신호
       var gm = new Float64Array(NS).fill(NaN), vals = [];
       for (var a = 0; a < g.j.length; a++) {
         var j = g.j[a]; cn[j] += g.n[a][y - 1]; cs[j] += g.s[a][y - 1];
-        if (cn[j] >= minn && g.u[a][y]) { gm[j] = cs[j] / cn[j] / 1e4; vals.push(j); }
+        if (cn[j] >= minn && g.u[a][y]) { gm[j] = n0 > 0 ? (cs[j] / 1e4 - 0.0025 * cn[j]) / (cn[j] + n0) : cs[j] / cn[j] / 1e4; vals.push(j); }
       }
       vals.sort(function(p, q){ return gm[p] - gm[q]; });
       var gp = new Float64Array(NS).fill(NaN), m = vals.length;
@@ -1142,7 +1145,7 @@ header .lnk,header .status{color:var(--hd-mu)}
       }
       out[g.y0 + y] = { gm: gm, gp: gp, m: m };
     }
-    return (CBG[minn] = out);
+    return (CBG[ck] = out);
   }
   function stepW(cl, mas){                               // 계단20: 종가가 아래에 있는 이평선 하나당 −20% (최저 0)
     var n = cl.length, w = new Float64Array(n).fill(1), S = mas.map(function(){ return 0; }), C = mas.map(function(){ return 0; });
@@ -1188,7 +1191,7 @@ header .lnk,header .status{color:var(--hd-mu)}
     var t1 = T - 1; while (t1 > 0 && CB.dates[t1] > c.to) t1--;
     t1 = Math.min(t1, T - 2);                            // 마지막 날은 다음 시가가 없음
     if (t1 - t0 < 60) { $("cbdesc").textContent = "기간이 너무 짧습니다."; return; }
-    var G = c.grade || c.sort === "grade" ? cbGrades(c.gn) : null;
+    var G = c.grade || c.sort === "grade" ? cbGrades(c.gn, c.gs) : null;
     if (c.grade) { var gy0 = CB.g.y0 + 1; if (CB.year[t0] < gy0) { while (t0 < T && CB.year[t0] < gy0) t0++; } }
     var bx = CB[c.bench], b0 = null;
     var eq = [1], bq = [], logs = [], nights = [], dayAcct = [], few = 0, nh = 0, n10 = 0, nst = 0, cash = 0;
@@ -1296,7 +1299,7 @@ header .lnk,header .status{color:var(--hd-mu)}
   }
   $("cbmore").addEventListener("click", function(){ CBSHOW += 500; cbLogTable(); });
   function cbCandTable(){
-    var c = CBR.c, t = CB.dates.length - 1, G = c.grade || c.sort === "grade" ? cbGrades(c.gn) : null, cs = cbCands(c, t, G);
+    var c = CBR.c, t = CB.dates.length - 1, G = c.grade || c.sort === "grade" ? cbGrades(c.gn, c.gs) : null, cs = cbCands(c, t, G);
     var RG = c.reg === "none" || c.reg === "step20" ? null : CB.reg[c.reg];
     var lag = Math.round((Date.now() - new Date(iso(CB.dates[t]) + "T18:00:00+09:00")) / 864e5);   // 기준일 저녁(갱신 시각) 이후 지난 날
     $("cbcandh").innerHTML = "최근 후보 — 데이터 기준일 " + ymd(CB.dates[t]) + ' <span class="c" style="font-weight:500;color:var(--muted);font-size:12px">평일 저녁(18:40 무렵) 장 마감 데이터로 자동 갱신 · 마감 종가로 고른 것이라 15:20 판단 때와 조금 다를 수 있음' +
@@ -1309,8 +1312,8 @@ header .lnk,header .status{color:var(--hd-mu)}
       cs.slice(0, 20).map(function(x, i){ var k = x.k, s = CB.st[CB.j[k]];
         return "<tr" + (i < c.k ? ' style="font-weight:700"' : "") + '><td class="l">' + (i + 1) + (i < c.k ? ' <span class="chip up">매수</span>' : "") + '</td><td class="l">' + esc(s.n) + ' <span class="c">' + s.c + " · " + (s.m === "Q" ? "코스닥" : "코스피") + "</span></td><td>" + cpc(CB.d[k] / 1e4, 1) + "</td><td>" + (CB.p[k] / 1000).toFixed(2) + "</td><td>" + (CB.v[k] / 100).toFixed(1) + "배</td><td>" + (CB.a ? CB.a[k].toLocaleString() + "억" : "-") + "</td><td>" +
           CB.tv[k].toLocaleString() + "억</td><td>" + (CB.mc[k] >= 0 ? CB.mc[k].toLocaleString() + "억" : "-") + "</td><td>" + (isFinite(x.gp) ? "상위 " + Math.max(1, Math.round((1 - x.gp) * 100)) + "%" : "-") + "</td><td>" + (CB.th[k] || "-") + "</td></tr>"; }).join("") + "</tbody>";
-    $("cbnote").innerHTML = "· 등급: 그해 1월 1일까지 '+3% 마감 다음 날 시가' 평균 수익을 거래대금 10억+ 종목끼리 비교한 백분위 (신호 " + c.gn + "건 이상) · 테마 연속: 주가가 비슷하게 움직이는 종목 10개 중 3개 이상이 +3% 오른 날이 며칠째 이어지는지<br>" +
-      "· 연구 결과(2018~2026, 비용 0.25%): 대형주 등급 규칙 밤당 +0.29% · 승률 58% · MDD −18% / 전 종목 개선 규칙 +0.47% / 기준선 +0.18%";
+    $("cbnote").innerHTML = "· 등급: 그해 1월 1일까지 '+3% 마감 다음 날 시가' " + (c.gs > 0 ? "수익을 축소한 점수(Σ(수익 − 0.25%) ÷ (신호 수 + " + c.gs + "))" : "평균 수익") + "를 거래대금 10억+ 종목끼리 비교한 백분위 (신호 " + c.gn + "건 이상) · 테마 연속: 주가가 비슷하게 움직이는 종목 10개 중 3개 이상이 +3% 오른 날이 며칠째 이어지는지<br>" +
+      "· 연구 결과(비용 0.25%): 대형주 등급 축소 확인 기간(2022~) 연 +53.7% · 샤프 2.43 · MDD −14% (이전 등급 +38.8% · 1.98 · −20%), 밤당 둘 다 +0.29% / 전 종목 개선 규칙 +0.47% / 기준선 +0.18%";
   }
   $("cbgo").addEventListener("click", cbRun);
   function cbDraw(){ eqDraw({ R: CBR, sec: "cbres", cv: "cbc", info: "cbinfo", name: "종가베팅 계좌", hov: CBHOV, log: CBLOG, logId: "cblogax", setLog: function(v){ CBLOG = v; cbDraw(); } }); }

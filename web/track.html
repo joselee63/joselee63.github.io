@@ -530,7 +530,7 @@ header .lnk,header .status{color:var(--hd-mu)}
   function ymd(n){ var s = String(n); return s.slice(0, 4) + "." + s.slice(4, 6) + "." + s.slice(6, 8); }
   function col(v){ return v > 0 ? "var(--up)" : v < 0 ? "var(--dn)" : "inherit"; }
   function pc(v, d){ if (v === null || v === undefined || isNaN(v)) return '<span style="color:var(--muted)">-</span>'; d = d === undefined ? 2 : d; return '<span style="color:' + col(v) + '">' + (v > 0 ? "+" : "") + (v * 100).toFixed(d) + "%</span>"; }
-  var ORDER = ["cb", "panic", "credit", "ma"], D = null, FIL = "all";
+  var ORDER = ["cb", "cbh", "panic", "credit", "ma"], D = null, FIL = "all";
   function rOf(t){ return t.s === "credit" ? t.r5 : t.r; }
   fetch("track.json?t=" + Date.now(), { cache: "no-cache" }).then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); }).then(function(d){ D = d; render(); })
     .catch(function(){ $("tsub").innerHTML = "아직 기록이 없습니다 — 다음 장 마감 뒤(평일 18:37) 첫 기록이 만들어집니다."; });
@@ -550,14 +550,14 @@ header .lnk,header .status{color:var(--hd-mu)}
     var d = D, M = d.meta;
     $("tsub").innerHTML = "기록 시작 <b>" + ymd(d.start) + "</b> · 기준일 <b>" + ymd(d.asof) + "</b> · 총 " + d.trades.length + "건 (쉬는 날 포함) — 백테스트(과거)가 아니라 이 날 이후 실제로 나온 신호의 결과입니다";
     $("cards").innerHTML = ORDER.map(function(k){
-      var m = M[k], ts = d.trades.filter(function(t){ return t.s === k; });
+      var m = M[k]; if (!m) return ""; var ts = d.trades.filter(function(t){ return t.s === k; });
       var done = ts.filter(function(t){ return rOf(t) !== undefined && rOf(t) !== null && (t.s === "credit" || (t.picks && t.picks.length)); });
       var xs = done.map(rOf), op = ts.filter(function(t){ return !t.done && (t.s === "credit" || (t.picks && t.picks.length)); }).length;
-      var rest = k === "cb" ? ts.filter(function(t){ return t.picks && !t.picks.length; }).length : 0;
+      var rest = k === "cb" || k === "cbh" ? ts.filter(function(t){ return t.picks && !t.picks.length; }).length : 0;
       var cum = xs.reduce(function(a, x){ return a * (1 + x); }, 1) - 1;
       var v = verdict(xs, m.exp);
       var r20 = k === "credit" ? done.filter(function(t){ return t.r20 !== undefined; }).map(function(t){ return t.r20; }) : [];
-      return '<div class="sc"><h3>' + esc(m.name) + '</h3><div class="rule">' + esc(m.rule) + "</div>" +
+      return '<div class="sc"><h3>' + esc(m.name) + '</h3><div class="rule">' + esc(m.rule) + (m.start ? " · 기록 시작 " + ymd(m.start) : "") + "</div>" +
         '<div class="nums"><div class="kv"><span>실전 ' + (k === "credit" ? "(5일 뒤)" : "") + "</span><b>" + (xs.length ? pc(avg(xs)) : "-") + "</b><small>" + xs.length + m.unit + " · 승률 " + (xs.length ? Math.round(xs.filter(function(x){ return x > 0; }).length / xs.length * 100) + "%" : "-") + "</small></div>" +
         '<div class="kv"><span>백테스트 기대</span><b>' + pc(m.exp) + "</b><small>승률 " + Math.round(m.win * 100) + "%</small></div>" +
         '<div class="kv"><span>실전 누적 (건마다 전액 복리)</span><b>' + (xs.length ? pc(cum, 1) : "-") + "</b><small>" + (k === "credit" && r20.length ? "20일 뒤 평균 " + pc(avg(r20)).replace(/<[^>]+>/g, "") : "진행 중 " + op + "건" + (rest ? " · 신호 없는 날 " + rest : "")) + "</small></div>" +
@@ -567,7 +567,7 @@ header .lnk,header .status{color:var(--hd-mu)}
     // 진행 중 · 최근
     var recent = d.trades.filter(function(t){ return (t.s === "credit" || (t.picks && t.picks.length)); }).slice(-12).reverse();
     $("opent").innerHTML = row0() + "<tbody>" + (recent.map(row).join("") || '<tr><td class="l" colspan="5">아직 신호가 없습니다</td></tr>') + "</tbody>";
-    $("fbar").innerHTML = [["all", "전체"]].concat(ORDER.map(function(k){ return [k, M[k].name]; })).map(function(x){ return '<button type="button" data-f="' + x[0] + '"' + (FIL === x[0] ? ' class="on"' : "") + ">" + esc(x[1]) + "</button>"; }).join("");
+    $("fbar").innerHTML = [["all", "전체"]].concat(ORDER.filter(function(k){ return M[k]; }).map(function(k){ return [k, M[k].name]; })).map(function(x){ return '<button type="button" data-f="' + x[0] + '"' + (FIL === x[0] ? ' class="on"' : "") + ">" + esc(x[1]) + "</button>"; }).join("");
     drawLog();
   }
   function row0(){ return '<thead><tr><th class="l">신호일</th><th class="l">전략</th><th class="l">종목 — 진입가 → 청산가 (비용 후)</th><th>결과</th><th class="l">상태</th></tr></thead>'; }
@@ -577,7 +577,7 @@ header .lnk,header .status{color:var(--hd-mu)}
       body = "신용잔고 하루 " + pc(t.cr1) + (t.strong ? " <b>(강)</b>" : "") + " · " + ymd(t.entry_d) + " 코스피 " + num(t.px, 2) + " 진입" + (t.r20 !== undefined ? " · 20일 뒤 " + pc(t.r20) : "");
       st = t.r5 === undefined ? "5일 보유 중" : t.r20 === undefined ? "5일 완료 · 20일 진행 중" : "완료";
     } else if (!t.picks.length) {
-      body = '<span style="color:var(--muted)">' + (t.s === "cb" && !t.reg ? "레짐 꺼짐(코스닥 20일선 아래) — 쉬는 날" : "조건 통과 종목 없음 — 쉬는 날") + "</span>"; st = "-";
+      body = '<span style="color:var(--muted)">' + (t.s === "cbh" && !t.reg ? "계단20 비중 0% (코스닥이 20~120일선 모두 아래) — 쉬는 날" : t.s === "cb" && !t.reg ? "레짐 꺼짐(코스닥 20일선 아래) — 쉬는 날" : "조건 통과 종목 없음 — 쉬는 날") + "</span>"; st = "-";
     } else {
       body = t.picks.map(function(p){ return '<span class="pk">' + esc(p.n) + " " + num(p.px, p.px < 100 ? 2 : 0) + (p.xpx !== undefined ? " → " + num(p.xpx, p.xpx < 100 ? 2 : 0) + " " + pc(p.r, 1) : "") + "</span>"; }).join("") +
         (t.kday !== undefined ? '<span style="color:var(--muted)">(코스피 ' + pc(t.kday, 1).replace(/<[^>]+>/g, "") + ")</span>" : "");

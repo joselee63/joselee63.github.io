@@ -64,6 +64,24 @@ for t in range(T):
 # 등급 (연 1회 워크포워드, 2015~ 확장, 체결가능 +3% 신호, 거래대금 10억+ 종목 안 백분위)
 LIQ_Y = G.yearly_universe(G.amt250, 99999, 1e9)
 GM, GQ, GP = G.yearly_grades(G.SIG_BUY, LIQ_Y, COST, minn=60, start="2015-01-01")
+
+
+def shrink_grades(minn=20, n0=20, start="2015-01-01"):
+    """등급 축소 (reports/종베 개선 탐색 'H', 2026-12-06): Y년 등급 = start ~ Y-01-01 이전 체결 가능 +3% 신호의
+    Σ(다음날 시가 갭 − 비용) ÷ (신호 수 + n0), 신호 minn건↑ · 그해 유니버스 LIQ_Y 안 백분위 (퀀트 페이지 cbGrades(gn, gs) 와 같은 식)"""
+    yr = P.dates.year.to_numpy(); s0 = int(np.searchsorted(P.dates, pd.Timestamp(start)))
+    M = np.full((T, N), np.nan)
+    for y in sorted(set(yr)):
+        t0 = int(np.argmax(yr == y))
+        if t0 - s0 < 250:
+            continue
+        X = np.where(G.SIG_BUY[s0:t0], G.GAP[s0:t0] - COST, np.nan)
+        n = np.isfinite(X).sum(0); sm = np.nansum(X, 0)
+        M[yr == y] = np.where((n >= minn) & LIQ_Y[t0], sm / (n + n0), np.nan)
+    return M, pd.DataFrame(M).rank(axis=1, pct=True).to_numpy()
+
+
+GMH, GPH = shrink_grades()                                                  # 대형주 종가베팅 '등급 축소' (상위 40% 사용)
 GMc, GQc, GPc = G.yearly_grades(G.SIG_BUY, G.PIT_CAP, COST, minn=60, start="2015-01-01")   # 이전 체계 원래 유니버스
 REG_KQ = G.REG_KQ20; REG_KS = P.mkt_ok
 
