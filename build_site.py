@@ -518,6 +518,9 @@ def calc_stats(df, is_index=False):
     ma20 = c.rolling(20).mean().iloc[-1]
     vavg = v.iloc[-21:-1].mean() if len(v) > 21 else np.nan
     trend, days, ev = trend_events(df)
+    wk = c.groupby(df.index.to_period("W")).last()            # 주봉 종가 (이번 주는 오늘 종가)
+    wma = [wk.rolling(n).mean().iloc[-1] if len(wk) >= n else np.nan for n in (4, 13, 26, 52)]
+    align = None if any(pd.isna(m) for m in wma) else bool(wma[0] > wma[1] > wma[2] > wma[3])
     return {
         "종가": last,
         "1일%": pct(1), "5일%": pct(5), "20일%": pct(20),
@@ -527,6 +530,7 @@ def calc_stats(df, is_index=False):
         "거래량배수": float(v.iloc[-1]) / vavg if vavg and vavg > 0 else np.nan,
         "추세선": trend,
         "경과일": days,
+        "주봉정배열": align,                            # 4·13·26·52주 이동평균 정배열 (1년 미만 = None)
         "마지막일": df.index[-1].strftime("%Y-%m-%d"),
         "_event": ev,                                   # 차트 표시용 (페이지 데이터에는 안 들어감)
     }
@@ -714,7 +718,9 @@ def _records(df):
     for r in df.to_dict("records"):
         rec = {}
         for k, v in r.items():
-            if isinstance(v, (np.integer,)):
+            if isinstance(v, np.bool_):
+                v = bool(v)
+            elif isinstance(v, (np.integer,)):
                 v = int(v)
             elif isinstance(v, (float, np.floating)):
                 v = None if pd.isna(v) else round(float(v), 4)

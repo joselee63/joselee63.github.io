@@ -126,6 +126,14 @@ a.go:hover{text-decoration:underline;text-decoration-color:currentColor}
 .bar .cnt{margin-left:auto;color:var(--muted);font-size:12.5px}
 .bar .cnt b{color:var(--fg)}
 .hint{font-size:11.5px;color:var(--muted);margin:0 0 8px}
+/* 'i' 말풍선 (마우스 오버 · 휴대폰은 탭) */
+.ii{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font-size:10.5px;font-weight:700;font-style:italic;cursor:help;flex:none;letter-spacing:0}
+.ii::after{content:attr(data-tip);display:none;position:absolute;left:var(--tx,0px);top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(320px,80vw);white-space:pre-line;
+  padding:8px 10px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:12.5px;line-height:1.5;font-weight:400;font-style:normal;text-align:left;box-sizing:border-box}
+.ii:hover::after,.ii:focus::after,.ii.open::after{display:block}
+.alg{display:inline-flex;align-items:center;gap:4px}
+.alg label{font-size:12.5px;display:flex;gap:4px;align-items:center;cursor:pointer;white-space:nowrap}
+.card-h .side.alg{gap:10px}
 #tbox{max-height:min(660px,78vh)}
 #rtbl{width:100%}
 #rtbl thead th{position:sticky;top:0;z-index:2}
@@ -372,6 +380,8 @@ header .lnk,header .status{color:var(--hd-mu)}
         <select class="sec" id="fsec"><option value="">섹션 전체</option></select>
         <select id="ftr"><option value="">추세선 전체</option><option>저항선 돌파</option><option>지지선 이탈</option><option>추세선 안</option></select>
         <label><input id="noetf" type="checkbox" checked> 지수·ETF 제외</label>
+        <span class="alg"><label><input id="fal" type="checkbox"> 주봉 정배열</label><span class="ii" tabindex="0" data-tip="주봉 이동평균이 4주 &gt; 13주 &gt; 26주 &gt; 52주 순서(정배열)인 종목만 보여줍니다.
+이번 주는 오늘 종가로 계산합니다. 주봉이 52개가 안 되는(상장 1년 미만) 종목은 빠집니다.">i</span></span>
         <button class="obtn" id="freset" type="button">필터 초기화</button>
         <span class="cnt" id="cnt"></span>
       </div>
@@ -382,7 +392,11 @@ header .lnk,header .status{color:var(--hd-mu)}
   <section id="charts" class="card" style="display:none">
     <div class="card-h">
       <h2>섹터별 차트</h2>
-      <select class="jsel side" id="jump"><option value="">섹션으로 이동…</option></select>
+      <div class="side alg">
+        <span class="alg"><label><input id="cal" type="checkbox"> 주봉 정배열</label><span class="ii" tabindex="0" data-tip="주봉 이동평균이 4주 &gt; 13주 &gt; 26주 &gt; 52주 순서(정배열)인 종목 차트만 보여줍니다.
+이번 주는 오늘 종가로 계산합니다. 주봉이 52개가 안 되는(상장 1년 미만) 종목은 빠집니다.">i</span></span>
+        <select class="jsel" id="jump"><option value="">섹션으로 이동…</option></select>
+      </div>
       <p class="sub">캔들 · 이동평균 · 자동 추세선(실선 장기 / 점선 단기)</p>
     </div>
     <div class="card-b"><div id="chartbox"></div></div>
@@ -600,7 +614,7 @@ header .lnk,header .status{color:var(--hd-mu)}
     if (!S) return;
     var DATA = S.rows;
     var text = $("q").value.replace(/^\s+|\s+$/g, "").toLowerCase();
-    var sec = $("fsec").value, tr = $("ftr").value, noetf = $("noetf").checked;
+    var sec = $("fsec").value, tr = $("ftr").value, noetf = $("noetf").checked, fal = $("fal").checked;
     var rng = [], ins = document.querySelectorAll("#rtbl input.num"), j, k;
     for (j = 0; j < ins.length; j++) {
       if (ins[j].value !== "" && !isNaN(parseFloat(ins[j].value)))
@@ -612,6 +626,7 @@ header .lnk,header .status{color:var(--hd-mu)}
       if (noetf && r._etf) continue;
       if (sec && r["섹션"] !== sec) continue;
       if (tr && r["추세선"] !== tr) continue;
+      if (fal && r["주봉정배열"] !== true) continue;
       if (text && (r["종목"] + " " + r["코드"] + " " + r["설명"] + " " + r["섹션"]).toLowerCase().indexOf(text) < 0) continue;
       for (k = 0; k < rng.length; k++) {
         var v = r[rng[k][0]];
@@ -645,13 +660,9 @@ header .lnk,header .status{color:var(--hd-mu)}
 
   function fillSectionSelects(){
     var keep = $("fsec").value;
-    var o1 = '<option value="">섹션 전체</option>', o2 = '<option value="">섹션으로 이동…</option>';
-    for (var i = 0; i < S.sections.length; i++) {
-      var n = esc(S.sections[i].name);
-      o1 += "<option>" + n + "</option>";
-      o2 += '<option value="s' + i + '">' + n + "</option>";
-    }
-    $("fsec").innerHTML = o1; $("jump").innerHTML = o2;
+    var o1 = '<option value="">섹션 전체</option>';
+    for (var i = 0; i < S.sections.length; i++) o1 += "<option>" + esc(S.sections[i].name) + "</option>";
+    $("fsec").innerHTML = o1;
     $("fsec").value = keep;
   }
 
@@ -700,29 +711,36 @@ header .lnk,header .status{color:var(--hd-mu)}
   }
 
   function renderCharts(){
-    var bySec = {}, i, r;
+    var bySec = {}, i, r, cal = $("cal").checked, shown = 0;
     for (i = 0; i < S.rows.length; i++) { r = S.rows[i]; (bySec[r["섹션"]] = bySec[r["섹션"]] || []).push(r); }
-    var h = "";
+    var h = "", jo = '<option value="">섹션으로 이동…</option>';
     for (i = 0; i < S.sections.length; i++) {
       var name = S.sections[i].name, rows = bySec[name];
       if (!rows) continue;
-      var a1 = 0, a5 = 0, a20 = 0, n1 = 0, n5 = 0, n20 = 0;
+      var a1 = 0, a5 = 0, a20 = 0, n1 = 0, n5 = 0, n20 = 0, na = 0, nk = 0, vis = [];
       for (var j = 0; j < rows.length; j++) {
         r = rows[j];
         if (r["1일%"] !== null) { a1 += r["1일%"]; n1++; }
         if (r["5일%"] !== null) { a5 += r["5일%"]; n5++; }
         if (r["20일%"] !== null) { a20 += r["20일%"]; n20++; }
+        if (r["주봉정배열"] !== null && r["주봉정배열"] !== undefined) { nk++; if (r["주봉정배열"]) na++; }
+        if (!cal || r["주봉정배열"] === true) vis.push(r);
       }
+      if (!vis.length) continue;                         // 정배열 종목이 하나도 없는 섹션은 숨김
+      shown += vis.length;
+      jo += '<option value="s' + i + '">' + esc(name) + "</option>";
       h += '<div class="csec" id="s' + i + '"><h3>' + esc(name) + '</h3><p class="sub">평균 1일 ' + pct(n1 ? a1 / n1 : null, "%") +
-           ' · 5일 ' + pct(n5 ? a5 / n5 : null, "%") + ' · 20일 ' + pct(n20 ? a20 / n20 : null, "%") + '</p><div class="grid">';
-      for (j = 0; j < rows.length; j++) {
-        r = rows[j];
+           ' · 5일 ' + pct(n5 ? a5 / n5 : null, "%") + ' · 20일 ' + pct(n20 ? a20 / n20 : null, "%") +
+           (nk ? ' · 주봉 정배열 ' + na + "/" + nk : "") + '</p><div class="grid">';
+      for (j = 0; j < vis.length; j++) {
+        r = vis[j];
         h += '<div class="cell" id="c-' + esc(r["코드"]) + '">' + chartCap(r) + chartImg(r, true) + '</div>';
       }
       h += "</div></div>";
     }
-    $("chartbox").innerHTML = h;
-    $("n-charts").textContent = S.rows.length;
+    $("chartbox").innerHTML = h || '<p class="hint">조건에 맞는 종목이 없습니다.</p>';
+    $("jump").innerHTML = jo;
+    $("n-charts").textContent = shown;
   }
 
   function renderFoot(){
@@ -889,7 +907,7 @@ header .lnk,header .status{color:var(--hd-mu)}
 
   // ---------- 시작 ----------
   buildTableHead();
-  var ctrls = ["q", "fsec", "ftr", "noetf"];
+  var ctrls = ["q", "fsec", "ftr", "noetf", "fal"];
   for (var i = 0; i < ctrls.length; i++) {
     $(ctrls[i]).addEventListener("input", applyFilter);
     $(ctrls[i]).addEventListener("change", applyFilter);
@@ -898,11 +916,29 @@ header .lnk,header .status{color:var(--hd-mu)}
   $("freset").addEventListener("click", function(){
     var ins = document.querySelectorAll("#rtbl input.num");
     for (var j = 0; j < ins.length; j++) ins[j].value = "";
-    $("q").value = ""; $("fsec").value = ""; $("ftr").value = ""; $("noetf").checked = true;
+    $("q").value = ""; $("fsec").value = ""; $("ftr").value = ""; $("noetf").checked = true; $("fal").checked = false;
     sortKey = null; sortDir = -1; applyFilter();
   });
   $("jump").addEventListener("change", function(){
     var el = $(this.value); if (el) el.scrollIntoView(); this.value = "";
+  });
+  $("cal").addEventListener("change", function(){ if (S) { renderCharts(); spy(); } });
+  function tipOf(e){ var t = e.target; return t && t.closest ? t.closest(".ii") : null; }
+  function placeTip(ii){                                         // 'i' 말풍선이 화면 밖으로 나가지 않게 좌우 위치 조정
+    if (!ii) return;
+    var r = ii.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    var w = Math.min(320, vw * 0.8), x = r.left;
+    if (x + w > vw - 8) x = vw - 8 - w;
+    if (x < 8) x = 8;
+    ii.style.setProperty("--tx", Math.round(x - r.left) + "px");
+  }
+  document.addEventListener("mouseover", function(e){ placeTip(tipOf(e)); });
+  document.addEventListener("focusin", function(e){ placeTip(tipOf(e)); });
+  document.addEventListener("click", function(e){                // 'i' 말풍선: 휴대폰은 탭으로 열고 닫기
+    var ii = tipOf(e);
+    var ops = document.querySelectorAll(".ii.open");
+    for (var j = 0; j < ops.length; j++) if (ops[j] !== ii) ops[j].classList.remove("open");
+    if (ii) { e.preventDefault(); placeTip(ii); ii.classList.toggle("open"); }
   });
   $("tabs").addEventListener("click", function(e){
     var t = e.target;
@@ -933,10 +969,11 @@ header .lnk,header .status{color:var(--hd-mu)}
     e.preventDefault();
     var ins = document.querySelectorAll("#rtbl input.num");                 // 결과표 필터·정렬 초기화
     for (var j = 0; j < ins.length; j++) ins[j].value = "";
-    $("q").value = ""; $("fsec").value = ""; $("ftr").value = ""; $("noetf").checked = true;
+    $("q").value = ""; $("fsec").value = ""; $("ftr").value = ""; $("noetf").checked = true; $("fal").checked = false;
     sortKey = null; sortDir = -1; openCode = null;
     secKey = "평균 5일%"; secDir = -1;                                        // 섹터 강도 표 기본 정렬
-    if (S) { renderSector(); applyFilter(); }
+    var rc = $("cal").checked; $("cal").checked = false;                     // 섹터별 차트 정배열 필터도 해제
+    if (S) { renderSector(); applyFilter(); if (rc) renderCharts(); }
     $("tbox").scrollTop = 0; $("tbox").scrollLeft = 0; $("sectbox").scrollLeft = 0;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (err) {}
     setTab("sector"); spyLock = now() + 900;
