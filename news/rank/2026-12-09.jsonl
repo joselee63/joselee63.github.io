@@ -209,6 +209,7 @@
 {"t": "06:20", "m": "매일경제", "h": "“내 차인데 매달 돈 내고 타라고?” … 테슬라 사이버캡이 바꾼 ‘소유’의 개념", "u": "https://www.mk.co.kr/news/business/12229169", "f": "mk_int"}
 {"t": "06:23", "m": "연합뉴스", "h": "뉴욕 지하철 참혹 살해에도 18개월형…미국판 '촉법소년' 논란", "u": "https://www.yna.co.kr/view/AKR20261209009100072", "f": "yna_int"}
 {"t": "06:24", "m": "연합뉴스", "h": "뉴욕증시, 기술주 강세에 일제히 상승…나스닥 0.8%↑", "u": "https://www.yna.co.kr/view/AKR20261209010100072", "f": "yna_mkt"}
+{"t": "06:24", "m": "한국경제", "h": "日, 공항 주변 높이 규제 완화…오사카·도쿄 초고층 개발 탄력받나", "u": "https://www.hankyung.com/article/202612097832i", "f": "hk_int"}
 {"t": "06:25", "m": "코인리더스", "h": "앱토스, 키리스 계정·기밀 자산·암호화 멤풀 메인넷 적용", "u": "https://www.coinreaders.com/277138", "f": "coinr"}
 {"t": "06:25", "m": "코인리더스", "h": "앱토스, 키리스 계정·기밀 자산·암호화 멤풀 메인넷 적용", "u": "https://www.coinreaders.com/277137", "f": "coinr"}
 {"t": "06:25", "m": "코인리더스", "h": "[오전 브리핑] 비트코인 6,410만원…양자 공포에 약세장 425일째", "u": "https://www.coinreaders.com/277135", "f": "coinr"}
@@ -216,22 +217,83 @@
 {"t": "06:30", "m": "매일경제", "h": "“아버님, 올해 얼마 버셨어요?” … 달라진 연말정산 이렇게 준비하세요", "u": "https://www.mk.co.kr/news/economy/12228989", "f": "mk_eco"}
 {"t": "06:30", "m": "뉴시스", "h": "녹색프리미엄 올해 3차 낙찰률 11%…2개년 입찰서 수요 살아날까", "u": "https://www.newsis.com/view/NISX20261208_0003900791", "f": "nsis_e"}
 {"t": "06:30", "m": "뉴시스", "h": "내년 집값 '파멸적 하락' 전망…15억 아파트 7억까지 떨어질 수도", "u": "https://www.newsis.com/view/NISX20261208_0003899988", "f": "nsis_e"}
+{"t": "06:30", "m": "한국경제", "h": "\"더 떨어질 곳도 없다\"…찬밥 신세였던 철강주에 깜짝 전망 [종목+]", "u": "https://www.hankyung.com/article/2026120869946", "f": "hk_fin"}
+{"t": "06:30", "m": "한국경제", "h": "'주가만 오른 게 아니었네'…은행주 투자자들 웃는 이유 [분석+]", "u": "https://www.hankyung.com/article/2026120869886", "f": "hk_fin"}
+{"t": "06:31", "m": "한국경제", "h": "젠슨 황 해명 일주일 만에…美 검찰서 터진 또 다른 악재", "u": "https://www.hankyung.com/article/2026120978597", "f": "hk_int"}
 {"t": "06:32", "m": "매일경제", "h": "앤트로픽, AI 활용 암호 해독 연구 금지…보안 전문가도 예외 없어", "u": "https://www.mk.co.kr/news/world/12229471", "f": "mk_int"}
 {"t": "06:32", "m": "코인리더스", "h": "[시세] 마이크로소프트 4.0%·팔란티어 3.9% 상승 마감", "u": "https://www.coinreaders.com/277136", "f": "coinr"}
 {"t": "06:33", "m": "연합뉴스", "h": "인터넷은행 1인당 생산성, 5대 은행의 1.5배…격차는 축소", "u": "https://www.yna.co.kr/view/AKR20261208175100002", "f": "yna_eco"}
 {"t": "06:33", "m": "블록미디어", "h": "블랙록, 12월 들어 디지털자산 117억달러 증발… 비트코인·이더리움 대거 매도", "u": "https://www.blockmedia.co.kr/archives/1176553?utm_source=general&utm_medium=rss", "f": "block"}
 {"t": "06:35", "m": "연합뉴스", "h": "AI 해킹 공포에 美보안주 급반등…세일포인트 11%↑", "u": "https://www.yna.co.kr/view/AKR20261209010800009", "f": "yna_mkt"}
 {"t": "06:40", "m": "블록미디어", "h": "[뉴욕 금·채권·달러] 미 국채금리 혼조·달러 21개월래 최고⋯금값 3775달러선 유지", "u": "https://www.blockmedia.co.kr/archives/1176560?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "06:42", "m": "한국경제", "h": "美 5개 주, 앤트로픽 주요 지수 조기 편입에 제동", "u": "https://www.hankyung.com/article/202612097882i", "f": "hk_fin"}
+{"t": "06:49", "m": "한국경제", "h": "뉴욕증시 사흘 만에 반등…MS 4% 상승 [월가 업&다운]", "u": "https://www.hankyung.com/article/202612097891i", "f": "hk_fin"}
 {"t": "06:50", "m": "블록미디어", "h": "‘엔비디아 칩 밀수’ 미 법무부, 중국계 임원 추가 기소", "u": "https://www.blockmedia.co.kr/archives/1176562?utm_source=general&utm_medium=rss", "f": "block"}
 {"t": "06:53", "m": "코인리더스", "h": "폭락 뒤 첫 ETF 순유입…IBIT 팔고 피델리티 샀다", "u": "https://www.coinreaders.com/277139", "f": "coinr"}
 {"t": "06:58", "m": "헤럴드경제", "h": "신현송 총재 “韓, K자형 경제 극명…물가 2% 확신까지 긴축”", "u": "https://biz.heraldcorp.com/article/10963216", "f": "herald"}
 {"t": "06:58", "m": "블록미디어", "h": "폴리마켓, 11월 거래량 219억달러 ‘역대 최대’…미국 시장이 78% 차지", "u": "https://www.blockmedia.co.kr/archives/1176551?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "06:58", "m": "한국경제", "h": "'청년들이 중소기업은 싫다는데 별수 있나요'…쏟아진 한숨", "u": "https://www.hankyung.com/article/2026120978987", "f": "hk_eco"}
 {"t": "07:00", "m": "연합뉴스", "h": "양재생 회장 독주 예상됐던 부산상의 선거, 경쟁 구도 가능성", "u": "https://www.yna.co.kr/view/AKR20261208113100051", "f": "yna_eco"}
 {"t": "07:00", "m": "연합뉴스", "h": "AI커닝 잡는다고 귓속까지 촬영…취준생들 \"불쾌해도 '을'이라\"", "u": "https://www.yna.co.kr/view/AKR20261208176700004", "f": "yna_eco"}
 {"t": "07:00", "m": "매일경제", "h": "“폭락한 엔비디아, 지금 사도 되나요?” … 젠슨 황 스캔들이 바꾼 AI 투자 지도", "u": "https://www.mk.co.kr/news/world/12229106", "f": "mk_int"}
 {"t": "07:00", "m": "뉴시스", "h": "활성회원의 3배 털린 '역대급 해킹유출' NHN페이코…기관·경영진 중징계 가능성", "u": "https://www.newsis.com/view/NISX20261208_0003900933", "f": "nsis_b"}
 {"t": "07:00", "m": "뉴시스", "h": "\"이번엔 다르다?\"…이틀 새 30% 가까이 뛴 지주사, 할인 공식 깨질까", "u": "https://www.newsis.com/view/NISX20261208_0003900741", "f": "nsis_b"}
 {"t": "07:00", "m": "코인리더스", "h": "인베스코(IVZ) \"비트코인(BTC) 하락 아직 4분의 3\"...모건스탠리는 내년 상승 예측", "u": "https://www.coinreaders.com/277140", "f": "coinr"}
+{"t": "07:00", "m": "한국경제", "h": "하향세 타는 국제 유가…내년 전망과 수혜주·피해주는", "u": "https://www.hankyung.com/article/202612087067i", "f": "hk_fin"}
+{"t": "07:00", "m": "한국경제", "h": "\"명품 말고 달항아리·나전칠기 \"…유통가 점령한 '힙트래디션' [장서우의 하입:hype]", "u": "https://www.hankyung.com/article/202612086931i", "f": "hk_eco"}
 {"t": "07:05", "m": "경향신문", "h": "귤·딸기·사과 풍작에 가격 하락…잦은 비는 변수", "u": "https://www.khan.co.kr/article/202612090705001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "07:05", "m": "디지털애셋", "h": "[국장방향예측] 코스피 0.84%↓ SK하이닉스 1.49%↓", "u": "https://www.digitalasset.works/news/articleView.html?idxno=44872", "f": "dasset"}
 {"t": "07:05", "m": "코인리더스", "h": "[월가 영수증] 브로드컴(AVGO) 목표가 425~580달러…StoneX·JP모건 시각 갈렸다", "u": "https://www.coinreaders.com/277141", "f": "coinr"}
+{"t": "07:07", "m": "연합뉴스", "h": "[글로컬] 견제받지 않는 '황제들'의 위험한 독주", "u": "https://www.yna.co.kr/view/AKR20261208167700546", "f": "yna_eco"}
+{"t": "07:07", "m": "한국경제", "h": "기술주 반등에 주요지수 동반 상승…AI 소프트웨어·보안↑ [뉴욕증시 브리핑]", "u": "https://www.hankyung.com/article/2026120979026", "f": "hk_fin"}
+{"t": "07:09", "m": "동아일보", "h": "“앨리스 황 말고 더 있다…회사 임원들도 中정보기관 접촉”", "u": "https://www.donga.com/news/Inter/article/all/20261209/135166191/2", "f": "donga"}
+{"t": "07:10", "m": "한국경제", "h": "\"여친과 헤어지고 주식 투자해요\"…청년들 지갑 닫은 이유 [도쿄나우]", "u": "https://www.hankyung.com/article/202612087708i", "f": "hk_int"}
+{"t": "07:11", "m": "코인리더스", "h": "\"BTC 펀딩비 6개월 최저...숏 스퀴즈 가능성 확대\"", "u": "https://www.coinreaders.com/277142", "f": "coinr"}
+{"t": "07:12", "m": "뉴시스", "h": "[오늘의 증시]美 기술주 반등…코스피, 매물 소화 속 하락 출발 전망", "u": "https://www.newsis.com/view/NISX20261209_0003901098", "f": "nsis_b"}
+{"t": "07:16", "m": "코인리더스", "h": "게임스탑, 보유 BTC 전량 매도", "u": "https://www.coinreaders.com/277143", "f": "coinr"}
+{"t": "07:17", "m": "블록미디어", "h": "영국, USDC 증권 결제 허용…스테이블코인 제도권 금융 진입 확대", "u": "https://www.blockmedia.co.kr/archives/1176552?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "07:19", "m": "연합뉴스", "h": "엔비디아 닷새째 하락…젠슨황 복귀 상승분 89% 반납", "u": "https://www.yna.co.kr/view/AKR20261209014900009", "f": "yna_mkt"}
+{"t": "07:20", "m": "코인리더스", "h": "비트코인(BTC), 공포 지수 1.5까지 '뚝'...\"6개월은 바닥 다지며 매집할 타이밍\"", "u": "https://www.coinreaders.com/277144", "f": "coinr"}
+{"t": "07:22", "m": "연합뉴스", "h": "뉴욕증시, 보안·기술주 강세에 나스닥 0.8%↑…FOMC 대기(종합)", "u": "https://www.yna.co.kr/view/AKR20261209010151072", "f": "yna_mkt"}
+{"t": "07:24", "m": "동아일보", "h": "12월에 반팔 찾고 아이스커피 마신다…이상고온에 달라진 소비", "u": "https://www.donga.com/news/Economy/article/all/20261209/135166216/1", "f": "donga"}
+{"t": "07:25", "m": "코인리더스", "h": "미즈호 \"스트래티지, 양자 위협 대응 방안 수주 내 합의 가능\"", "u": "https://www.coinreaders.com/277147", "f": "coinr"}
+{"t": "07:26", "m": "동아일보", "h": "‘KPGA 대상’ 신상훈, PGA투어 도전장…“후회 없는 경기 펼칠 것”", "u": "https://www.donga.com/news/Sports/article/all/20261209/135166242/1", "f": "donga"}
+{"t": "07:27", "m": "동아일보", "h": "숙련공은 떠나고 AI 인재는 못 구하고…中企 ‘이중 인력난’", "u": "https://www.donga.com/news/Economy/article/all/20261209/135166263/1", "f": "donga"}
+{"t": "07:27", "m": "동아일보", "h": "서울 ‘생애최초 특공’ 146대 1…물량 많은 ‘신혼 특공’이 유리할까", "u": "https://www.donga.com/news/Economy/article/all/20261209/135166252/1", "f": "donga"}
+{"t": "07:28", "m": "연합뉴스", "h": "美검찰, 앨리스황 연계 中기업인 기소…엔비디아칩 中에 빼돌려", "u": "https://www.yna.co.kr/view/AKR20261209009800071", "f": "yna_int"}
+{"t": "07:28", "m": "경향신문", "h": "30대 그룹 기술·연구 임원 10년 새 42% 증가…영업·마케팅은 감소", "u": "https://www.khan.co.kr/article/202612090728001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "07:29", "m": "한국경제", "h": "\"코나아이, 지역화폐 예산 확대에 내년 결제대금 24조원 전망\"", "u": "https://www.hankyung.com/article/2026120979146", "f": "hk_fin"}
+{"t": "07:30", "m": "연합뉴스", "h": "[연합뉴스 이 시각 헤드라인] - 07:30", "u": "https://www.yna.co.kr/view/AKR20261209015700011", "f": "yna_eco"}
+{"t": "07:30", "m": "한국경제", "h": "50% 관세에도 美 수입 1위…부진했던 철강주 '꿈틀'", "u": "https://www.hankyung.com/article/202612087021i", "f": "hk_fin"}
+{"t": "07:30", "m": "한국경제", "h": "“저수익 사업 팔고 AI반도체 투자”…日, 기업에 세제 혜택", "u": "https://www.hankyung.com/article/202612087689i", "f": "hk_int"}
+{"t": "07:30", "m": "뉴시스", "h": "\"이자부담 아니라 세금 때문이죠\"…강남 집주인들 매물 내놓는 이유", "u": "https://www.newsis.com/view/NISX20261208_0003900324", "f": "nsis_e"}
+{"t": "07:34", "m": "연합뉴스", "h": "\"AI끼리 인간 이해불가 '신경어'로 대화\"…MS, AI 안전법 촉구", "u": "https://www.yna.co.kr/view/AKR20261209013600091", "f": "yna_int"}
+{"t": "07:35", "m": "블록미디어", "h": "美 연준 0.25%p 금리 인상 유력…시장의 시선은 내년 점도표와 워시의 입에", "u": "https://www.blockmedia.co.kr/archives/1176573?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "07:36", "m": "코인리더스", "h": "비트코인 61%가 손실 상태…반감기만 지나면 오른다는 '4년 주기설' 끝났나?", "u": "https://www.coinreaders.com/277145", "f": "coinr"}
+{"t": "07:37", "m": "코인리더스", "h": "비트코인 거래소 보유량 2년 전 수준으로 급증…연준 금리 인상 앞두고 또 폭락하나", "u": "https://www.coinreaders.com/277146", "f": "coinr"}
+{"t": "07:39", "m": "한국경제", "h": "\"삼성바이오, 유상증자·6공장 착공 지연 반영…목표가↓\"-KB", "u": "https://www.hankyung.com/article/2026120979546", "f": "hk_fin"}
+{"t": "07:41", "m": "조선비즈", "h": "IBK證 “코나아이, 급격하게 확대되는 지역화폐 수혜 기대…주가와 실적 괴리 커”", "u": "https://biz.chosun.com/stock/stock_general/2026/12/09/HLFTMVYK5FA4HHIG6GY5L3743U/", "f": "cbiz"}
+{"t": "07:41", "m": "코인리더스", "h": "쿠코인, 유럽 시장서 퇴출되나? EU 거래 금지 추진에 오스트리아 영업 중단 명령", "u": "https://www.coinreaders.com/277148", "f": "coinr"}
+{"t": "07:42", "m": "한국경제", "h": "美 금리 인상 '카운트다운'…연말 증시 주도주는 [당신이 알아야 할 7가지]", "u": "https://www.hankyung.com/article/202612097935i", "f": "hk_fin"}
+{"t": "07:43", "m": "조선비즈", "h": "주가누르기 방지법 통과...수혜 종목은", "u": "https://biz.chosun.com/stock/stock_general/2026/12/09/GRSWMZJZHAYGIMRZGM4WKMDCGM/", "f": "cbiz"}
+{"t": "07:43", "m": "블록미디어", "h": "[개장 전 시그널] SK하이닉스 무기한 선물 1.7% 하락…9일 시초가 방향은", "u": "https://www.blockmedia.co.kr/archives/1176587?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "07:43", "m": "코인리더스", "h": "리플(XRP) ETF 빠졌다…BTC엔 2억 달러 몰렸다", "u": "https://www.coinreaders.com/277149", "f": "coinr"}
+{"t": "07:44", "m": "블록미디어", "h": "[개장 전 시그널] 삼성전자 무기한 선물 1.5% 하락…9일 시초가 방향은", "u": "https://www.blockmedia.co.kr/archives/1176591?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "07:45", "m": "코인리더스", "h": "사토시 비트코인을 채굴자에게 나눠준다? OKX 창립자 \"신뢰 무너뜨리는 행위\"", "u": "https://www.coinreaders.com/277151", "f": "coinr"}
+{"t": "07:45", "m": "코인리더스", "h": "이더리움(ETH), 과매도 구간에 '허우적'...\"며칠 뒤 최대 40% 반등\"", "u": "https://www.coinreaders.com/277150", "f": "coinr"}
+{"t": "07:46", "m": "뉴시스", "h": "지슨, iM뱅크와 무선백도어 탐지 시스템 공급 계약", "u": "https://www.newsis.com/view/NISX20261209_0003901127", "f": "nsis_b"}
+{"t": "07:49", "m": "코인리더스", "h": "트럼프 일가 재산 7억 달러 감소…비트코인 추가 폭락하면 강제 청산까지?", "u": "https://www.coinreaders.com/277152", "f": "coinr"}
+{"t": "07:50", "m": "매일경제", "h": "출범 앞둔 PEF연합회 ‘행동주의’ 가입자격 논란", "u": "https://www.mk.co.kr/news/stock/12228918", "f": "mk_stk"}
+{"t": "07:53", "m": "코인리더스", "h": "AI 투자로 300억 달러까지 불린 헤지펀드의 몰락…다음 희생양은 애플과 엔비디아?", "u": "https://www.coinreaders.com/277153", "f": "coinr"}
+{"t": "07:54", "m": "연합뉴스", "h": "비트코인 고점 대비 68% 하락…\"과거 붕괴 때와 양상 다르다\"", "u": "https://www.yna.co.kr/view/AKR20261209021200009", "f": "yna_mkt"}
+{"t": "07:54", "m": "매일경제", "h": "“앨리스 황 한명이 아니었어”…메가스피드 임원진들이 한 짓", "u": "https://www.mk.co.kr/news/world/12229521", "f": "mk_int"}
+{"t": "07:57", "m": "파이낸셜뉴스", "h": "제일기획, 광고비 축소에 실적 둔화…자사주 소각으로 주가 방어", "u": "https://www.fnnews.com/news/202612090753412394", "f": "fn"}
+{"t": "07:57", "m": "헤럴드경제", "h": "기업 달러·엔화예금 역대 최대…5대 은행 합산 100조원 돌파", "u": "https://biz.heraldcorp.com/article/10963280", "f": "herald"}
+{"t": "07:57", "m": "코인리더스", "h": "기관 커스터디 업체 밸런스, 아베 기반 디파이 서비스 출시", "u": "https://www.coinreaders.com/277155", "f": "coinr"}
+{"t": "07:58", "m": "코인리더스", "h": "트럼프 일가 순자산 $61억...올해 최저", "u": "https://www.coinreaders.com/277156", "f": "coinr"}
+{"t": "07:59", "m": "코인리더스", "h": "양자컴퓨터 없이도 비트코인 해킹 가능? 클라우드플레어 CEO 발언에 업계 발칵", "u": "https://www.coinreaders.com/277154", "f": "coinr"}
+{"t": "08:00", "m": "코인리더스", "h": "호주달러, 올해 최저로 추락...\"금리 동결했는데 인하 신호는 없다\"", "u": "https://www.coinreaders.com/277161", "f": "coinr"}
+{"t": "08:00", "m": "코인리더스", "h": "美검찰, 앨리스황 연계 中기업인 기소…엔비디아칩 中에 빼돌려", "u": "https://www.coinreaders.com/277160", "f": "coinr"}
+{"t": "08:00", "m": "코인리더스", "h": "美검찰, 앨리스황 연계 中기업인 기소…엔비디아칩 中에 빼돌려", "u": "https://www.coinreaders.com/277159", "f": "coinr"}
+{"t": "08:00", "m": "코인리더스", "h": "엔비디아 닷새째 하락…젠슨황 복귀 상승분 89% 반납", "u": "https://www.coinreaders.com/277158", "f": "coinr"}
+{"t": "08:00", "m": "코인리더스", "h": "비트코인 고점 대비 68% 하락…\"과거 붕괴 때와 양상 다르다\"", "u": "https://www.coinreaders.com/277157", "f": "coinr"}
