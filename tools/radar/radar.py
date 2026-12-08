@@ -997,7 +997,8 @@ def refresh_nxt(kind="manual"):
             a = after_row(c, kc, cl, nx, kx, ux)
             if a["gap"] is not None:
                 mv.append((a["gap"], c, a, kc))
-        up = sorted([x for x in mv if x[0] >= 2], key=lambda x: -x[0])[:40]
+        upa = sorted([x for x in mv if x[0] >= 2], key=lambda x: -x[0])
+        up = upa[:40] + [x for x in upa[40:] if x[2]["nxt"]][:20]     # NXT 가격 있는 종목은 40위 밖도 (화면 'NXT 가격 있는 종목만' 필터용)
         dn = sorted([x for x in mv if x[0] <= -3], key=lambda x: x[0])[:15]
         movers, losers = [], []
         for lst, out, lab in ((up, movers, "장후 급등"), (dn, losers, "장후 급락")):
@@ -1016,7 +1017,7 @@ def refresh_nxt(kind="manual"):
             r["peers_c"] = S["peers"][i] if i is not None else []
         if keys:
             done = {}
-            for r in (cands + movers[:15] + losers[:5]):
+            for r in (cands + movers[:15] + [m for m in movers if m.get("nxt")][:15] + losers[:5]):
                 if r["code"] not in done:
                     done[r["code"]] = news_for(r["name"], since, keys)
                 r["news"] = done[r["code"]]

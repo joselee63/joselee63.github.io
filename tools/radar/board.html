@@ -152,8 +152,11 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
     <div class="scroll"><table id="nxt-cands"></table></div>
   </div>
   <div class="card">
-    <h2>② 장후 급등 — 장후가 ÷ KRX 종가 (+2%↑, 거래대금 10억↑, KRX·NXT 전 종목)</h2>
-    <div class="small" style="margin-bottom:6px"><span class="pill no">재료형</span> 15:20 이후 공시·새 뉴스·텔레그램 언급 있음 · <span class="pill part">동반형</span> 같이 움직이는 종목 중 재료형이 있음 · <span class="pill un">미확인</span> 원인 못 찾음 (만쥬식: 재료 확인 → 동반주는 후순위)</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0">② 장후 급등 — 장후가 ÷ KRX 종가 (+2%↑, 거래대금 10억↑, KRX·NXT 전 종목)</h2>
+      <label class="small" style="display:flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="mvNxtOnly"> NXT 가격 있는 종목만 <span id="mvHidden" class="mu"></span></label>
+    </div>
+    <div class="small" style="margin:6px 0"><span class="pill no">재료형</span> 15:20 이후 공시·새 뉴스·텔레그램 언급 있음 · <span class="pill part">동반형</span> 같이 움직이는 종목 중 재료형이 있음 · <span class="pill un">미확인</span> 원인 못 찾음 (만쥬식: 재료 확인 → 동반주는 후순위)</div>
     <div class="scroll"><table id="nxt-movers"></table></div>
   </div>
   <div class="card">
@@ -442,6 +445,8 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
     });
     $(id).innerHTML = h;
   }
+  $("mvNxtOnly").checked = ls("radar_mv_nxt") !== "0";                       // 기본 켬 · 선택은 이 브라우저에 저장
+  $("mvNxtOnly").addEventListener("change", function(){ ls("radar_mv_nxt", this.checked ? "1" : "0"); renderNxt(); });
   ["nxt-cands", "nxt-movers", "nxt-losers"].forEach(function(id){
     $(id).addEventListener("click", function(e){ var tr = e.target.closest("tr.row"); if (!tr || e.target.tagName === "A") return; var k = tr.getAttribute("data-k"); openN[k] = !openN[k]; renderNxt(); });
   });
@@ -492,7 +497,10 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' + boxR("종베 후보", R.cands) + boxR("장후 급등 · 재료형", R.mat) + boxR("동반형", R.co) + boxR("미확인", R.unk) + boxR("재료형 → 08:46 프리 매도", R.mat_pre) + '</div>' +
       '<div class="small" style="margin-top:6px">표본이 쌓일수록 의미가 생깁니다 — 20일 미만은 참고만.</div>' :
       '<div class="empty">아직 기록이 없습니다. 19:55 스냅샷 → 다음날 08:46 프리·09:06 시가로 자동 채워집니다.</div>');
-    nxtTable("nxt-cands", DN.cands, true); nxtTable("nxt-movers", DN.movers, false); nxtTable("nxt-losers", DN.losers, false);
+    var mv = DN.movers || [], only = $("mvNxtOnly").checked;
+    var mvShow = only ? mv.filter(function(r){ return r.nxt != null; }) : mv;   // NXT 가격 없는(KRX 애프터만 있는) 종목 숨기기
+    $("mvHidden").textContent = only && mv.length > mvShow.length ? "(" + (mv.length - mvShow.length) + "개 숨김)" : "";
+    nxtTable("nxt-cands", DN.cands, true); nxtTable("nxt-movers", mvShow, false); nxtTable("nxt-losers", DN.losers, false);
   }
   function renderAm(){
     if (!DA) return;
