@@ -809,7 +809,8 @@ def yahoo_closes(base, day):
 
 def krx_closes(kw, day, errs, base=None):
     """그날 KRX 정규장 종가 — snap/날짜/krx_close.json 에 한 번 저장
-    ※ 키움 KRX 현재가는 16:00~18:00 시간외 단일가 체결로 바뀜 → 키움 값은 15:31~16:00 사이 것만 종가로 인정, 그 밖엔 야후 정규장 종가"""
+    ※ 키움 KRX 현재가는 16:00~20:00 KRX 애프터마켓 체결로 바뀜(2026-09-14~) → 키움 값은 15:31~16:00 사이 것만 종가로 인정, 그 밖엔 야후 정규장 종가
+    ※ 키움으로 받을 땐 그때까지 거래량도 저장(v = KRX, nv = NXT) → 장후 거래대금 = 지금 거래량 − 이 값"""
     d = SNAP / str(day).replace("-", "")
     f = d / "krx_close.json"
     if f.exists():
@@ -822,9 +823,16 @@ def krx_closes(kw, day, errs, base=None):
     if t.date() == day and dt.time(15, 31) <= t.time() < dt.time(16, 0):
         try:
             rows = kw.rank_all("1", 45)
-            m = {c: {"px": r["px"], "rt": r["rt"], "n": r["name"], "src": "kiwoom"} for c, r in rows.items() if r.get("px")}
+            m = {c: {"px": r["px"], "rt": r["rt"], "n": r["name"], "src": "kiwoom", "v": r.get("vol")} for c, r in rows.items() if r.get("px")}
         except Exception as e:  # noqa: BLE001
             errs.append(f"KRX 종가: {e}"[:120])
+        if m:
+            try:                                                   # NXT 거래량 기준 (NXT 애프터는 15:30 시작 → 15:30~지금 몇 분치는 빠짐)
+                for c, r in kw.rank_all("2", 20).items():
+                    if c in m and r.get("vol") is not None:
+                        m[c]["nv"] = r["vol"]
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"NXT 거래량 기준: {e}"[:120])
     elif (t.date() > day or t.time() >= dt.time(16, 0)) and base is not None:
         m = yahoo_closes(base, day)
         if len(m) < 300:
@@ -906,6 +914,46 @@ def _strip_news(data, lists):
     return snap
 
 
+AFTER_KRX = dt.time(16, 0)                                       # KRX 애프터마켓 시작 (2026-09-14~, 16:00~20:00 접속매매, ETF·ETN 제외)
+
+
+def after_quotes(kw, day, t, errs):
+    """장 마감(15:30) 뒤 시세 세 가지 → (NXT, KRX, 통합) 각각 {코드: row}
+    · NXT: 애프터마켓 15:30~20:00 (NXT 상장 종목만)
+    · KRX: 애프터마켓 16:00~20:00 — NXT 에 없는 종목도 장후에 움직임. 16시 전엔 종가 그대로라 받지 않음
+    · 통합(키움 stex 3): 두 거래소 중 마지막 체결가, 거래량은 두 거래소 합"""
+    nx = kw.rank_all("2", 20)
+    kx, ux = {}, {}
+    if t.date() > day or t.time() >= AFTER_KRX:
+        for st, dst, lab in (("1", kx, "KRX 장후"), ("3", ux, "통합 시세")):
+            try:
+                dst.update(kw.rank_all(st, 45))
+            except Exception as e:  # noqa: BLE001
+                errs.append(f"{lab}: {e}"[:100])
+    return nx, kx, ux
+
+
+def _eok(vol_now, vol_base, px):
+    if vol_now is None or vol_base is None or not px:
+        return None
+    return round(max(0.0, vol_now - vol_base) * px / 1e8, 2)
+
+
+def after_row(c, kc, cl, nx, kx, ux):
+    """한 종목의 장후 가격 — 통합 현재가(px·gap, 판단 기준)와 거래소별 가격(KRX 장후 ka·NXT nxt)·장후 거래대금(억, 근사)
+    통합 시세가 없을 때(16시 전·조회 실패)는 NXT 가격, 그것도 없으면 KRX 장후 가격"""
+    q, k, u = nx.get(c), kx.get(c), ux.get(c)
+    n_px = q.get("px") if q else None
+    k_px = k.get("px") if k else None
+    px = (u or {}).get("px") or n_px or k_px
+    g = lambda p: round((p / kc - 1) * 100, 2) if p and kc else None
+    av_k = _eok(k.get("vol"), cl.get("v"), k_px) if k else None
+    av_n = _eok(q.get("vol"), cl.get("nv"), n_px) if q else None
+    return {"px": px, "gap": g(px), "nxt": n_px, "nxt_gap": g(n_px), "ka": k_px, "ka_gap": g(k_px),
+            "av_k": av_k, "av_n": av_n, "av": round((av_k or 0) + (av_n or 0), 2) if av_k is not None or av_n is not None else None,
+            "listed_nxt": q is not None}
+
+
 def refresh_nxt(kind="manual"):
     st = _MODE["nxt"]
     if st["running"]:
@@ -924,15 +972,9 @@ def refresh_nxt(kind="manual"):
         f_fut = pool.submit(futures_since, dt.datetime.combine(day, dt.time(15, 0)))
         f_ovs = pool.submit(overseas)
         closes = krx_closes(kw, day, errs, base)
-        nx = kw.rank_all("2", 20)
-        ovt = {}                                                  # KRX 시간외 단일가 (16:00~18:00, 10분마다 체결)
-        if dt.time(16, 0) <= t.time() <= dt.time(18, 15) and t.date() == day:
-            try:
-                ovt = {c: r["px"] for c, r in kw.rank_all("1", 45).items() if r.get("px")}
-            except Exception as e:  # noqa: BLE001
-                errs.append(f"시간외 단일가: {e}"[:100])
+        nx, kx, ux = after_quotes(kw, day, t, errs)
         keys = naver_keys()
-        # ① 오늘 종베 후보의 NXT 가격
+        # ① 오늘 종베 후보의 장후 가격 (KRX·NXT 통합)
         fs = day_snapshot(day)
         cands, seen = [], set()
         if fs and fs.get("cand_day") == str(day):
@@ -941,26 +983,26 @@ def refresh_nxt(kind="manual"):
                     if r["code"] in seen:
                         continue
                     seen.add(r["code"])
-                    kc = (closes.get(r["code"]) or {}).get("px") or r["px"]
-                    q = nx.get(r["code"])
-                    cands.append(stock_row(base, r["code"], {"src": f"{lab} {r.get('rank_' + lst, '')}위", "krx": kc, "krx_rt": r.get("rt"),
-                                                             "nxt": q["px"] if q else None, "nxt_vol": q["vol"] if q else None,
-                                                             "gap": round((q["px"] / kc - 1) * 100, 2) if q and kc and q["px"] else None}))
-        # ② NXT 장후 등락 (NXT 현재가 ÷ KRX 종가)
+                    cl = closes.get(r["code"]) or {}
+                    kc = cl.get("px") or r["px"]
+                    cands.append(stock_row(base, r["code"], dict({"src": f"{lab} {r.get('rank_' + lst, '')}위", "krx": kc, "krx_rt": r.get("rt")},
+                                                                 **after_row(r["code"], kc, cl, nx, kx, ux))))
+        # ②·③ 장후 급등·급락 — 통합 현재가 ÷ KRX 종가 (16시부터 KRX 전 종목, 그 전엔 NXT 종목만)
         mv = []
-        for c, q in nx.items():
-            kc = (closes.get(c) or {}).get("px")
-            i = ix.get(c)
-            if not kc or not q.get("px") or i is None or (S["tv20"][i] or 0) < 10:
+        for c in (ux or kx or nx):
+            cl = closes.get(c) or {}
+            kc, i = cl.get("px"), ix.get(c)
+            if not kc or i is None or (S["tv20"][i] or 0) < 10:
                 continue
-            mv.append((q["px"] / kc - 1, c, q, kc))
-        up = sorted([x for x in mv if x[0] >= 0.02], key=lambda x: -x[0])[:40]
-        dn = sorted([x for x in mv if x[0] <= -0.03], key=lambda x: x[0])[:12]
+            a = after_row(c, kc, cl, nx, kx, ux)
+            if a["gap"] is not None:
+                mv.append((a["gap"], c, a, kc))
+        up = sorted([x for x in mv if x[0] >= 2], key=lambda x: -x[0])[:40]
+        dn = sorted([x for x in mv if x[0] <= -3], key=lambda x: x[0])[:15]
         movers, losers = [], []
-        for lst, src in ((up, movers), (dn, losers)):
-            for g, c, q, kc in lst:
-                src.append(stock_row(base, c, {"krx": kc, "krx_rt": (closes.get(c) or {}).get("rt"), "nxt": q["px"], "nxt_vol": q["vol"],
-                                              "gap": round(g * 100, 2), "src": "NXT 장후"}))
+        for lst, out, lab in ((up, movers, "장후 급등"), (dn, losers, "장후 급락")):
+            for g, c, a, kc in lst:
+                out.append(stock_row(base, c, dict({"krx": kc, "krx_rt": (closes.get(c) or {}).get("rt"), "src": lab}, **a)))
         try:
             f_kind.result(timeout=90)
         except Exception as e:  # noqa: BLE001
@@ -972,9 +1014,6 @@ def refresh_nxt(kind="manual"):
             r["tg"] = (tgm or {}).get(r["code"], []) if tgm is not None else None
             i = ix.get(r["code"])
             r["peers_c"] = S["peers"][i] if i is not None else []
-            o = ovt.get(r["code"])
-            if o and r.get("krx") and abs(o / r["krx"] - 1) > 1e-9:
-                r["ovt"], r["ovt_gap"] = o, round((o / r["krx"] - 1) * 100, 2)
         if keys:
             done = {}
             for r in (cands + movers[:15] + losers[:5]):
@@ -992,7 +1031,7 @@ def refresh_nxt(kind="manual"):
             ovs = []
         pool.shutdown(wait=False)
         try:
-            macro = us_macro(kw, (closes.get("000660") or {}).get("px"), (nx.get("000660") or {}).get("px"))
+            macro = us_macro(kw, (closes.get("000660") or {}).get("px"), (ux.get("000660") or nx.get("000660") or {}).get("px"))
         except Exception as e:  # noqa: BLE001
             macro = {}; errs.append(f"미국 시황: {e!r}"[:100])
         nq = next((x for x in fut if x["s"] == "NQ=F"), {})
@@ -1007,6 +1046,8 @@ def refresh_nxt(kind="manual"):
         data = {"ts": f"{t:%Y-%m-%d %H:%M:%S}", "kind": kind, "day": str(day), "base_asof": base["asof"],
                 "status": {"errors": errs, "secs": round(time.time() - t0, 1), "nxt_n": len(nx), "krx_n": len(closes),
                            "krx_src": (next(iter(closes.values()), {}) or {}).get("src", ""),
+                           "ka_n": sum(1 for c, r in kx.items() if r.get("px") and (closes.get(c) or {}).get("px") and r["px"] != closes[c]["px"]),
+                           "unified": bool(ux), "vol_base": any(x.get("v") is not None for x in list(closes.values())[:50]),
                            "naver": keys is not None, "tg": tgm is not None},
                 "futures": fut, "warn": warn, "overseas": ovs, "events": events(day), "macro": macro,
                 "cands": cands, "movers": movers, "losers": losers, "cand_found": bool(fs and fs.get("cand_day") == str(day)),
@@ -1021,7 +1062,7 @@ def refresh_nxt(kind="manual"):
         if kind in ("nxt1955", "nxtclose"):
             (d / ("nxt_1955.json" if kind == "nxt1955" else "nxt_close.json")).write_text(snap, encoding="utf-8")
         st["last"] = data["ts"]
-        log(f"NXT 갱신 [{kind}] 후보 {len(cands)} · 장후 급등 {len(movers)} · 급락 {len(losers)} · NXT {len(nx)}종목 · {time.time()-t0:.0f}초" + (f" · 오류 {errs}" if errs else ""))
+        log(f"장후 갱신 [{kind}] 후보 {len(cands)} · 장후 급등 {len(movers)} · 급락 {len(losers)} · NXT {len(nx)}종목 · KRX 장후 {len(kx)}종목 · {time.time()-t0:.0f}초" + (f" · 오류 {errs}" if errs else ""))
         return True
     except Exception as e:  # noqa: BLE001
         msg = f"NXT 갱신 실패: {e}"
@@ -1065,9 +1106,9 @@ def refresh_am(kind="manual"):
         n1955 = {}
         if nf:
             for r in nf.get("cands", []) + nf.get("movers", [])[:15]:
-                n1955[r["code"]] = r.get("nxt")
-                if r.get("src") == "NXT 장후":
-                    src.setdefault(r["code"], []).append(f"NXT 장후 {r.get('gap', 0):+.1f}%")
+                n1955[r["code"]] = r.get("px") or r.get("nxt")          # 19:55 통합 가격 (옛 스냅샷은 NXT 가격)
+                if r.get("src") in MOVER_SRC:
+                    src.setdefault(r["code"], []).append(f"장후 {r.get('gap', 0):+.1f}%")
         for c in picks:
             src.setdefault(c, []).insert(0, "내 선택")
         rows = []
@@ -1137,19 +1178,31 @@ def refresh_am(kind="manual"):
         st["running"] = False
 
 
+MOVER_SRC = ("NXT 장후", "장후 급등")                               # 옛 기록은 급등·급락 모두 'NXT 장후'
+LOSER_SRC = ("장후 급락",)
+
+
+def _f(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return 0.0
+
+
 NXT_COLS = ["date", "code", "name", "src", "cause", "krx_close", "gap_1955", "nxt_1955", "nxt_close", "pre_0845", "open_next",
             "r_1955_open", "r_1955_pre", "disc", "news_fresh", "tg"]
 
 
 def fill_results_nxt(kw, opens):
-    """전 거래일 19:55 NXT 스냅샷 → 오늘 08:45 프리·09:00 시가 (results_nxt.csv): 'NXT 19:55 매수 → 시가/프리 매도' 검증용"""
+    """전 거래일 19:55 장후 스냅샷 → 오늘 08:45 프리·09:00 시가 (results_nxt.csv): '19:55 장후 매수 → 시가/프리 매도' 검증용
+    ※ 2026-12-08 기록부터 nxt_1955·nxt_close 열은 통합(KRX·NXT 마지막 체결) 가격 — 그 전은 NXT 가격"""
     day = prev_trading(now().date())
     a = day_snapshot(day, ("nxt_1955.json",))
     if not a:
         log(f"NXT 결과: {day} 19:55 스냅샷 없음"); return
     b = day_snapshot(day, ("nxt_close.json",)) or {}
     am = day_snapshot(now().date(), ("am_0845.json",)) or {}
-    closeq = {r["code"]: r.get("nxt") for r in b.get("cands", []) + b.get("movers", []) + b.get("losers", [])}
+    closeq = {r["code"]: r.get("px") or r.get("nxt") for r in b.get("cands", []) + b.get("movers", []) + b.get("losers", [])}
     pre = {r["code"]: r.get("pre") for r in am.get("rows", [])}
     rf = OUT / "results_nxt.csv"
     have = set()
@@ -1160,14 +1213,14 @@ def fill_results_nxt(kw, opens):
     for lst in ("cands", "movers", "losers"):
         for r in a.get(lst, []):
             key = (str(day), r["code"], r.get("src", lst))
-            if key in have or not r.get("nxt"):
+            if key in have or not (r.get("px") or r.get("nxt")):
                 continue
             if r["code"] not in opens:
                 try:
                     opens[r["code"]] = kw.stock(r["code"])["open"]
                 except Exception:  # noqa: BLE001
                     opens[r["code"]] = None
-            o, n1 = opens[r["code"]], r["nxt"]
+            o, n1 = opens[r["code"]], r.get("px") or r["nxt"]
             p = pre.get(r["code"])
             rows.append({"date": str(day), "code": r["code"], "name": r["name"], "src": r.get("src", lst), "cause": r.get("cause") or "",
                          "krx_close": r.get("krx"), "gap_1955": r.get("gap"), "nxt_1955": n1, "nxt_close": closeq.get(r["code"]),
@@ -1199,8 +1252,8 @@ def results_nxt_summary():
     def agg(sel, col="r_1955_open"):
         g = [float(r[col]) - COST for r in sel if r[col] not in ("", None)]
         return {"n": len(g), "avg": round(sum(g) / len(g), 3) if g else None, "win": round(sum(x > 0 for x in g) / len(g), 2) if g else None}
-    mv = [r for r in R if r["src"] == "NXT 장후"]
-    return {"days": len(days), "cands": agg([r for r in R if r["src"] != "NXT 장후"]),
+    mv = [r for r in R if r["src"] in MOVER_SRC and _f(r["gap_1955"]) > 0]        # 급락(옛 기록은 src 가 같아 등락으로 구분)은 빼고
+    return {"days": len(days), "cands": agg([r for r in R if r["src"] not in MOVER_SRC + LOSER_SRC]),
             "mat": agg([r for r in mv if r["cause"] == "재료형"]), "co": agg([r for r in mv if r["cause"] == "동반형"]),
             "unk": agg([r for r in mv if r["cause"] == "미확인"]), "mat_pre": agg([r for r in mv if r["cause"] == "재료형"], "r_1955_pre"),
             "recent": sorted(R, key=lambda r: (r["date"], r["src"]), reverse=True)[:30]}
