@@ -150,7 +150,7 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
   </div>
   <div class="card">
     <h2>① 오늘 종베 후보의 장후 가격 — KRX·NXT 통합</h2>
-    <div class="small" style="margin-bottom:6px">15:36 확정 후보(대형 상위 8 · 전체 상위 8) — 장후가(두 거래소 중 마지막 체결)가 KRX 종가보다 얼마나 움직였는지. KRX 애프터(16~20시)·NXT 애프터(15:30~20시) 가격을 따로도 표시. 장후 새 재료가 붙었는지 확인</div>
+    <div class="small" style="margin-bottom:6px">15:36 확정 후보(대형 상위 8 · 전체 상위 8) — 장후가(두 거래소 중 마지막 체결)가 KRX 종가보다 얼마나 움직였는지. 장후 새 재료가 붙었는지 확인</div>
     <div class="scroll"><table id="nxt-cands"></table></div>
   </div>
   <div class="card">
@@ -439,27 +439,22 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
     return r.cause ? '<span class="pill ' + c + '">' + esc(r.cause) + '</span><div class="cd">' + esc(r.cause_txt || "") + '</div>' : '';
   }
   function avTxt(v){ return v == null ? "" : (v >= 1 ? num(v, v >= 100 ? 0 : 1) + "억" : num(Math.round(v * 10000)) + "만"); }
-  function venueCell(px, gap, av, none){
-    if (none) return '<td class="n"><span class="mu">' + none + '</span></td>';
-    return '<td class="n">' + num(px) + '<div class="cd ' + cls(gap) + '">' + pct(gap) + (av != null ? ' · ' + avTxt(av) : '') + '</div></td>';
-  }
   function nxtTable(id, rows, withSrc){
     if (!rows || !rows.length) { $(id).innerHTML = '<tr><td class="empty">해당 종목 없음</td></tr>'; return; }
     var h = '<tr><th>종목</th>' + (withSrc ? '<th>출처</th>' : '') + '<th class="n">KRX 종가 (15:30)</th>' +
-      '<th class="n" title="두 거래소(KRX·NXT) 중 마지막 체결가 — 장후 변화 판단 기준">장후가 (통합)</th><th class="n">KRX 애프터 (16~20시)</th><th class="n">NXT 애프터 (15:30~20시)</th>' +
+      '<th class="n" title="두 거래소(KRX·NXT) 중 마지막 체결가 — 장후 변화 판단 기준">장후가 (통합)</th>' +
       '<th>원인</th><th>공시</th><th>뉴스</th><th>텔레그램</th><th>테마</th><th>민감도 · 선물 영향</th></tr>';
     rows.forEach(function(r){
       var k = id + r.code;
       h += '<tr class="row" data-k="' + k + '"><td><span class="nm">' + esc(r.name) + '</span> <span class="cd">' + r.code + ' · ' + eok(r.mc) + '</span></td>' +
         (withSrc ? '<td class="small">' + esc(r.src || "") + '</td>' : '') +
         '<td class="n">' + num(r.krx) + (r.krx_rt != null ? '<div class="cd ' + cls(r.krx_rt) + '">' + pct(r.krx_rt) + '</div>' : '') + '</td>' +
-        '<td class="n" style="font-weight:800">' + num(r.px != null ? r.px : r.nxt) + '<div class="' + cls(r.gap) + '">' + pct(r.gap) + '</div>' + (r.av != null ? '<div class="cd" title="장후 거래대금 (KRX+NXT, 15:37 뒤 거래량 × 지금 가격, 근사)">' + avTxt(r.av) + '</div>' : '') + '</td>' +
-        venueCell(r.ka, r.ka_gap, r.av_k, r.ka == null && r.px !== undefined ? (DN.status && DN.status.unified ? '체결 없음' : '16시부터') : null) +
-        venueCell(r.nxt, r.nxt_gap, r.av_n, r.listed_nxt === false || r.nxt == null ? 'NXT 없음' : null) +
+        '<td class="n" style="font-weight:800">' + num(r.px != null ? r.px : r.nxt) + '<div class="' + cls(r.gap) + '">' + pct(r.gap) + '</div>' + (r.av != null ? '<div class="cd" title="장후 거래대금 (KRX+NXT, 15:37 뒤 거래량 × 지금 가격, 근사)">' + avTxt(r.av) + '</div>' : '') +
+          (r.nxt == null && r.px !== undefined ? '<div class="cd">NXT 없음</div>' : '') + '</td>' +
         '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgCell(r) + '</td>' +
         '<td>' + themeChips(r, 2) + '</td>' +
         '<td>' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.btag === "지수형" ? "part" : "un") + '">' + r.btag + '</span>' : '—') + (r.est != null ? '<div class="cd ' + cls(r.est) + '">선물×β ' + pct(r.est) + '</div>' : '') + '</td></tr>';
-      if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 13 : 12) + '"><div class="grid" style="gap:14px"><div><b>공시</b> (15:20 이후)' + discHtml(r.disc, false) +
+      if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 11 : 10) + '"><div class="grid" style="gap:14px"><div><b>공시</b> (15:20 이후)' + discHtml(r.disc, false) +
         '<div style="margin-top:8px"><b>텔레그램</b> <span class="small mu">최근 글부터</span>' + tgDetail(r) + '</div><div style="margin-top:8px"><b>키움 테마</b>' + themeList(r) + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
     });
     $(id).innerHTML = h;
