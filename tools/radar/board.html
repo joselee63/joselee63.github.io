@@ -59,6 +59,8 @@ tr.row{cursor:pointer} tr.row:hover td{background:var(--hover)}
 tr.top3 td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
 tr.detail td{background:var(--soft);padding:10px 12px}
 .nm{font-weight:700;white-space:nowrap} .cd{font-size:11.5px;color:var(--mu)}
+.tgx{font-size:11.5px;color:var(--mu);min-width:180px;max-width:280px;margin-top:3px;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tgl > div{margin:3px 0}
 #tbl td:nth-child(3){min-width:150px} #tbl td:nth-child(9){min-width:170px}
 .chips span{display:inline-block;margin:1px 4px 1px 0}
 .inp{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mu)}
@@ -409,6 +411,23 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
     Array.prototype.forEach.call($("modes").children, function(b){ b.classList.toggle("on", b.getAttribute("data-m") === m); });
   }
   $("modes").addEventListener("click", function(e){ var m = e.target.getAttribute("data-m"); if (m) { autoMode = false; setMode(m); poll(); } });
+  // 장후 표 텔레그램: 마감 후(15:20~) 언급 = 원인 분류 기준 · 오늘 마감 전(00:00~15:20) 언급 = 참고
+  function tgCell(r){
+    if (r.tg == null) return '<span class="mu">—</span>';
+    var a = Array.isArray(r.tg) ? r.tg : [], b = Array.isArray(r.tg_day) ? r.tg_day : [];
+    if (!a.length && !b.length) return '<span class="mu">없음</span>';
+    var last = a.length ? a[a.length - 1] : b[b.length - 1];
+    return (a.length ? '<span class="pill acc" title="15:20 이후 언급">마감 후 ' + a.length + '</span> ' : '') +
+      (b.length ? '<span class="pill un" title="오늘 00:00~15:20 언급">마감 전 ' + b.length + '</span>' : '') +
+      '<div class="tgx" title="' + esc(last.text) + '"><b>' + esc(last.t.slice(6)) + '</b> ' + esc(last.text) + '</div>';
+  }
+  function tgDetail(r){
+    if (r.tg == null) return '<div class="mu">텔레그램 수신 미설정 (radar.bat setup-telegram)</div>';
+    var line = function(m){ return '<div><span class="mu">' + esc(m.t.slice(6)) + ' · ' + esc(m.chat) + '</span> ' + esc(m.text) + '</div>'; };
+    var a = (Array.isArray(r.tg) ? r.tg : []).slice().reverse(), b = (Array.isArray(r.tg_day) ? r.tg_day : []).slice().reverse();
+    return '<div class="tgl"><div class="small"><b>마감 후 (15:20~)</b></div>' + (a.length ? a.map(line).join("") : '<div class="mu">언급 없음</div>') +
+      (r.tg_day != null ? '<div class="small" style="margin-top:6px"><b>오늘 마감 전 (00:00~15:20)</b></div>' + (b.length ? b.map(line).join("") : '<div class="mu">언급 없음</div>') : '') + '</div>';
+  }
   function tgHtml(r, short){
     if (r.tg == null) return short ? '<span class="mu">—</span>' : '<div class="mu">텔레그램 수신 미설정 (radar.bat setup-telegram)</div>';
     if (!r.tg.length) return short ? '<span class="mu">없음</span>' : '<div class="mu">15:20 이후 언급 없음</div>';
@@ -437,11 +456,11 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
         '<td class="n" style="font-weight:800">' + num(r.px != null ? r.px : r.nxt) + '<div class="' + cls(r.gap) + '">' + pct(r.gap) + '</div>' + (r.av != null ? '<div class="cd" title="장후 거래대금 (KRX+NXT, 15:37 뒤 거래량 × 지금 가격, 근사)">' + avTxt(r.av) + '</div>' : '') + '</td>' +
         venueCell(r.ka, r.ka_gap, r.av_k, r.ka == null && r.px !== undefined ? (DN.status && DN.status.unified ? '체결 없음' : '16시부터') : null) +
         venueCell(r.nxt, r.nxt_gap, r.av_n, r.listed_nxt === false || r.nxt == null ? 'NXT 없음' : null) +
-        '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgHtml(r, true) + '</td>' +
+        '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgCell(r) + '</td>' +
         '<td>' + themeChips(r, 2) + '</td>' +
         '<td>' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.btag === "지수형" ? "part" : "un") + '">' + r.btag + '</span>' : '—') + (r.est != null ? '<div class="cd ' + cls(r.est) + '">선물×β ' + pct(r.est) + '</div>' : '') + '</td></tr>';
       if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 13 : 12) + '"><div class="grid" style="gap:14px"><div><b>공시</b> (15:20 이후)' + discHtml(r.disc, false) +
-        '<div style="margin-top:8px"><b>텔레그램</b>' + tgHtml(r, false) + '</div><div style="margin-top:8px"><b>키움 테마</b>' + themeList(r) + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
+        '<div style="margin-top:8px"><b>텔레그램</b> <span class="small mu">최근 글부터</span>' + tgDetail(r) + '</div><div style="margin-top:8px"><b>키움 테마</b>' + themeList(r) + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
     });
     $(id).innerHTML = h;
   }

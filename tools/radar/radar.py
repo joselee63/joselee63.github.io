@@ -911,6 +911,8 @@ def _strip_news(data, lists):
                 r["news"] = {"n": len(r["news"]), "fresh": sum(1 for x in r["news"] if x.get("fresh"))}
             if isinstance(r.get("tg"), list):
                 r["tg"] = len(r["tg"])
+            if isinstance(r.get("tg_day"), list):
+                r["tg_day"] = len(r["tg_day"])
     return snap
 
 
@@ -1009,10 +1011,12 @@ def refresh_nxt(kind="manual"):
         except Exception as e:  # noqa: BLE001
             errs.append(f"KIND 공시: {e!r}"[:120])
         tgm = tg_mentions(base, since)
+        tgd = tg_mentions(base, dt.datetime.combine(day, dt.time(0, 0)), since) if tgm is not None else None   # 오늘 마감 전(00:00~15:20) 언급 — 화면 참고용, 원인 분류엔 안 씀
         allr = cands + movers + losers
         for r in allr:
             r["disc"] = disc_for(r["code"], since)
             r["tg"] = (tgm or {}).get(r["code"], []) if tgm is not None else None
+            r["tg_day"] = (tgd or {}).get(r["code"], []) if tgd is not None else None
             i = ix.get(r["code"])
             r["peers_c"] = S["peers"][i] if i is not None else []
         if keys:
