@@ -1366,6 +1366,70 @@ def results_summary():
             "recent": recent}
 
 
+_MKT = {}
+
+
+def _day_market(day):
+    """그날 15:36 확정 스냅샷(없으면 15:20 이후 마지막)의 시황 판단 — 그날 화면이 권한 비중"""
+    d = SNAP / day.replace("-", "")
+    f = d / "final.json"
+    if not f.exists():
+        snaps = sorted(x for x in (d.glob("[0-9]*.json") if d.exists() else []) if x.stem >= "152000")
+        if not snaps:
+            return {}
+        f = snaps[-1]
+    k = (str(f), f.stat().st_mtime)
+    if k not in _MKT:
+        try:
+            m = json.loads(f.read_text(encoding="utf-8")).get("market") or {}
+        except Exception:  # noqa: BLE001
+            m = {}
+        _MKT[k] = {x: m.get(x) for x in ("weight", "w20", "mult", "fomc", "panic")}
+    return _MKT[k]
+
+
+def history():
+    """매매 이력 (보드 '매매 이력' 화면)
+    · jb: 종베 후보 — 15:36 종가 매수 → 다음날 09:00 시가 매도. 날마다 그날 화면의 비중(계단20 × 배수 × FOMC)과 후보 순위(상위 10)
+    · mv: 장후 급등 — 19:55 장후가 매수 → 다음날 09:00 시가 매도. 종목마다 NXT 가격 유무(x)
+      2026-12-08 전 기록은 NXT 장후 급등만 모았으므로 모두 x=True, 12-08 부터는 19:55 스냅샷의 NXT 가격으로 구분
+    수익 r 은 비용(COST) 뺀 값 %"""
+    out = {"cost": COST, "jb": [], "mv": []}
+    rf = OUT / "results.csv"
+    if rf.exists():
+        with rf.open(encoding="utf-8-sig") as fh:
+            R = [r for r in csv.DictReader(fh) if r["gap"] not in ("", None) and r["rank"]]
+        by = {}
+        for r in R:
+            by.setdefault(r["date"], []).append(r)
+        for d in sorted(by):
+            day = {"d": d, **_day_market(d)}
+            for lst in ("large", "wide"):
+                sel = sorted((r for r in by[d] if r["list"] == lst and int(r["rank"]) <= 10), key=lambda r: int(r["rank"]))
+                day[lst] = [{"c": r["code"], "n": r["name"], "k": int(r["rank"]), "b": _f(r["close"]), "s": _f(r["open_next"]),
+                             "r": round(_f(r["gap"]) - COST, 3), "p": r["picked"] == "1"} for r in sel]
+            out["jb"].append(day)
+    nf = OUT / "results_nxt.csv"
+    if nf.exists():
+        with nf.open(encoding="utf-8-sig") as fh:
+            N = [r for r in csv.DictReader(fh)
+                 if r["r_1955_open"] not in ("", None) and r["src"] in MOVER_SRC and _f(r["gap_1955"]) > 0]
+        by = {}
+        for r in N:
+            by.setdefault(r["date"], []).append(r)
+        for d in sorted(by):
+            listed = {}
+            if any(r["src"] != "NXT 장후" for r in by[d]):
+                a = day_snapshot(d, ("nxt_1955.json",)) or {}
+                listed = {x["code"]: x.get("nxt") is not None for x in a.get("movers", [])}
+            rows = [{"c": r["code"], "n": r["name"], "g": _f(r["gap_1955"]), "kc": _f(r["krx_close"]), "b": _f(r["nxt_1955"]),
+                     "s": _f(r["open_next"]), "r": round(_f(r["r_1955_open"]) - COST, 3), "cause": r["cause"],
+                     "x": True if r["src"] == "NXT 장후" else listed.get(r["code"])}
+                    for r in sorted(by[d], key=lambda r: -_f(r["gap_1955"]))]
+            out["mv"].append({"d": d, "rows": rows})
+    return out
+
+
 # ====================================================================== 예약 실행 · 웹 서버
 def prebuild_themes():
     """키움 테마 구성을 미리 받아 둠 (15:00 갱신이 기다리지 않게)"""
@@ -1580,6 +1644,8 @@ class H(BaseHTTPRequestHandler):
             m = "nxt" if "m=nxt" in self.path else ("am" if "m=am" in self.path else "")
             f = OUT / (f"latest_{m}.json" if m else "latest.json")
             return self._send(200, f.read_text(encoding="utf-8") if f.exists() else "{}")
+        if self.path.startswith("/api/history"):
+            return self._send(200, json.dumps(history(), ensure_ascii=False))
         if self.path.startswith("/api/status"):
             try:
                 import tg
