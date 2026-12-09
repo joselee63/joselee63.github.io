@@ -1,0 +1,57 @@
+name: ssf-data
+
+# KRX 주식선물 전 종목 일별 시세 (주식선물 종베 가설 검증용) → data 브랜치 alpha/ssf/
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "시작일 YYYYMMDD"
+        required: false
+        default: "20180102"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ssf-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 패키지 설치
+        run: pip install pandas pykrx lxml
+
+      - name: data 브랜치 가져오기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 -b data "$URL" datadir
+
+      - name: 주식선물 시세 수집
+        env:
+          KRX_ID: ${{ secrets.KRX_ID }}
+          KRX_PW: ${{ secrets.KRX_PW }}
+        run: python tools/alpha/ssf_data.py datadir "${{ github.event.inputs.start || '20180102' }}"
+
+      - name: data 브랜치에 저장 (중간 실패해도 받은 만큼)
+        if: always()
+        run: |
+          cd datadir
+          [ -d alpha/ssf ] || { echo "저장할 데이터 없음"; exit 0; }
+          git add -A alpha/ssf
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "ssf $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin data && git push -q origin data && break; sleep 5; done
