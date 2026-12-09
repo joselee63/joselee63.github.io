@@ -16,7 +16,7 @@ from pathlib import Path
 import requests
 
 BASE = "https://api.kiwoom.com"
-MIN_GAP = 0.25                      # 요청 사이 최소 간격(초) — 유량 제한(1700) 회피
+MIN_GAP = 0.35                      # 요청 사이 최소 간격(초) — 유량 제한(1700) 회피 · 2026-12-09 키움 시세·차트 TR 초당 5→3회 공지로 0.25→0.35
 RATE_CODES = {1700, 1701, 1702}
 
 
@@ -127,7 +127,7 @@ class Kiwoom:
     # ------------------------------------------------------------------ 요청
     def call(self, api_id, path, body, cont=None):
         """한 번 요청 → (본문 dict, 다음 페이지 키 또는 None)"""
-        for attempt in range(4):
+        for attempt in range(6):                    # 유량 제한이면 1·2·3·4·5초 쉬고 다시 (최대 15초)
             with self._lock:
                 wait = MIN_GAP - (time.time() - self._last)
                 if wait > 0:
