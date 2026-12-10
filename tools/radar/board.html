@@ -193,7 +193,8 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
   </div>
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <h2 style="margin:0">② 장후 급등<span class="ii" tabindex="0" data-tip="장후가(KRX·NXT 중 마지막 체결) ÷ KRX 종가가 +2%↑, 20일 평균 거래대금 10억↑인 KRX 전 종목 (상위 40, NXT 종목은 40위 밖도 20개 더).
+      <h2 style="margin:0">② 장후 급등<span class="ii" tabindex="0" data-tip="장후가(KRX·NXT 중 마지막 체결) ÷ KRX 정규장 종가가 +1%↑, 20일 평균 거래대금 10억↑인 KRX 전 종목 (상위 60, NXT 종목은 60위 밖도 40개 더).
+장후 기록·매매 이력은 기존 규칙대로 +2%↑만 집계.
 원인
 · 재료형 — 15:20 이후 공시·새 뉴스·텔레그램 언급 있음
 · 동반형 — 같이 움직이는 종목 중 재료형이 있음
@@ -258,7 +259,7 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
   </div>
   <div class="card">
     <div class="hhead">
-      <h2 style="margin:0">② 장후 급등 — 19:55 장후가 매수 → 다음날 09:00 시가 <span id="hmPeriod" class="small"></span><span class="ii" tabindex="0" data-tip="'장후 KRX·NXT' 화면 ② 목록(장후가가 KRX 종가보다 +2%↑, 20일 평균 거래대금 10억↑)에 든 종목을 19:55 장후가에 같은 금액씩 사서 다음날 09:00 시가에 매도.
+      <h2 style="margin:0">② 장후 급등 — 19:55 장후가 매수 → 다음날 09:00 시가 <span id="hmPeriod" class="small"></span><span class="ii" tabindex="0" data-tip="'장후 KRX·NXT' 화면 ② 목록 중 장후가가 KRX 종가보다 +2%↑(20일 평균 거래대금 10억↑)인 종목을 19:55 장후가에 같은 금액씩 사서 다음날 09:00 시가에 매도.
 비중 규칙이 없어 매일 그 그룹 종목에 전액을 같은 금액씩 나눴다고 보고 복리로 누적.
 NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 애프터(16~20시)에서만 거래된 종목.
 12/08 전 기록은 NXT 종목만 모았으므로 'NXT 없음'은 12/08부터입니다.
@@ -361,7 +362,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
   }
 
   // 최근 테마 = 텔레그램 60일로 만든 사전(themes.py) — 없을 때만 키움 테마(오래된 분류)
-  var TIP_T = "최근 테마 = 최근 60일 텔레그램에서 이 종목과 같이 나온 테마.\n· 머니서퍼 '테마·대장주'(매시간 강한 테마 5개·대장 3종목)\n· 특징주 레이더 '[특징주]' 제목의 테마 낱말\n· 받은 뉴스 제목(가중치 낮음)\n최근일수록 점수가 큼(20일마다 절반). 숫자 k/n = 오늘 그 테마 종목 n개 중 강세(장중 +3%↑, 장후 +2%↑) k개.\n점선 '추정' = 사전엔 없고, 같이 움직이는 동료 10종목 중 2개↑가 가진 테마.\n'키움' = 최근 테마가 전혀 없을 때만 보여 주는 키움 테마(142개, 오래된 분류).";
+  var TIP_T = "최근 테마 = 최근 60일 텔레그램에서 이 종목과 같이 나온 테마.\n· 머니서퍼 '테마·대장주'(매시간 강한 테마 5개·대장 3종목)\n· 특징주 레이더 '[특징주]' 제목의 테마 낱말\n· 받은 뉴스 제목(가중치 낮음)\n최근일수록 점수가 큼(20일마다 절반). 숫자 k/n = 오늘 그 테마 종목 n개 중 강세(장중 +3%↑, 장후 +1%↑) k개.\n점선 '추정' = 사전엔 없고, 같이 움직이는 동료 10종목 중 2개↑가 가진 테마.\n'키움' = 최근 테마가 전혀 없을 때만 보여 주는 키움 테마(142개, 오래된 분류).";
   function tname(t){ return String(t.nm || "").replace(/_/g, "·"); }
   function ttip(t, lab){
     return t.nm + (t.cnt ? " (추정: 동료 " + t.cnt + "/10)" : "") + " · 오늘 " + lab + " " + t.k + "/" + t.n + (t.lead && t.lead.length ? " (" + t.lead.join(", ") + ")" : "") +
@@ -576,10 +577,10 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
           '<div class="kc">종가 ' + num(r.krx) + (r.krx_rt != null ? ' <span class="' + cls(r.krx_rt) + '">' + pct(r.krx_rt) + '</span>' : '') + '</div>' +
           (r.av != null ? '<div class="kc" title="장후 거래대금 (KRX+NXT, 15:37 뒤 거래량 × 지금 가격, 근사)">장후 ' + avTxt(r.av) + '</div>' : '') + '</td>' +
         '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgCell(r) + '</td>' +
-        '<td>' + themeChips(r, 2, "장후 +2%↑") + '</td>' +
+        '<td>' + themeChips(r, 2, "장후 +1%↑") + '</td>' +
         '<td>' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.btag === "지수형" ? "part" : "un") + '">' + r.btag + '</span>' : '—') + (r.est != null ? '<div class="cd ' + cls(r.est) + '">선물×β ' + pct(r.est) + '</div>' : '') + '</td></tr>';
       if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 9 : 8) + '"><div class="grid" style="gap:14px"><div><b>공시</b>' + discHtml(r.disc, false) +
-        '<div style="margin-top:8px"><b>텔레그램</b>' + ii("최근 글부터") + tgDetail(r) + '</div><div style="margin-top:8px">' + themeList(r, "장후 +2%↑") + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
+        '<div style="margin-top:8px"><b>텔레그램</b>' + ii("최근 글부터") + tgDetail(r) + '</div><div style="margin-top:8px">' + themeList(r, "장후 +1%↑") + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
     });
     $(id).innerHTML = h;
   }
@@ -633,14 +634,14 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
       '<div class="small" style="margin-top:8px">오늘 밤 ' + (e.tonight && e.tonight.length ? '<b class="warn">' + esc(e.tonight.join(", ")) + '</b>' : '이벤트 없음') +
       ii('NXT ' + num(st.nxt_n) + '종목 · KRX 애프터 체결 ' + (st.unified ? num(st.ka_n) + '종목' : '16시부터') + ' · KRX 종가 ' + num(st.krx_n) + '종목' + (st.krx_src ? ' (' + (st.krx_src === "yahoo" ? "야후 정규장 종가" : "키움 15:3x") + ')' : '') + '\n공시 ' + DN.kind_n + '건 · ' + st.secs + '초' + (st.vol_base === false ? '\n장후 거래대금은 15:37에 기준 거래량을 저장한 날만 표시' : '')) + '</div>';
     var R = DN.results;
-    $("nxt-rec").innerHTML = '<h2>장후 기록 <span class="small">최근 ' + (R ? R.days : 0) + '거래일</span>' + ii("19:55 장후가에 사서 다음날 09:00 시가에 판 결과 (왕복 비용 0.25% 뺀 값). 20일 미만은 참고만.\n19:55 스냅샷 → 다음날 08:46 프리·09:06 시가로 자동 기록. 처음부터 전체는 '매매 이력' 탭.") + '</h2>' + (R ?
+    $("nxt-rec").innerHTML = '<h2>장후 기록 <span class="small">최근 ' + (R ? R.days : 0) + '거래일</span>' + ii("19:55 장후가에 사서 다음날 09:00 시가에 판 결과 (왕복 비용 0.25% 뺀 값). 20일 미만은 참고만.\n장후 급등은 기존 규칙대로 +2%↑ 종목만 집계.\n19:55 스냅샷 → 다음날 08:46 프리·09:06 시가로 자동 기록. 처음부터 전체는 '매매 이력' 탭.") + '</h2>' + (R ?
       '<div style="display:flex;gap:10px;flex-wrap:wrap">' + boxR("종베 후보", R.cands) + boxR("장후 급등 · 재료형", R.mat) + boxR("동반형", R.co) + boxR("미확인", R.unk) + boxR("재료형 → 08:46 프리 매도", R.mat_pre) + '</div>' :
       '<div class="empty">아직 기록이 없습니다</div>');
     var mv = DN.movers || [], only = $("mvNxtOnly").checked;
     var mvShow = only ? mv.filter(function(r){ return r.nxt != null; }) : mv;   // NXT 가격 없는(KRX 애프터만 있는) 종목 숨기기
     $("mvHidden").textContent = only && mv.length > mvShow.length ? "(" + (mv.length - mvShow.length) + "개 숨김)" : "";
     var NT = DN.tthemes || {};
-    $("nxt-themes").innerHTML = NT.top && NT.top.length ? '<b style="color:var(--fg)">강세 테마</b>' + ii("장후 +2%↑ 종목이 많이 든 최근 테마 순. k/n = 강세 종목 수/테마 종목 수.\n\n" + TIP_T) + ' ' + topChips(NT, "장후 +2%↑") : '';
+    $("nxt-themes").innerHTML = NT.top && NT.top.length ? '<b style="color:var(--fg)">강세 테마</b>' + ii("장후 +1%↑ 종목이 많이 든 최근 테마 순. k/n = 강세 종목 수/테마 종목 수.\n\n" + TIP_T) + ' ' + topChips(NT, "장후 +1%↑") : '';
     nxtTable("nxt-cands", DN.cands, true); nxtTable("nxt-movers", mvShow, false); nxtTable("nxt-losers", DN.losers, false);
   }
   function renderAm(){

@@ -558,7 +558,7 @@ def add_themes(rows, kw, errs, base):
 
 def recent_themes(rows, base, hot, errs):
     """후보마다 '최근 테마' — 텔레그램 글로 만든 사전(themes.py: 머니서퍼 테마 목록 · [특징주] 제목 · 뉴스 제목, 최근 60일)
-    + 오늘 그 테마 종목 중 hot(장중 +3%↑ / 장후 +2%↑)에 든 수. 사전에 없으면 같이 움직이는 동료 10종목 중 2개↑가 가진 최근 테마를 '추정'으로.
+    + 오늘 그 테마 종목 중 hot(장중 +3%↑ / 장후 +1%↑)에 든 수. 사전에 없으면 같이 움직이는 동료 10종목 중 2개↑가 가진 최근 테마를 '추정'으로.
     반환: {"top": 오늘 hot 종목이 몰린 최근 테마 상위 10, "asof", "err"}"""
     try:
         tt = TH.get(OUT, base, log)
@@ -1043,8 +1043,8 @@ def refresh_nxt(kind="manual"):
             a = after_row(c, kc, cl, nx, kx, ux)
             if a["gap"] is not None:
                 mv.append((a["gap"], c, a, kc))
-        upa = sorted([x for x in mv if x[0] >= 2], key=lambda x: -x[0])
-        up = upa[:40] + [x for x in upa[40:] if x[2]["nxt"]][:20]     # NXT 가격 있는 종목은 40위 밖도 (화면 'NXT 가격 있는 종목만' 필터용)
+        upa = sorted([x for x in mv if x[0] >= MOVER_MIN], key=lambda x: -x[0])
+        up = upa[:60] + [x for x in upa[60:] if x[2]["nxt"]][:40]     # NXT 가격 있는 종목은 60위 밖도 (화면 'NXT 가격 있는 종목만' 필터용)
         dn = sorted([x for x in mv if x[0] <= -3], key=lambda x: x[0])[:15]
         movers, losers = [], []
         for lst, out, lab in ((up, movers, "장후 급등"), (dn, losers, "장후 급락")):
@@ -1228,6 +1228,8 @@ def refresh_am(kind="manual"):
         st["running"] = False
 
 
+MOVER_MIN = 1.0                                                     # ② 장후 급등 화면 문턱 (장후가 ÷ KRX 종가, %) — 12/10 +2→+1 완화
+MOVER_REC = 2.0                                                     # 장후 기록·매매 이력 집계 문턱 — 기존 규칙(+2%) 유지, 과거 기록과 같은 기준
 MOVER_SRC = ("NXT 장후", "장후 급등")                               # 옛 기록은 급등·급락 모두 'NXT 장후'
 LOSER_SRC = ("장후 급락",)
 
@@ -1302,7 +1304,7 @@ def results_nxt_summary():
     def agg(sel, col="r_1955_open"):
         g = [float(r[col]) - COST for r in sel if r[col] not in ("", None)]
         return {"n": len(g), "avg": round(sum(g) / len(g), 3) if g else None, "win": round(sum(x > 0 for x in g) / len(g), 2) if g else None}
-    mv = [r for r in R if r["src"] in MOVER_SRC and _f(r["gap_1955"]) > 0]        # 급락(옛 기록은 src 가 같아 등락으로 구분)은 빼고
+    mv = [r for r in R if r["src"] in MOVER_SRC and _f(r["gap_1955"]) >= MOVER_REC]   # 급락(옛 기록은 src 가 같아 등락으로 구분)과 +1~2% 는 빼고
     return {"days": len(days), "cands": agg([r for r in R if r["src"] not in MOVER_SRC + LOSER_SRC]),
             "mat": agg([r for r in mv if r["cause"] == "재료형"]), "co": agg([r for r in mv if r["cause"] == "동반형"]),
             "unk": agg([r for r in mv if r["cause"] == "미확인"]), "mat_pre": agg([r for r in mv if r["cause"] == "재료형"], "r_1955_pre"),
@@ -1458,7 +1460,7 @@ def history():
     if nf.exists():
         with nf.open(encoding="utf-8-sig") as fh:
             N = [r for r in csv.DictReader(fh)
-                 if r["r_1955_open"] not in ("", None) and r["src"] in MOVER_SRC and _f(r["gap_1955"]) > 0]
+                 if r["r_1955_open"] not in ("", None) and r["src"] in MOVER_SRC and _f(r["gap_1955"]) >= MOVER_REC]
         by = {}
         for r in N:
             by.setdefault(r["date"], []).append(r)
