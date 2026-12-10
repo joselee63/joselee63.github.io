@@ -1321,6 +1321,7 @@
 {"t": "15:42", "m": "한국경제", "h": "코스피, 반도체 강세에 1%대 상승…5350선 마감", "u": "https://www.hankyung.com/article/2026121022666", "f": "hk_fin"}
 {"t": "15:43", "m": "연합뉴스", "h": "마찰 빚더니…트럼프 행정부, 변협 로스쿨 인증권 박탈", "u": "https://www.yna.co.kr/view/AKR20261210145400009", "f": "yna_int"}
 {"t": "15:44", "m": "블록미디어", "h": "[마감시황] 삼성전자·SK하이닉스 강세에 코스피 1.71% 상승…5351 마감", "u": "https://www.blockmedia.co.kr/archives/1177413?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "15:44", "m": "한국경제", "h": "'성과보수 세금 0%'…홍콩, 글로벌 헤지펀드 유치 승부수", "u": "https://www.hankyung.com/article/202612101009i", "f": "hk_int"}
 {"t": "15:45", "m": "연합뉴스", "h": "영국 기상청 \"내년 지구관측 사상 가장 더울 수도\"", "u": "https://www.yna.co.kr/view/AKR20261210149100009", "f": "yna_int"}
 {"t": "15:46", "m": "연합뉴스", "h": "[표] 거래소 외국인 순매수도 상위종목(10일)", "u": "https://www.yna.co.kr/view/AKR20261210151700008", "f": "yna_mkt"}
 {"t": "15:46", "m": "연합뉴스", "h": "[표] 코스닥 기관 순매수도 상위종목(10일)", "u": "https://www.yna.co.kr/view/AKR20261210151600008", "f": "yna_mkt"}
@@ -1429,3 +1430,15 @@
 {"t": "16:36", "m": "매일경제", "h": "VIP운용 첫 ‘경영권 영향’ 공시 대상은 LF", "u": "https://www.mk.co.kr/news/stock/12231121", "f": "mk_stk"}
 {"t": "16:36", "m": "동아일보", "h": "전자금융업-P2P업체서 2개월간 해킹 47건 발생…회사 자금 60억 무단 이체", "u": "https://www.donga.com/news/Economy/article/all/20261210/135177611/1", "f": "donga"}
 {"t": "16:37", "m": "블록미디어", "h": "日 리믹스포인트, 비트코인 10억엔어치 매입 이어 최대 5억엔 더 산다", "u": "https://www.blockmedia.co.kr/archives/1177399?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "16:40", "m": "동아일보", "h": "네이버 “내년말까지 서울 전역 당일·새벽배송 확대”…쿠팡에 도전장", "u": "https://www.donga.com/news/Economy/article/all/20261210/135177248/1", "f": "donga"}
+{"t": "16:41", "m": "동아일보", "h": "G90, 그릴 없애고 더 길어졌다…제네시스 최상위급 ‘패밀리룩’ 완성", "u": "https://www.donga.com/news/Economy/article/all/20261210/135177660/1", "f": "donga"}
+{"t": "16:41", "m": "동아일보", "h": "대한산업안전협회, ‘2026년 전국 안전인 대회’ 개최", "u": "https://www.donga.com/news/Economy/article/all/20261210/135178226/2", "f": "donga"}
+{"t": "16:41", "m": "경향신문", "h": "메타 ‘뮤즈’ 한국 상륙, 구글도 가세…일 잘하는 AI만 살아남는다", "u": "https://www.khan.co.kr/article/202612101641001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "16:41", "m": "뉴시스", "h": "EU, '디지털 유로' 도입 합의…달러 패권에 도전장", "u": "https://www.newsis.com/view/NISX20261210_0003903843", "f": "nsis_e"}
+{"t": "16:41", "m": "뉴시스", "h": "\"비트코인 최악의 공포 지났나\"…산타랠리 마지막 조건은", "u": "https://www.newsis.com/view/NISX20261210_0003903629", "f": "nsis_b"}
+{"t": "16:42", "m": "뉴시스", "h": "체코, 두코바니 '마이크로매니징'…시공사 바뀐 팀코리아 '온타임·온버짓' 시험대", "u": "https://www.newsis.com/view/NISX20261210_0003904093", "f": "nsis_e"}
+{"t": "16:42", "m": "서울경제", "h": "‘한국판 스트래티지’의 추락...보유코인 가치 반토막", "u": "https://www.sedaily.com/article/20125275", "f": "sed"}
+{"t": "16:43", "m": "경향신문", "h": "ASML, 미 대중 반도체 수출통제 강화 ‘매치법’에 “중국 보복할 수도” 우려", "u": "https://www.khan.co.kr/article/202612101643001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "16:43", "m": "뉴시스", "h": "[올댓차이나] 중국 증시 상승 미감…상하이지수 0.49%↑", "u": "https://www.newsis.com/view/NISX20261210_0003904163", "f": "nsis_e"}
+{"t": "16:45", "m": "연합뉴스", "h": "국고채 금리 대체로 상승 …3년물 연 3.628%", "u": "https://www.yna.co.kr/view/AKR20261210165600008", "f": "yna_eco"}
+{"t": "16:48", "m": "서울경제", "h": "25억 이상 고가주택·4억 넘는 주담대 더 조인다", "u": "https://www.sedaily.com/article/20125277", "f": "sed"}
