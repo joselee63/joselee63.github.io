@@ -36,17 +36,20 @@ def _night_ndx(dates):
         return None
 
 
-def daily_grades(L, t, start="2015-01-01", minn=60):
+def daily_grades(L, t, start="2015-01-01", minn=60, half=500):
     """밤 끼 — 매일 갱신 (2026-12-10~, reports/밤 끼 매일 갱신): start ~ 어제(t−1행, 다음날 시가를 아는 마지막 신호)까지
-    체결 가능 +3% 신호의 다음날 시가 갭 평균(비용 뒤), 신호 minn건↑ · 250일 평균 거래대금 10억↑ 종목 안 백분위.
-    식은 연 1회 갱신(L.GM·L.GP — 퀀트 페이지·실전 추적)과 같고 갱신만 매일. 2018~2026-12 비교: 설계 샤프 1.58→1.93, 확인 1.98→2.14
-    (1~3년 이동 구간은 확인 기간에 더 나빴음 — 대형주는 +3% 날이 1년에 10~20번뿐이라 운이 섞임)"""
+    체결 가능 +3% 신호의 다음날 시가 갭(비용 뒤)을 '최근일수록 무겁게' 평균 — 반감기 half 거래일(500 ≈ 2년: 최근 1년 ≈ 29%, 5년 넘은 신호 ≈ 18%).
+    신호 minn건↑ · 250일 평균 거래대금 10억↑ 종목 안 백분위. 2018~2026-12 같은 대형주 규칙 비교(설계 샤프 / 확인 샤프):
+    지금(연 1회 누적) 1.58 / 1.98 · 매일 누적 1.93 / 2.14 · 매일 반감기 2년 1.98 / 2.03 (설계 최고, 확인 앞·뒤 모두 지금보다 나음) ·
+    반감기 1년 1.75 / 1.67 · 1~3년 이동 구간 1.36~1.98 / 1.77~1.84 (대형주는 +3% 날이 1년 10~20번뿐이라 짧으면 운이 섞임)"""
     G = L.G
     s0 = int(np.searchsorted(L.P.dates, pd.Timestamp(start)))
     X = np.where(G.SIG_BUY[s0:t], G.GAP[s0:t] - L.COST, np.nan)
-    n = np.isfinite(X).sum(0)
-    with np.errstate(invalid="ignore"):
-        m = np.nanmean(np.where(n > 0, X, 0.0), 0)
+    ok = np.isfinite(X)
+    n = ok.sum(0)
+    w = (0.5 ** ((t - 1 - np.arange(s0, t)) / half))[:, None]
+    with np.errstate(invalid="ignore", divide="ignore"):
+        m = (np.where(ok, X, 0.0) * w).sum(0) / (ok * w).sum(0)
         liq = np.nan_to_num(G.amt250[t - 1]) >= 1e9
     M = np.where((n >= minn) & liq, m, np.nan)
     return M, pd.Series(M).rank(pct=True).to_numpy()
@@ -97,7 +100,7 @@ def run(L, out_path):
         "mc": f(MC[t, J] / 1e8),                                # 억
         "run": [int(P.run[t, j]) for j in J],
         "gp": f(GPd[J], 3),                                     # 등급 백분위 (매일 갱신, daily_grades)
-        "gm": f(GMd[J] * 100, 3),                               # 등급 = 2015~어제 +3% 신호 다음날 평균 갭(비용 후, %)
+        "gm": f(GMd[J] * 100, 3),                               # 등급 = 2015~어제 +3% 신호 다음날 갭 가중 평균(반감기 2년, 비용 후, %)
         "beta": f(beta[J], 2),
         "th": [int(L.THEME[t, j]) for j in J],                  # 테마 연속일 (D일까지)
         "hi252": f(P.hi252[t, J]),
