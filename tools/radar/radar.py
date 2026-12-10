@@ -340,7 +340,9 @@ def judge(base, dday, kq_live, ks_live, hot_count, temp, live_mode):
     w20, mas, below, cur = step20(base["index"]["kq"], kq_live["px"] if kq_live else None)
     F = []
     lt = "g" if w20 >= 0.999 else ("y" if w20 > 0 else "r")
-    F.append({"label": f"코스닥 계단20: {cur:,.2f} — " + ("모든 이평선 위" if not below else ", ".join(f"{n}일선" for n in below) + " 아래") + f" → {w20*100:.0f}%",
+    F.append({"label": f"코스닥 계단20 → {w20*100:.0f}%",
+              "tip": f"코스닥 {cur:,.2f} — " + ("모든 이평선 위" if not below else ", ".join(f"{n}일선" for n in below) + " 아래") +
+                     "\n20·40·60·90·120일선 중 하나 아래마다 비중 −20%",
               "light": lt, "tag": "ok", "tagt": "검증됨"})
     nxt = next_trading(dday)
     gap = (nxt - dday).days
@@ -354,32 +356,32 @@ def judge(base, dday, kq_live, ks_live, hot_count, temp, live_mode):
     wd = "월화수목금토일"[dday.weekday()]
     day_txt = f"{dday:%m/%d}({wd})"
     if fri:
-        F.append({"label": f"{day_txt} 주말 넘김 → +0.5배 (금요일이 가장 좋은 날)", "light": "g", "tag": "part", "tagt": "일부 근거"})
+        F.append({"label": f"{day_txt} 주말 넘김 → +0.5배", "tip": "금요일이 가장 좋은 날", "light": "g", "tag": "part", "tagt": "일부 근거"})
     elif longh:
-        F.append({"label": f"{day_txt} 긴 연휴 전 (다음 거래일 {nxt:%m/%d}) — 가산 없음, 약한 편", "light": "y", "tag": "part", "tagt": "일부 근거"})
+        F.append({"label": f"{day_txt} 긴 연휴 전 → 가산 없음", "tip": f"다음 거래일 {nxt:%m/%d} — 약한 편", "light": "y", "tag": "part", "tagt": "일부 근거"})
     if thu or oexp:
         F.append({"label": f"{day_txt} " + ("옵션 만기일" if oexp else "목요일") + " → −0.5배", "light": "y", "tag": "part", "tagt": "일부 근거"})
     if not (fri or longh or thu or oexp):
         F.append({"label": f"{day_txt} 요일 가감 없음", "light": "g", "tag": "part", "tagt": "일부 근거"})
     if hot_count is not None:
-        F.append({"label": f"후보 {hot_count}개 (뜨거운 날 문턱 {base['hot']['thr']:.0f}개)" + (" → +0.5배" if hot else ""),
-                  "light": "g" if hot else "y", "tag": "part", "tagt": "일부 근거"})
+        F.append({"label": f"후보 {hot_count}개" + (" → +0.5배" if hot else ""),
+                  "tip": f"뜨거운 날 문턱 {base['hot']['thr']:.0f}개 — 넘으면 +0.5배", "light": "g" if hot else "y", "tag": "part", "tagt": "일부 근거"})
     us = str(dday)
     fomc = us in FOMC
     if fomc:
-        F.append({"label": "오늘 밤 FOMC 발표 (새벽 3~4시) → ×0.5 — 종베 성적이 나빴던 밤", "light": "r", "tag": "part", "tagt": "일부 근거"})
+        F.append({"label": "오늘 밤 FOMC → ×0.5", "tip": "발표는 새벽 3~4시 — 종베 성적이 나빴던 밤", "light": "r", "tag": "part", "tagt": "일부 근거"})
     if us in CPI:
-        F.append({"label": "오늘 밤 미국 CPI 발표 — 종베 성적 차이 없음 (표시만)", "light": "g", "tag": "info", "tagt": "표시만"})
+        F.append({"label": "오늘 밤 미국 CPI", "tip": "종베 성적 차이 없음 — 표시만", "light": "g", "tag": "info", "tagt": "표시만"})
     panic = bool(ks_live and ks_live.get("rt") is not None and ks_live["rt"] <= -4.0)
     if panic:
-        F.append({"label": f"코스피 {ks_live['rt']:+.2f}% — 패닉 낙주 신호: 삼성전자·SK하이닉스 종가 매수 → 다음날 시가 매도", "light": "g", "tag": "ok", "tagt": "검증됨"})
+        F.append({"label": f"코스피 {ks_live['rt']:+.2f}% 패닉 낙주 신호", "tip": "삼성전자·SK하이닉스 종가 매수 → 다음날 시가 매도", "light": "g", "tag": "ok", "tagt": "검증됨"})
     if temp:
         if temp["panic"]:
-            F.append({"label": "체온계: 반대매매 급증 = 투매 진행 중 신호 (바닥 아님)", "light": "r", "tag": "info", "tagt": "참고"})
+            F.append({"label": "체온계: 반대매매 급증", "tip": "투매 진행 중 신호 (바닥 아님)", "light": "r", "tag": "info", "tagt": "참고"})
         elif temp["bottom"]:
-            F.append({"label": "체온계: 신용잔고 급감 = 바닥 신호", "light": "g", "tag": "info", "tagt": "참고"})
+            F.append({"label": "체온계: 신용잔고 급감", "tip": "바닥 신호", "light": "g", "tag": "info", "tagt": "참고"})
         elif temp.get("fx") is not None:
-            F.append({"label": f"체온계: 반대매매 평소의 {temp['fx']:.1f}배 (추정)", "light": "g" if temp["fx"] < 2 else "y", "tag": "info", "tagt": "참고"})
+            F.append({"label": f"체온계: 반대매매 평소의 {temp['fx']:.1f}배", "tip": "추정치", "light": "g" if temp["fx"] < 2 else "y", "tag": "info", "tagt": "참고"})
     weight = w20 * mult * (0.5 if fomc else 1.0)
     return {"w20": w20, "mas": mas, "below": below, "kq": cur, "kq_rt": kq_live["rt"] if kq_live else None,
             "ks": ks_live["px"] if ks_live else base["index"]["ks"][-1], "ks_rt": ks_live["rt"] if ks_live else None,
