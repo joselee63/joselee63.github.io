@@ -163,7 +163,7 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
       <div><span class="pill part">일부 근거</span> 금요일 +0.5배 · 목요일/옵션만기 −0.5배 · 뜨거운 날 +0.5배 · FOMC 밤 ×0.5</div>
       <div><span class="pill un">미검증</span> 뉴스 유무 · 장후(KRX·NXT) 매매 — 기록만 하고 3~6개월 뒤 검증</div>
     </div>
-    <div class="small legend" style="margin-top:8px"><span><b>밤 끼</b> = 이 종목의 과거 +3% 날 다음날 평균 갭(등급) 백분위</span><span><b>민감도</b> = 나스닥 1%당 다음날 시가 갭(β)</span><span><b>테마</b> = 키움 테마 분류(테마 평균 등락률) · 아래 줄은 가격 상관 동료 10종목 중 오늘 +3%↑ 수·연속일(연구에 쓴 테마 정의)</span></div>
+    <div class="small legend" style="margin-top:8px"><span><b>밤 끼</b> = 이 종목의 과거 +3% 날 다음날 평균 갭(등급) 백분위</span><span><b>민감도</b> = 나스닥 1%당 다음날 시가 갭(β)</span><span><b>테마</b> = 최근 60일 텔레그램으로 만든 '최근 테마'(k/n = 오늘 +3%↑ 종목 수/테마 종목 수, 없으면 키움 테마) · 아래 줄은 가격 상관 동료 10종목 중 오늘 +3%↑ 수·연속일(연구에 쓴 테마 정의)</span></div>
     <div class="small" id="logline" style="margin-top:8px;white-space:pre-wrap"></div>
   </div>
 </div>
@@ -185,6 +185,7 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
       <h2 style="margin:0">② 장후 급등 — 장후가 ÷ KRX 종가 (+2%↑, 거래대금 10억↑, KRX·NXT 전 종목)</h2>
       <label class="small" style="display:flex;gap:5px;align-items:center;cursor:pointer;white-space:nowrap"><input type="checkbox" id="mvNxtOnly"> NXT 가격 있는 종목만 <span id="mvHidden" class="mu"></span></label>
     </div>
+    <div class="small chips" id="nxt-themes" style="margin:6px 0 2px"></div>
     <div class="small" style="margin:6px 0"><span class="pill no">재료형</span> 15:20 이후 공시·새 뉴스·텔레그램 언급 있음 · <span class="pill part">동반형</span> 같이 움직이는 종목 중 재료형이 있음 · <span class="pill un">미확인</span> 원인 못 찾음 (만쥬식: 재료 확인 → 동반주는 후순위)</div>
     <div class="scroll"><table id="nxt-movers"></table></div>
   </div>
@@ -342,32 +343,63 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
   }
 
   function tname(t){ return String(t.nm || "").replace(/_/g, "·"); }
-  function themeChips(r, k){
-    var ts = r.themes || [], inf = r.themes_inf || [], h = "";
-    function chip(t, guess){
-      return '<span class="pill ' + (t.rt > 0 ? "no" : "un") + '"' + (guess ? ' style="background:transparent;border:1px dashed currentColor"' : '') +
-        ' title="' + esc(tname(t) + (guess ? " (추정: 동료 " + t.cnt + "/10)" : "") + " · 상승 " + (t.up == null ? "?" : t.up) + "/" + (t.n == null ? "?" : t.n) + " · " + (t.main || "")) + '">' +
-        esc(tname(t)) + (t.rt != null ? ' ' + pct(t.rt, 1) : '') + (guess ? ' <span style="font-weight:400">추정</span>' : '') + '</span>';
-    }
-    if (ts.length) h += ts.slice(0, k).map(function(t){ return chip(t, false); }).join("") + (ts.length > k ? '<span class="mu small">+' + (ts.length - k) + '</span>' : '');
-    if (inf.length) h += inf.slice(0, Math.max(1, k - Math.min(ts.length, k))).map(function(t){ return chip(t, true); }).join("");
+  // 최근 테마 = 텔레그램 60일로 만든 사전(themes.py) — 없을 때만 키움 테마(오래된 분류)
+  var TIP_T = "최근 테마 = 최근 60일 텔레그램에서 이 종목과 같이 나온 테마.\n· 머니서퍼 '테마·대장주'(매시간 강한 테마 5개·대장 3종목)\n· 특징주 레이더 '[특징주]' 제목의 테마 낱말\n· 받은 뉴스 제목(가중치 낮음)\n최근일수록 점수가 큼(20일마다 절반). 숫자 k/n = 오늘 그 테마 종목 n개 중 강세(장중 +3%↑, 장후 +2%↑) k개.\n점선 '추정' = 사전엔 없고, 같이 움직이는 동료 10종목 중 2개↑가 가진 테마.\n'키움' = 최근 테마가 전혀 없을 때만 보여 주는 키움 테마(142개, 오래된 분류).";
+  function tname(t){ return String(t.nm || "").replace(/_/g, "·"); }
+  function ttip(t, lab){
+    return t.nm + (t.cnt ? " (추정: 동료 " + t.cnt + "/10)" : "") + " · 오늘 " + lab + " " + t.k + "/" + t.n + (t.lead && t.lead.length ? " (" + t.lead.join(", ") + ")" : "") +
+      (t.days ? "\n" + t.days + "일 언급 · 점수 " + t.s : "") + (t.ev ? "\n근거: " + t.ev : "");
+  }
+  function tchip(t, guess, lab){
+    return '<span class="pill ' + (t.k > 0 ? "no" : "un") + '"' + (guess ? ' style="background:transparent;border:1px dashed currentColor"' : '') + ' title="' + esc(ttip(t, lab)) + '">' +
+      esc(t.nm) + (t.k ? ' <span style="font-weight:400">' + t.k + '/' + t.n + '</span>' : '') + (guess ? ' <span style="font-weight:400">추정</span>' : '') + '</span>';
+  }
+  function themeChips(r, k, lab){
+    lab = lab || "+3%↑";
+    var tt = r.tthemes || [], ti = r.tthemes_inf || [], h = "";
+    if (tt.length) h += tt.slice(0, k).map(function(t){ return tchip(t, false, lab); }).join("") + (tt.length > k ? '<span class="mu small">+' + (tt.length - k) + '</span>' : '');
+    else if (ti.length) h += ti.slice(0, k).map(function(t){ return tchip(t, true, lab); }).join("");
+    if (!h && (r.themes || []).length) h += r.themes.slice(0, Math.min(k, 2)).map(function(t){
+      return '<span class="pill un" title="' + esc("키움 테마(오래된 분류) · " + tname(t) + " · 테마 평균 " + pct(t.rt, 1) + " · 상승 " + (t.up == null ? "?" : t.up) + "/" + (t.n == null ? "?" : t.n)) + '">' + esc(tname(t)) + ' <span style="font-weight:400">키움</span></span>';
+    }).join("");
     if (!h && r.peers_nm && r.peers_nm.length) h = '<span class="small mu">' + esc(r.peers_nm.slice(0, 3).join(", ")) + ' 등과 동행</span>';
     return h ? '<div class="chips">' + h + '</div>' : '';
   }
-  function themeList(r){
-    var ts = r.themes || [], inf = r.themes_inf || [], h = "";
+  function themeList(r, lab){
+    lab = lab || "+3%↑";
+    var tt = r.tthemes || [], ti = r.tthemes_inf || [], ts = r.themes || [], inf = r.themes_inf || [], h = "";
+    h += '<div><b>최근 테마</b> <span class="small mu">텔레그램 60일 · k/n = 오늘 ' + lab + ' 종목 수/테마 종목 수</span><span class="ii" tabindex="0" data-tip="' + esc(TIP_T) + '">i</span></div>';
+    if (tt.length || ti.length) h += tt.concat(ti).map(function(t){
+      return '<div><span class="nm">' + esc(t.nm) + '</span>' + (t.cnt ? ' <span class="pill un">추정 · 동료 ' + t.cnt + '/10</span>' : '') +
+        ' <span class="mu">· 오늘 ' + lab + ' ' + t.k + '/' + t.n + (t.avg != null ? ' 평균 </span><span class="' + cls(t.avg) + '">' + pct(t.avg) + '</span><span class="mu">' : '') +
+        (t.lead && t.lead.length ? ' (' + esc(t.lead.join(", ")) + ')' : '') + '</span>' +
+        (t.days ? '<div class="small mu" style="margin:0 0 2px 10px">' + t.days + '일 언급' + (t.ev ? ' · 마지막 ' + esc(t.ev) : '') + '</div>' : '') + '</div>';
+    }).join("");
+    else h += '<div class="mu">' + (r.tthemes ? "최근 60일 텔레그램에서 테마와 같이 나온 적 없음" : "최근 테마 사전 없음") + '</div>';
     function line(t, guess){
       return '<div><span class="nm">' + esc(tname(t)) + '</span>' + (guess ? ' <span class="pill un">추정 · 동료 ' + t.cnt + '/10</span>' : '') +
         ' <span class="' + cls(t.rt) + '">' + pct(t.rt) + '</span> <span class="mu">· 상승 ' + (t.up == null ? "?" : t.up) + '/' + (t.n == null ? "?" : t.n) + (t.main ? ' · ' + esc(t.main) : '') + '</span></div>';
     }
+    h += '<div style="margin-top:8px"><b>키움 테마</b> <span class="small mu">오래된 분류(142개) · 테마 평균 등락률 · 상승/전체 · 주요 종목</span></div>';
     h += ts.length ? ts.map(function(t){ return line(t, false); }).join("") : '<div class="mu">' + (r.themes ? "키움 테마 분류에 직접 들어 있지 않음" : "키움 연결 시 표시") + '</div>';
     if (inf.length) h += inf.map(function(t){ return line(t, true); }).join("");
     if (r.peers_nm && r.peers_nm.length) h += '<div class="small" style="margin-top:4px">같이 움직이는 종목(최근 120일 상관): ' + esc(r.peers_nm.join(", ")) + '</div>';
     return h;
   }
+  function topChips(T, lab){
+    return (T.top || []).map(function(t){
+      return '<span class="pill ' + ((t.avg || 0) > 0 ? "no" : "un") + '" title="' + esc(t.nm + " · 오늘 " + lab + " " + t.k + "/" + t.n + " · 평균 " + pct(t.avg) + (t.lead.length ? " · " + t.lead.join(", ") : "")) + '">' +
+        esc(t.nm) + ' <span style="font-weight:400">' + t.k + '/' + t.n + '</span></span>';
+    }).join(" ");
+  }
   function renderTopThemes(){
+    var T = D.tthemes || {};
+    if (T.top && T.top.length) {
+      $("topthemes").innerHTML = '오늘 +3%↑ 종목이 몰린 테마: ' + topChips(T, "+3%↑") + '<span class="ii" tabindex="0" data-tip="' + esc(TIP_T + (T.asof ? "\n사전 기준 " + T.asof : "")) + '">i</span>';
+      return;
+    }
     var tt = D.themes_top || [];
-    $("topthemes").innerHTML = tt.length ? '오늘 강한 테마: ' + tt.map(function(t){
+    $("topthemes").innerHTML = tt.length ? '오늘 강한 테마(키움): ' + tt.map(function(t){
       return '<span class="pill ' + (t.rt > 0 ? "no" : "un") + '" title="' + esc((t.main || "") + " · 상승 " + t.up + "/" + t.n) + '">' + esc(tname(t)) + ' ' + pct(t.rt, 1) + ' <span style="font-weight:400">' + t.up + '/' + t.n + '</span></span>';
     }).join(" ") : '';
   }
@@ -402,7 +434,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
       if (open[r.code]) {
         h += '<tr class="detail"><td colspan="12"><div class="grid" style="gap:14px">' +
           '<div><b>공시</b> (어제 15:30 이후)' + discHtml(r.disc, false) +
-          '<div style="margin-top:8px"><b>키움 테마</b> (테마 평균 등락률 · 상승 종목 수/전체 · 주요 종목) — 점선 = 같이 움직이는 종목들의 테마로 추정' + themeList(r) + '</div>' +
+          '<div style="margin-top:8px">' + themeList(r) + '</div>' +
           '<div style="margin-top:8px"><b>같은 테마(가격 상관 동료) 오늘 +3%↑</b><div class="chips">' + ((r.peers_up || []).length ? r.peers_up.map(function(p){ return '<span class="pill un">' + esc(p) + '</span>'; }).join("") : '<span class="mu">없음' + (D.mode === "live" ? '' : ' (실시간 아님)') + '</span>') + '</div></div>' +
           '<div style="margin-top:8px" class="small">β ' + (r.beta != null ? r.beta.toFixed(2) : "—") + ' → 밤사이 나스닥 −1.5%면 시가 약 ' + (r.beta != null ? pct(-1.5 * r.beta, 1) : "—") + ' (평균적인 반응)</div></div>' +
           '<div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
@@ -512,10 +544,10 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
           '<div class="kc">종가 ' + num(r.krx) + (r.krx_rt != null ? ' <span class="' + cls(r.krx_rt) + '">' + pct(r.krx_rt) + '</span>' : '') + '</div>' +
           (r.av != null ? '<div class="kc" title="장후 거래대금 (KRX+NXT, 15:37 뒤 거래량 × 지금 가격, 근사)">장후 ' + avTxt(r.av) + '</div>' : '') + '</td>' +
         '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgCell(r) + '</td>' +
-        '<td>' + themeChips(r, 2) + '</td>' +
+        '<td>' + themeChips(r, 2, "장후 +2%↑") + '</td>' +
         '<td>' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.btag === "지수형" ? "part" : "un") + '">' + r.btag + '</span>' : '—') + (r.est != null ? '<div class="cd ' + cls(r.est) + '">선물×β ' + pct(r.est) + '</div>' : '') + '</td></tr>';
       if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 9 : 8) + '"><div class="grid" style="gap:14px"><div><b>공시</b> (15:20 이후)' + discHtml(r.disc, false) +
-        '<div style="margin-top:8px"><b>텔레그램</b> <span class="small mu">최근 글부터</span>' + tgDetail(r) + '</div><div style="margin-top:8px"><b>키움 테마</b>' + themeList(r) + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
+        '<div style="margin-top:8px"><b>텔레그램</b> <span class="small mu">최근 글부터</span>' + tgDetail(r) + '</div><div style="margin-top:8px">' + themeList(r, "장후 +2%↑") + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
     });
     $(id).innerHTML = h;
   }
@@ -574,6 +606,8 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     var mv = DN.movers || [], only = $("mvNxtOnly").checked;
     var mvShow = only ? mv.filter(function(r){ return r.nxt != null; }) : mv;   // NXT 가격 없는(KRX 애프터만 있는) 종목 숨기기
     $("mvHidden").textContent = only && mv.length > mvShow.length ? "(" + (mv.length - mvShow.length) + "개 숨김)" : "";
+    var NT = DN.tthemes || {};
+    $("nxt-themes").innerHTML = NT.top && NT.top.length ? '장후 +2%↑ 종목이 몰린 테마: ' + topChips(NT, "장후 +2%↑") + '<span class="ii" tabindex="0" data-tip="' + esc(TIP_T) + '">i</span>' : '';
     nxtTable("nxt-cands", DN.cands, true); nxtTable("nxt-movers", mvShow, false); nxtTable("nxt-losers", DN.losers, false);
   }
   function renderAm(){

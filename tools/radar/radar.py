@@ -40,6 +40,7 @@ PORT = int(os.environ.get("RADAR_PORT", "8790"))
 COST = 0.25                                                      # 왕복 비용 %
 sys.path.insert(0, str(HERE))
 import kiwoom as KW  # noqa: E402
+import themes as TH  # noqa: E402
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36"}
 # ※ numpy·pandas 같은 컴파일된 패키지를 쓰지 않음 — Windows 스마트 앱 컨트롤이 새 가상환경의 DLL을 막는 경우가 있어서
@@ -553,6 +554,42 @@ def add_themes(rows, kw, errs, base):
     return top
 
 
+def recent_themes(rows, base, hot, errs):
+    """후보마다 '최근 테마' — 텔레그램 글로 만든 사전(themes.py: 머니서퍼 테마 목록 · [특징주] 제목 · 뉴스 제목, 최근 60일)
+    + 오늘 그 테마 종목 중 hot(장중 +3%↑ / 장후 +2%↑)에 든 수. 사전에 없으면 같이 움직이는 동료 10종목 중 2개↑가 가진 최근 테마를 '추정'으로.
+    반환: {"top": 오늘 hot 종목이 몰린 최근 테마 상위 10, "asof", "err"}"""
+    try:
+        tt = TH.get(OUT, base, log)
+    except Exception as e:  # noqa: BLE001
+        errs.append(f"최근 테마: {e!r}"[:120]); return {}
+    if not tt:
+        return {"err": TH.status().get("err") or "최근 테마 사전 없음"}
+    by, mem = tt["by"], tt["members"]
+    S, ix = base["stocks"], base["ix"]
+
+    def info(th, x=None):
+        ms = mem.get(th, [])
+        hs = sorted([(hot[c]["rt"], c) for c, _ in ms if c in hot], reverse=True)
+        d = {"nm": th, "k": len(hs), "n": len(ms), "avg": round(sum(h for h, _ in hs) / len(hs), 2) if hs else None,
+             "lead": [hot[c]["n"] for _, c in hs[:3]]}
+        if x:
+            d.update(s=x[1], last=x[2], src=x[3], ev=x[4], days=x[5])
+        return d
+    for r in rows:
+        lst = by.get(r["code"], [])
+        r["tthemes"] = [info(x[0], x) for x in lst[:4]]
+        r["tthemes_inf"] = []
+        if not lst:
+            i, cnt = ix.get(r["code"]), {}
+            for p in (S["peers"][i] if i is not None else []):
+                for x in by.get(p, [])[:3]:
+                    cnt[x[0]] = cnt.get(x[0], 0) + 1
+            r["tthemes_inf"] = [dict(info(th), cnt=n) for th, n in sorted(cnt.items(), key=lambda z: -z[1]) if n >= 2][:3]
+    top = [info(th) for th, ms in mem.items() if len(ms) >= 3]
+    top = sorted([t for t in top if t["k"] >= 2], key=lambda t: (-t["k"], -(t["avg"] or 0)))[:10]
+    return {"top": top, "asof": tt.get("asof"), "err": TH.status().get("err")}
+
+
 def order(rows):
     L = sorted([r for r in rows if r["large"]], key=lambda r: -(r["gm"] if r["gm"] is not None else -9))
     W = sorted([r for r in rows if r["wide"]], key=lambda r: (-(1 if r["top"] else 0), -r["th"], -r["rt"]))
@@ -610,6 +647,9 @@ def refresh(kind="manual"):
             mode = "base"
         L, W = order(rows)
         themes_top = add_themes(rows, kw, errs, base)
+        hot = ({u["code"]: {"rt": u["rt"], "n": u["name"]} for u in up} if up else
+               {r["code"]: {"rt": r["rt"], "n": r["name"]} for r in rows if (r.get("rt") or 0) >= 3})
+        tthemes = recent_themes(rows + excluded, base, hot, errs)
         tgm = tg_mentions(base, since)
         for r in rows + excluded:
             r["tg"] = (tgm or {}).get(r["code"], []) if tgm is not None else None
@@ -639,7 +679,7 @@ def refresh(kind="manual"):
                            "secs": round(time.time() - t0, 1)},
                 "market": mk, "events": events(dday), "overseas": ovs, "temp": temp,
                 "large": L, "wide": W, "excluded": excluded, "hot": {"count": hot_count, "thr": base["hot"]["thr"]},
-                "themes_top": themes_top,
+                "themes_top": themes_top, "tthemes": tthemes,
                 "picks": picks, "results": results_summary(), "kind_n": len(_KIND)}
         OUT.mkdir(parents=True, exist_ok=True)
         s = json.dumps(data, ensure_ascii=False)
@@ -913,6 +953,8 @@ def _strip_news(data, lists):
                 r["tg"] = len(r["tg"])
             if isinstance(r.get("tg_day"), list):
                 r["tg_day"] = len(r["tg_day"])
+            for t in r.get("tthemes") or []:                   # 최근 테마 근거(기사 제목)도 기록엔 남기지 않음
+                t.pop("ev", None)
     return snap
 
 
@@ -1026,6 +1068,7 @@ def refresh_nxt(kind="manual"):
                     done[r["code"]] = news_for(r["name"], since, keys)
                 r["news"] = done[r["code"]]
         add_themes(allr, kw, errs, base)
+        tthemes = recent_themes(allr, base, {r["code"]: {"rt": r["gap"], "n": r["name"]} for r in movers}, errs)
         cause_of(movers + losers + cands)
         for r in allr:
             r.pop("peers_c", None)
@@ -1055,7 +1098,7 @@ def refresh_nxt(kind="manual"):
                            "unified": bool(ux), "vol_base": any(x.get("v") is not None for x in list(closes.values())[:50]),
                            "naver": keys is not None, "tg": tgm is not None},
                 "futures": fut, "warn": warn, "overseas": ovs, "events": events(day), "macro": macro,
-                "cands": cands, "movers": movers, "losers": losers, "cand_found": bool(fs and fs.get("cand_day") == str(day)),
+                "cands": cands, "movers": movers, "losers": losers, "tthemes": tthemes, "cand_found": bool(fs and fs.get("cand_day") == str(day)),
                 "cand_src": {"ts": (fs or {}).get("ts"), "kind": (fs or {}).get("kind")},
                 "results": results_nxt_summary(), "kind_n": len(_KIND)}
         s = json.dumps(data, ensure_ascii=False)
@@ -1432,12 +1475,21 @@ def history():
 
 # ====================================================================== 예약 실행 · 웹 서버
 def prebuild_themes():
-    """키움 테마 구성을 미리 받아 둠 (15:00 갱신이 기다리지 않게)"""
+    """키움 테마 구성·전 종목 이름을 미리 받아 둠 (15:00 갱신이 기다리지 않게) + 최근 테마 채널 새 글 받기 시작"""
+    try:
+        TH.get(OUT, None, log)
+    except Exception as e:  # noqa: BLE001
+        log(f"최근 테마 준비 실패: {e!r}"[:160])
     if not KW.credentials():
         return
     try:
         errs = []
-        theme_map(KW.Kiwoom(), errs)
+        k = KW.Kiwoom()
+        theme_map(k, errs)
+        try:
+            TH.save_names(OUT, k)
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"종목 이름: {e!r}"[:100])
         if errs:
             log(f"테마 구성 준비 실패: {errs}")
     except Exception as e:  # noqa: BLE001
