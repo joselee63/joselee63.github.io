@@ -85,6 +85,14 @@ a{color:var(--acc);text-decoration:none} a:hover{text-decoration:underline}
 .foot details{margin-top:4px} .foot summary{cursor:pointer;width:max-content}
 .foot pre{margin:6px 0 0;font:inherit;white-space:pre-wrap}
 input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--acc)}
+/* 종목 밤 끼 화면 */
+.gctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gctl input[type=search]{width:150px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--mu);padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.seg button.on{background:var(--fg);color:var(--card);font-weight:700}
+#gTbl th.s{cursor:pointer;user-select:none} #gTbl th.s.on{color:var(--fg)}
+#gTbl tr.gtop td{background:color-mix(in srgb, var(--up) 6%, transparent)}
 /* 'i' 말풍선 — 설명 문구는 본문 대신 여기 (마우스 오버·포커스·휴대폰은 탭) */
 .ii{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:5px;border-radius:50%;border:1.3px solid var(--mu);color:var(--mu);font-size:10px;font-weight:700;font-style:normal;line-height:1;vertical-align:1px;cursor:help;user-select:none;flex:none;font-family:inherit;letter-spacing:0}
 .ii:hover,.ii:focus-visible,.ii.on{background:var(--fg);border-color:var(--fg);color:var(--card);outline:none}
@@ -127,6 +135,7 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
   <button data-m="nxt">장후 KRX·NXT</button>
   <button data-m="am">아침 점검</button>
   <button data-m="hist">매매 이력</button>
+  <button data-m="grade">종목 밤 끼</button>
   <span class="ii" tabindex="0" data-tip="화면은 시각에 맞춰 저절로 바뀝니다.
 07:00~09:10 아침 점검 · 15:40~21:00 장후 KRX·NXT · 그 밖엔 15시 종가.
 버튼을 누르면 그 화면에 고정됩니다(새로고침하면 다시 자동).">i</span>
@@ -239,6 +248,27 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
 선물×β = 밤사이 나스닥 선물 변화 × 이 종목의 민감도 (평균적 반응, 참고).">i</span></h2>
     <div class="small" id="am-note"></div>
     <div class="scroll"><table id="am-rows"></table></div>
+  </div>
+</div>
+
+<div id="m-grade" hidden>
+  <div class="card">
+    <div class="hhead">
+      <h2 style="margin:0">종목별 밤 끼 <span id="gAsof" class="small"></span><span class="ii" tabindex="0" data-tip="밤 끼 = 이 종목이 과거 +3% 이상 오른 날 종가에 샀다면 다음날 09:00 시가 갭이 평균 얼마였는지 (왕복 비용 0.25% 뺀 값).
+순위 = 그해 거래가 충분한 종목 중 백분위(상위 몇 %). 해마다 그 전까지의 기록으로 다시 계산.
+'대형주 등급' 후보 조건 = 시총 5천억↑ · 20일 평균 거래대금 300억↑ · 밤 끼 상위 20%.
++3% 오른 날이 적은 종목은 등급 없음(—).
+기초 데이터(전 거래일 기준, 매일 19:40에 새로 받음)">i</span></h2>
+      <div class="gctl">
+        <input id="gQ" type="search" placeholder="종목명·코드" autocomplete="off">
+        <span class="seg" id="gMkt"><button data-v="" class="on">전체</button><button data-v="K">코스피</button><button data-v="Q">코스닥</button></span>
+        <label class="small"><input type="checkbox" id="gLarge"> 대형주 조건<span class="ii" tabindex="0" data-tip="시총 5천억↑ · 20일 평균 거래대금 300억↑ (대형주 등급 탭과 같은 조건)">i</span></label>
+        <label class="small"><input type="checkbox" id="gHas" checked> 등급 있는 종목만</label>
+      </div>
+    </div>
+    <div class="small" id="gNote" style="margin:6px 0"></div>
+    <div class="scroll"><table id="gTbl"></table></div>
+    <div style="text-align:center;margin-top:8px"><button id="gMore" class="small" hidden>더 보기</button></div>
   </div>
 </div>
 
@@ -434,11 +464,11 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     $("tabnote").innerHTML = '<b style="color:var(--fg)">고르는 규칙</b>' + ii(note.replace(/<[^>]+>/g, "")) + (D.mode === "live" ? "" : ' <span class="pill un" style="margin-left:6px">' + esc(D.cand_day.slice(5)) + ' 장 마감 기준</span>');
     if (!rows.length) { $("tbl").innerHTML = '<tr><td class="empty">' + (tab === "excluded" ? "제외 종목 없음" : "조건에 맞는 후보가 없습니다") + '</td></tr>'; return; }
     var h = '<tr>' + th("선택", "체크하면 '내 선택'으로 기록 → 아래 C. 기록에서 결과 확인") + '<th class="n">#</th><th>종목</th>' + th("등락", "", 1) +
+      th("테마", TIP_T + "\n\n아래 줄 = 가격 상관 동료 10종목 중 오늘 +3%↑ 수 · 테마 연속일(연구에 쓴 테마 정의)") +
       th("마감 위치", "그날 저가~고가 사이에서 지금(종)가의 위치. 고가 마감 = 종가가 고가", 1) +
       th("거래량", "20일 평균 거래량의 몇 배인지 · 아래는 거래대금", 1) +
       th("밤 끼", "이 종목이 과거 +3% 오른 날 다음날 평균 갭의 순위(백분위) · 아래는 평균 갭", 1) +
       th("민감도", "나스닥 1%당 다음날 시가 갭(β). 지수형 = β 높음") +
-      th("테마", TIP_T + "\n\n아래 줄 = 가격 상관 동료 10종목 중 오늘 +3%↑ 수 · 테마 연속일(연구에 쓴 테마 정의)") +
       th("공시", "어제 15:30 이후 KIND 공시 (성격 태그)") + th("뉴스", "어제 15:30 이후 새 뉴스 수 — 마우스를 올리면 제목") +
       th("경고", "주문액이 그날 거래대금의 1%를 넘는 등 체결 주의") + '</tr>';
     rows.forEach(function(r, i){
@@ -449,11 +479,11 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
         '<td class="n">' + rank + '</td>' +
         '<td><span class="nm">' + esc(r.name) + '</span><span class="cd">' + r.code + ' · ' + (r.m === "Q" ? "코스닥" : "코스피") + ' · ' + eok(r.mc) + '</span></td>' +
         '<td class="n ' + cls(r.rt) + '">' + pct(r.rt) + '<div class="cd">' + num(r.px) + '</div></td>' +
+        '<td>' + themeChips(r, 2) + '<div class="cd">' + ([r.n_up != null ? '동반 ' + r.n_up + '/10' : '', r.th ? '<b>' + r.th + '일째</b>' : ''].filter(Boolean).join(' · ') || '') + '</div></td>' +
         '<td class="n">' + (r.top ? '<span class="pill ok">고가 마감</span>' : (r.pos != null ? (r.pos * 100).toFixed(0) + '%' : '—')) + '</td>' +
         '<td class="n">' + (r.vr != null ? r.vr.toFixed(1) + '배' : '—') + (r.tv ? '<div class="cd">' + num(r.tv) + '억</div>' : '') + '</td>' +
         '<td class="n">' + (r.gp != null ? '상위 ' + Math.max(1, Math.round((1 - r.gp) * 100)) + '%' : '—') + (r.gm != null ? '<div class="cd">평균 ' + pct(r.gm) + '</div>' : '') + '</td>' +
         '<td>' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.btag === "지수형" ? "part" : "un") + '">' + r.btag + '</span>' : '—') + '</td>' +
-        '<td>' + themeChips(r, 2) + '<div class="cd">' + ([r.n_up != null ? '동반 ' + r.n_up + '/10' : '', r.th ? '<b>' + r.th + '일째</b>' : ''].filter(Boolean).join(' · ') || '') + '</div></td>' +
         '<td>' + discHtml(r.disc, true) + '</td>' +
         '<td>' + newsHtml(r, true) + '</td>' +
         '<td>' + (r.warn || []).map(function(w){ return '<div class="warn small">' + esc(w) + '</div>'; }).join("") + warnCap(r) + '</td></tr>';
@@ -517,6 +547,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
   });
   $("btnRefresh").addEventListener("click", function(){
     $("btnRefresh").disabled = true; $("btnRefresh").textContent = "갱신 중…";
+    if (mode === "grade") { loadG().then(function(){ $("btnRefresh").disabled = false; $("btnRefresh").textContent = "지금 갱신"; }); return; }
     if (mode === "hist") { loadH().then(function(){ $("btnRefresh").disabled = false; $("btnRefresh").textContent = "지금 갱신"; }); return; }
     fetch("/api/refresh" + (mode === "close" ? "" : "?m=" + mode), {method: "POST"}).then(function(){ setTimeout(poll, 1500); });
   });
@@ -525,10 +556,72 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
   var DN = null, DA = null, lastN = null, lastA = null, mode = "close", autoMode = true, openN = {};
   function setMode(m){
     mode = m;
-    ["close", "nxt", "am", "hist"].forEach(function(x){ $("m-" + x).hidden = (x !== m); });
+    ["close", "nxt", "am", "hist", "grade"].forEach(function(x){ $("m-" + x).hidden = (x !== m); });
     Array.prototype.forEach.call($("modes").children, function(b){ b.classList.toggle("on", b.getAttribute("data-m") === m); });
   }
-  $("modes").addEventListener("click", function(e){ var m = e.target.getAttribute("data-m"); if (m) { autoMode = false; setMode(m); if (m === "hist") loadH(); poll(); } });
+  $("modes").addEventListener("click", function(e){ var m = e.target.getAttribute("data-m"); if (m) { autoMode = false; setMode(m); if (m === "hist") loadH(); if (m === "grade") loadG(); poll(); } });
+
+  // ================================================================== 종목 밤 끼 (기초 데이터 등급 · 참고용)
+  var GD = null, gSort = {k: "gp", d: -1}, gMkt = "", gShow = 200;
+  function loadG(){
+    return fetch("/api/grades", {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(d){
+      var C = d.cols || [];
+      GD = {asof: d.asof, rows: (d.rows || []).map(function(a){ var o = {}; C.forEach(function(k, i){ o[k] = a[i]; }); return o; })};
+      renderG();
+    }).catch(function(){ $("gNote").innerHTML = '<span class="warn">밤 끼 자료를 못 받았습니다</span>'; });
+  }
+  function renderG(){
+    if (!GD || $("m-grade").hidden) return;
+    $("gAsof").textContent = "· " + GD.asof + " 기준";
+    var q = $("gQ").value.trim().toLowerCase(), lg = $("gLarge").checked, has = $("gHas").checked;
+    var R = GD.rows.filter(function(r){
+      if (gMkt && r.m !== gMkt) return false;
+      if (has && r.gp == null) return false;
+      if (lg && !((r.mc || 0) >= 5000 && (r.tv20 || 0) >= 300)) return false;
+      if (q && String(r.n).toLowerCase().indexOf(q) < 0 && String(r.c).indexOf(q) < 0) return false;
+      return true;
+    });
+    var k = gSort.k, d = gSort.d;
+    R.sort(function(a, b){
+      var x = a[k], y = b[k];
+      if (k === "n") return d * String(x).localeCompare(String(y), "ko");
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      return d * (x - y);
+    });
+    var top = R.filter(function(r){ return r.gp != null && r.gp >= 0.8; }).length;
+    $("gNote").innerHTML = num(R.length) + '종목 · 밤 끼 상위 20% <b class="up">' + num(top) + '</b>종목' + (R.length > gShow ? ' · ' + num(gShow) + '개까지 표시' : '');
+    function hs(key, lab, tip, n){ return '<th class="s' + (n ? ' n' : '') + (k === key ? ' on' : '') + '" data-s="' + key + '">' + lab + (k === key ? (d < 0 ? ' ▼' : ' ▲') : '') + (tip ? ii(tip) : '') + '</th>'; }
+    var h = '<tr><th class="n">#</th>' + hs("n", "종목") + hs("gp", "밤 끼", "그해 유동성 종목 중 순위 (상위 20% 빨강 배경)", 1) + hs("gm", "평균 갭", "과거 +3% 오른 날 다음날 시가 갭 평균 (비용 0.25% 뺀 값)", 1) +
+      '<th>최근 테마' + ii(TIP_T) + '</th>' + hs("mc", "시총", "", 1) + hs("tv20", "거래대금", "20일 평균 거래대금", 1) + hs("beta", "민감도", "β = 나스닥 1%당 다음날 시가 갭", 1) + '</tr>';
+    R.slice(0, gShow).forEach(function(r, i){
+      var t = r.gp != null && r.gp >= 0.8;
+      h += '<tr' + (t ? ' class="gtop"' : '') + '><td class="n mu">' + (i + 1) + '</td>' +
+        '<td><span class="nm">' + esc(r.n) + '</span><div class="cd">' + r.c + ' · ' + (r.m === "Q" ? "코스닥" : "코스피") + '</div></td>' +
+        '<td class="n">' + (r.gp != null ? (t ? '<b>' : '') + '상위 ' + Math.max(1, Math.round((1 - r.gp) * 100)) + '%' + (t ? '</b>' : '') : '<span class="mu">—</span>') + '</td>' +
+        '<td class="n ' + cls(r.gm) + '">' + (r.gm != null ? pct(r.gm) : '—') + '</td>' +
+        '<td><div class="chips">' + (r.tt || []).map(function(x){ return '<span class="pill un">' + esc(x) + '</span>'; }).join("") + '</div></td>' +
+        '<td class="n">' + eok(r.mc) + '</td><td class="n">' + (r.tv20 != null ? num(r.tv20) + '억' : '—') + '</td>' +
+        '<td class="n">' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.beta >= 0.6 ? "part" : "un") + '">' + (r.beta >= 0.6 ? "지수형" : (r.beta >= 0.43 ? "중간" : "개별형")) + '</span>' : '—') + '</td></tr>';
+    });
+    $("gTbl").innerHTML = h;
+    $("gMore").hidden = R.length <= gShow;
+  }
+  $("gTbl").addEventListener("click", function(e){
+    var t = e.target.closest("th.s"); if (!t) return;
+    var key = t.getAttribute("data-s");
+    gSort = gSort.k === key ? {k: key, d: -gSort.d} : {k: key, d: key === "n" ? 1 : -1};
+    renderG();
+  });
+  $("gQ").addEventListener("input", function(){ gShow = 200; renderG(); });
+  $("gLarge").addEventListener("change", function(){ gShow = 200; renderG(); });
+  $("gHas").addEventListener("change", function(){ gShow = 200; renderG(); });
+  $("gMkt").addEventListener("click", function(e){
+    var v = e.target.getAttribute("data-v"); if (v == null) return;
+    gMkt = v; gShow = 200;
+    Array.prototype.forEach.call($("gMkt").children, function(b){ b.classList.toggle("on", b === e.target); });
+    renderG();
+  });
+  $("gMore").addEventListener("click", function(){ gShow += 300; renderG(); });
   // 장후 표 텔레그램: 마감 후(15:20~) 언급 = 원인 분류 기준 · 오늘 마감 전(00:00~15:20) 언급 = 참고
   var TIP_TG = "마감 후 n = 15:20 이후 언급 (원인 분류 기준)\n마감 전 n = 오늘 00:00~15:20 언급 (참고)\n아래는 가장 최근 글 — 줄을 누르면 전체";
   function tgCell(r){
@@ -852,7 +945,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
         var hm = s.now.slice(11, 16);
         setMode(hm >= "07:00" && hm < "09:10" ? "am" : (hm >= "15:40" && hm < "21:00" ? "nxt" : "close"));
       }
-      var busy = mode === "hist" ? false : (mode === "nxt" ? s.running_nxt : (mode === "am" ? s.running_am : s.running));
+      var busy = (mode === "hist" || mode === "grade") ? false : (mode === "nxt" ? s.running_nxt : (mode === "am" ? s.running_am : s.running));
       $("btnRefresh").disabled = !!busy; $("btnRefresh").textContent = busy ? "갱신 중…" : "지금 갱신";
       var tgs = s.tg || {};
       $("footline").textContent = (s.next ? "다음 자동 갱신 " + s.next + " · " : "") + "텔레그램 " + (tgs.configured ? (tgs.running ? "수신 중" : "설정됨(중지)") : "미설정") + (tgs.err ? " · " + tgs.err : "");

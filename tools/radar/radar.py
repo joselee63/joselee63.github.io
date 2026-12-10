@@ -1725,6 +1725,8 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(b)
 
     def do_GET(self):
+        if self.path.startswith("/api/grades"):
+            return self._send(200, json.dumps(grades(), ensure_ascii=False))
         if self.path in ("/", "/index.html"):
             return self._send(200, (HERE / "board.html").read_text(encoding="utf-8"), "text/html; charset=utf-8")
         if self.path.startswith("/api/latest"):
@@ -1761,6 +1763,20 @@ class H(BaseHTTPRequestHandler):
             set_pick(body["day"], body["code"], body.get("name", ""), body.get("list", ""), bool(body.get("on")))
             return self._send(200, '{"ok":true}')
         self._send(404, "{}")
+
+
+def grades():
+    """보드 '밤 끼' 화면 — 기초 데이터(radar_base)의 종목별 등급 + 최근 테마 2개
+    gm = 과거 +3% 오른 날(종가 매수) 다음날 시가 갭 평균(비용 뒤, %), gp = 그해 유동성 종목 중 백분위(워크포워드, 해마다 다시 계산)"""
+    base = load_base()
+    S = base["stocks"]
+    try:
+        by = json.loads((OUT / "themes_tg.json").read_text(encoding="utf-8")).get("by", {})
+    except Exception:  # noqa: BLE001
+        by = {}
+    rows = [[c, S["n"][i], S["m"][i], S["mc"][i], S["tv20"][i], S["gp"][i], S["gm"][i], S["beta"][i],
+             [x[0] for x in by.get(c, [])[:2]]] for i, c in enumerate(S["c"])]
+    return {"asof": base["asof"], "cols": ["c", "n", "m", "mc", "tv20", "gp", "gm", "beta", "tt"], "rows": rows}
 
 
 def serve():
