@@ -1414,6 +1414,7 @@
 {"t": "16:26", "m": "연합뉴스", "h": "日방위성 \"北, 탄도미사일 가능성 물체 발사\"", "u": "https://www.yna.co.kr/view/AKR20261210162500073", "f": "yna_int"}
 {"t": "16:26", "m": "매일경제", "h": "“몰랐나요? 보험 가입 안 했는데 1000만원 입금”…알아두면 쏠쏠한 지자체 보험", "u": "https://www.mk.co.kr/news/economy/12231106", "f": "mk_eco"}
 {"t": "16:26", "m": "동아일보", "h": "채용플랫폼, 구인공고 허위·과장 여부 검증해야…취업사기 예방 강화", "u": "https://www.donga.com/news/Society/article/all/20261210/135177233/1", "f": "donga"}
+{"t": "16:26", "m": "전자신문", "h": "코스피, 반도체주 강세에 1.7% 반등…삼성전자 2%·SK하이닉스 3%↑", "u": "https://www.etnews.com/20261210000455", "f": "etnews"}
 {"t": "16:30", "m": "헤럴드경제", "h": "스위스 첫 비트코인 ETF, 한국이 준비해야 할 것 [크립토 인사이트]", "u": "https://biz.heraldcorp.com/article/10965697", "f": "herald"}
 {"t": "16:30", "m": "전자신문", "h": "애플, 내년 아이폰 '4면 벤딩' 탑재·미탑재 모델 4종 출시", "u": "https://www.etnews.com/20261210000357", "f": "etnews"}
 {"t": "16:30", "m": "코인리더스", "h": "英 스마터웹컴퍼니, 현재 2108 BTC 보유 중", "u": "https://www.coinreaders.com/277708", "f": "coinr"}
@@ -1436,6 +1437,7 @@
 {"t": "16:41", "m": "경향신문", "h": "메타 ‘뮤즈’ 한국 상륙, 구글도 가세…일 잘하는 AI만 살아남는다", "u": "https://www.khan.co.kr/article/202612101641001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "16:41", "m": "뉴시스", "h": "EU, '디지털 유로' 도입 합의…달러 패권에 도전장", "u": "https://www.newsis.com/view/NISX20261210_0003903843", "f": "nsis_e"}
 {"t": "16:41", "m": "뉴시스", "h": "\"비트코인 최악의 공포 지났나\"…산타랠리 마지막 조건은", "u": "https://www.newsis.com/view/NISX20261210_0003903629", "f": "nsis_b"}
+{"t": "16:41", "m": "전자신문", "h": "업비트, 1조원대 비트코인 지갑 이전…사후 공지에 투자자 한때 불안", "u": "https://www.etnews.com/20261210000469", "f": "etnews"}
 {"t": "16:42", "m": "뉴시스", "h": "체코, 두코바니 '마이크로매니징'…시공사 바뀐 팀코리아 '온타임·온버짓' 시험대", "u": "https://www.newsis.com/view/NISX20261210_0003904093", "f": "nsis_e"}
 {"t": "16:42", "m": "서울경제", "h": "‘한국판 스트래티지’의 추락...보유코인 가치 반토막", "u": "https://www.sedaily.com/article/20125275", "f": "sed"}
 {"t": "16:43", "m": "경향신문", "h": "ASML, 미 대중 반도체 수출통제 강화 ‘매치법’에 “중국 보복할 수도” 우려", "u": "https://www.khan.co.kr/article/202612101643001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
@@ -1443,6 +1445,7 @@
 {"t": "16:45", "m": "연합뉴스", "h": "국고채 금리 대체로 상승 …3년물 연 3.628%", "u": "https://www.yna.co.kr/view/AKR20261210165600008", "f": "yna_eco"}
 {"t": "16:46", "m": "코인리더스", "h": "업비트 \"오늘 보관 중인 BTC 콜드월렛으로 내부이전\"", "u": "https://www.coinreaders.com/277709", "f": "coinr"}
 {"t": "16:48", "m": "서울경제", "h": "25억 이상 고가주택·4억 넘는 주담대 더 조인다", "u": "https://www.sedaily.com/article/20125277", "f": "sed"}
+{"t": "16:48", "m": "전자신문", "h": "돌아온 젠슨 황은 '연봉 1300원'…11일 임시 CEO는 '시급 1억', 총 267억원 받는다", "u": "https://www.etnews.com/20261210000472", "f": "etnews"}
 {"t": "16:50", "m": "디지털애셋", "h": "업비트 \"대량 비트코인 이동, 콜드월렛 내부 이전\"", "u": "https://www.digitalasset.works/news/articleView.html?idxno=44909", "f": "dasset"}
 {"t": "16:53", "m": "뉴시스", "h": "두산건설, 정비사업 수주 5.9조…창사 이래 최대", "u": "https://www.newsis.com/view/NISX20261210_0003904181", "f": "nsis_e"}
 {"t": "16:54", "m": "연합뉴스", "h": "식품진흥원-전북중기청, 해외바이어 초청 수출상담", "u": "https://www.yna.co.kr/view/AKR20261210166500055", "f": "yna_eco"}
@@ -1450,10 +1453,21 @@
 {"t": "16:54", "m": "동아일보", "h": "마트에서 채소 주문했더니…치킨 배달처럼 30분만에 도착", "u": "https://www.donga.com/news/Economy/article/all/20261210/135176607/1", "f": "donga"}
 {"t": "16:55", "m": "동아일보", "h": "우리자산신탁, 부천 한아름마을 재건축 예비사업시행자 지정 신청", "u": "https://www.donga.com/news/Economy/article/all/20261210/135178379/1", "f": "donga"}
 {"t": "16:55", "m": "경향신문", "h": "미국 하원, 최소 2042년까지 중국차 미국 상륙 원천 차단 만장일치 통과…국내 업체, 반사이익 기대", "u": "https://www.khan.co.kr/article/202612101655001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "16:55", "m": "전자신문", "h": "서울서 만난 韓-체코 산업장관, “두코바니 2029년 착공 불변”", "u": "https://www.etnews.com/20261210000473", "f": "etnews"}
 {"t": "16:56", "m": "동아일보", "h": "[경제계 인사]상미당", "u": "https://www.donga.com/news/Economy/article/all/20261210/135177917/1", "f": "donga"}
+{"t": "16:56", "m": "전자신문", "h": "NIGT·현대차 정몽구 재단, 기후테크 9개팀 육성…민간 매칭 200억원", "u": "https://www.etnews.com/20261210000474", "f": "etnews"}
 {"t": "16:58", "m": "동아일보", "h": "롯데온, 714만명 고객정보 유출…전화번호-계좌-현관 비번까지 털려", "u": "https://www.donga.com/news/Economy/article/all/20261210/135177684/1", "f": "donga"}
 {"t": "16:58", "m": "서울경제", "h": "구글 “암호해독 양자컴 아직 없어”…시장 안도의 한숨", "u": "https://www.sedaily.com/article/20125284", "f": "sed"}
 {"t": "17:00", "m": "경향신문", "h": "얼음길 뚫고 유럽까지 10일 단축…북극항로 과제는 물동량 확보", "u": "https://www.khan.co.kr/article/202612101700001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "17:00", "m": "헤럴드경제", "h": "“연말정산 잘 아는 줄 알았는데”…놓친 공제 찾아주는 내 손안의 세무 비서, 뭐길래 [찐이야! 짠테크]", "u": "https://biz.heraldcorp.com/article/10965689", "f": "herald"}
 {"t": "17:00", "m": "코인리더스", "h": "전 세계 IQ 1위 \"리플(XRP) 급등\" 또 예측...커뮤니티 반응 '냉랭'", "u": "https://www.coinreaders.com/277711", "f": "coinr"}
 {"t": "17:00", "m": "코인리더스", "h": "뉴욕증시, 매파 연준에 출렁…낙폭 만회하며 보합권 마감", "u": "https://www.coinreaders.com/277710", "f": "coinr"}
+{"t": "17:00", "m": "연합뉴스", "h": "한국은행 \"충남 20대 인구 연평균 1천600명 수도권 등으로 유출\"", "u": "https://www.yna.co.kr/view/AKR20261210142500063", "f": "yna_eco"}
+{"t": "17:00", "m": "연합뉴스", "h": "정부 \"북극항로, 연료비 21% 절감…9천TEU급 선박 운항 가능\"", "u": "https://www.yna.co.kr/view/AKR20261210155400051", "f": "yna_eco"}
+{"t": "17:00", "m": "연합뉴스", "h": "[게시판] 농식품부, 청주서 '제23회 농어촌물포럼' 개최", "u": "https://www.yna.co.kr/view/AKR20261210142000030", "f": "yna_eco"}
+{"t": "17:00", "m": "뉴시스", "h": "반도체 용수공급 등 농업용수 활용 논의…농어촌물포럼 개최", "u": "https://www.newsis.com/view/NISX20261210_0003902854", "f": "nsis_e"}
+{"t": "17:02", "m": "연합뉴스", "h": "한화갤러리아, 파이브가이즈 운영사 350억에 매각…지분 9% 유지", "u": "https://www.yna.co.kr/view/AKR20261210168900030", "f": "yna_eco"}
+{"t": "17:02", "m": "연합뉴스", "h": "日방위성 \"北, 탄도미사일 가능성 물체 발사…이미 낙하한 듯\"(종합)", "u": "https://www.yna.co.kr/view/AKR20261210162551073", "f": "yna_int"}
+{"t": "17:04", "m": "경향신문", "h": "‘경남이노베이션아카데미’ 개소···AI인재 연 250명 양성", "u": "https://www.khan.co.kr/article/202612101704011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "17:04", "m": "코인리더스", "h": "[서학개미 레이더] 테슬라(TSLA), 중국 독식한 유럽서 메가팩 372대 따냈다", "u": "https://www.coinreaders.com/277712", "f": "coinr"}
+{"t": "17:07", "m": "뉴시스", "h": "[인사]국토교통부", "u": "https://www.newsis.com/view/NISX20261210_0003904227", "f": "nsis_e"}
