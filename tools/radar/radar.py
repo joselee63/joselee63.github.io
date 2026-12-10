@@ -602,6 +602,27 @@ def order(rows):
 
 
 # ====================================================================== 갱신
+def closed_final(day):
+    """그날 15:36 확정본 (live). 장 마감 뒤엔 15시 화면을 이걸로 보여 줌 —
+    다시 계산하면 기초 데이터(radar_base)가 19:40 전까진 전날 것이라 후보 날짜가 하루 밀리고, 판단일도 다음 거래일이 됨"""
+    for f, full in ((OUT / "latest_final.json", True), (SNAP / str(day).replace("-", "") / "final.json", False)):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        if d.get("cand_day") != str(day) or d.get("mode") != "live":
+            continue
+        if not full:                                                # 기록용 스냅샷은 뉴스·텔레그램이 건수뿐 → 화면엔 '뉴스 검색' 링크로
+            for lst in ("large", "wide", "excluded"):
+                for r in d.get(lst, []):
+                    if not isinstance(r.get("news"), list):
+                        r["news"] = None
+                    if not isinstance(r.get("tg"), list):
+                        r["tg"] = None
+        return d
+    return None
+
+
 def refresh(kind="manual"):
     with _lock:
         if STATE["running"]:
@@ -615,6 +636,15 @@ def refresh(kind="manual"):
         dday = decision_day(t)
         today = t.date()
         live_window = is_trading(today) and dt.time(9, 0) <= t.time() < dt.time(15, 45) and base["asof"] < str(today)
+        if not live_window and is_trading(today) and t.time() >= dt.time(15, 40):   # 장 마감 뒤 ~ 자정: 그날 확정본
+            fin = closed_final(today)
+            if fin:
+                fin["picks"] = load_picks().get(str(today), {})
+                fin["results"] = results_summary()
+                (OUT / "latest.json").write_text(json.dumps(fin, ensure_ascii=False), encoding="utf-8")
+                STATE["last"] = fin["ts"]
+                log(f"갱신 [{kind}] 장 마감 뒤 — 오늘 15:36 확정본 그대로 보여 줌")
+                return True
         since = dt.datetime.combine(prev_trading(dday), dt.time(15, 30))
         keys = naver_keys()
         kw = None
@@ -693,6 +723,7 @@ def refresh(kind="manual"):
         (d / f"{t:%H%M%S}.json").write_text(ss, encoding="utf-8")
         if kind == "final" and mode == "live":
             (d / "final.json").write_text(ss, encoding="utf-8")
+            (OUT / "latest_final.json").write_text(s, encoding="utf-8")   # 장 마감 뒤 다시 켜도 이걸 보여 줌 (closed_final)
         STATE["last"] = data["ts"]
         log(f"갱신 완료 [{kind}/{mode}] 대형 {len(L)} · 전체 {len(W)} · 공시 {len(_KIND)}건 · {time.time()-t0:.0f}초" + (f" · 오류 {errs}" if errs else ""))
         return True

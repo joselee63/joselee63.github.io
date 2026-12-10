@@ -485,14 +485,14 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
 
   function render(){
     if (!D || !D.market) return;
-    $("sub").textContent = D.mode === "live" ? "· 실시간 (키움)" : "· 장 마감 기준";
+    $("sub").textContent = D.mode === "live" ? (D.kind === "final" ? "· 15:36 확정" : "· 실시간 (키움)") : "· 장 마감 기준";
     var st = D.status || {};
     $("statusline").innerHTML = esc(D.ts.slice(5, 16).replace("-", "/")) + ' 갱신' +
       ii("갱신 " + D.ts + " (" + st.secs + "초)\n판단일 " + D.day + " · 기초 데이터 " + D.base_asof + "\n공시 " + D.kind_n + "건") +
       (st.errors && st.errors.length ? ' · <span class="warn">' + esc(st.errors.join(" / ")) + '</span>' : '');
     $("pills").innerHTML = '<span class="pill ' + (st.kiwoom ? "ok" : "no") + '">키움 ' + (st.kiwoom ? "연결" : "키 없음") + '</span> ' +
       '<span class="pill ' + (st.naver ? "ok" : "un") + '">뉴스 ' + (st.naver ? "연결" : "링크만") + '</span>';
-    $("candday").textContent = "· " + D.cand_day + (D.mode === "live" ? " 실시간" : " 장 마감");
+    $("candday").textContent = "· " + D.cand_day + (D.mode === "live" ? (D.kind === "final" ? " 15:36 확정" : " 실시간") : " 장 마감");
     var b = "";
     if (D.market.panic) b += '<div class="banner ok">패닉 낙주 신호 — 코스피 −4%↓ : 삼성전자·SK하이닉스 종가 매수 → 다음날 시가 매도 (검증됨)</div>';
     if (D.mode !== "live" && st.kiwoom === false) b += '<div class="banner part">키움 앱키가 아직 없습니다 — 지금은 ' + esc(D.cand_day) + ' 장 마감 기준 후보를 보여줍니다. <b>radar.bat setup-kiwoom</b> 으로 등록하면 15:00~15:30에 실시간으로 바뀝니다.</div>';
