@@ -567,9 +567,10 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     if (!rows || !rows.length) { $(id).innerHTML = '<tr><td class="empty">해당 종목 없음</td></tr>'; return; }
     var h = '<tr><th>종목</th>' + (withSrc ? '<th>출처</th>' : '') +
       th("장후가 · 종가", "위: 장후가(KRX·NXT 중 마지막 체결가)와 KRX 종가 대비 변화 — 장후 판단 기준\n아래: KRX 종가(15:30)와 그날 등락률 · 장후 거래대금(근사)", 1) +
+      th("테마", TIP_T) +
       th("원인", "재료형 — 15:20 이후 공시·새 뉴스·텔레그램 언급 있음\n동반형 — 같이 움직이는 종목 중 재료형이 있음\n미확인 — 원인 못 찾음") +
       th("공시", "15:20 이후 KIND 공시") + th("뉴스", "15:20 이후 새 뉴스 수 — 마우스를 올리면 제목") + th("텔레그램", TIP_TG) +
-      th("테마", TIP_T) + th("민감도", "β = 나스닥 1%당 다음날 시가 갭\n선물×β = 15시 이후 나스닥 선물 변화 × β (평균적 반응, 참고)") + '</tr>';
+      th("민감도", "β = 나스닥 1%당 다음날 시가 갭\n선물×β = 15시 이후 나스닥 선물 변화 × β (평균적 반응, 참고)") + '</tr>';
     rows.forEach(function(r){
       var k = id + r.code;
       h += '<tr class="row" data-k="' + k + '"><td><span class="nm">' + esc(r.name) + '</span>' + (r.nxt == null && r.px !== undefined ? NONX : '') + '<div class="cd">' + r.code + ' · ' + eok(r.mc) + '</div></td>' +
@@ -577,8 +578,8 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
         '<td class="n pxc"><div><span class="ap">' + num(r.px != null ? r.px : r.nxt) + '</span><span class="ag ' + cls(r.gap) + '">' + pct(r.gap) + '</span></div>' +
           '<div class="kc">종가 ' + num(r.krx) + (r.krx_rt != null ? ' <span class="' + cls(r.krx_rt) + '">' + pct(r.krx_rt) + '</span>' : '') + '</div>' +
           (r.av != null ? '<div class="kc" title="장후 거래대금 (KRX+NXT, 15:37 뒤 거래량 × 지금 가격, 근사)">장후 ' + avTxt(r.av) + '</div>' : '') + '</td>' +
-        '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgCell(r) + '</td>' +
         '<td>' + themeChips(r, 2, "장후 +1%↑") + '</td>' +
+        '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgCell(r) + '</td>' +
         '<td>' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.btag === "지수형" ? "part" : "un") + '">' + r.btag + '</span>' : '—') + (r.est != null ? '<div class="cd ' + cls(r.est) + '">선물×β ' + pct(r.est) + '</div>' : '') + '</td></tr>';
       if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 9 : 8) + '"><div class="grid" style="gap:14px"><div><b>공시</b>' + discHtml(r.disc, false) +
         '<div style="margin-top:8px"><b>텔레그램</b>' + ii("최근 글부터") + tgDetail(r) + '</div><div style="margin-top:8px">' + themeList(r, "장후 +1%↑") + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
