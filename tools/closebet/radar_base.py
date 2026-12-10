@@ -3,7 +3,7 @@ closebet.yml 이 매일 18:37 export_web.py 끝에서 만들어 릴리스 'close
 로컬 보드(tools/radar/radar.py)가 다음 거래일 장중에 내려받아 키움 실시간 값과 합침.
 
 담는 것 (기준일 D = 데이터 마지막 거래일)
-  stocks : 종목별 전날 종가·20일 평균 거래량/거래대금·시총·상장일수·등급(밤 끼)·미국 민감도 β·테마 동료 10개·테마 연속일
+  stocks : 종목별 전날 종가·20일 평균 거래량/거래대금·시총·상장일수·등급(밤 끼, 매일 갱신)·미국 민감도 β·테마 동료 10개·테마 연속일
   index  : 코스닥·코스피 최근 260일 종가 (장중 지수와 합쳐 계단20 계산)
   hot    : 연구 규칙 후보 수의 최근 250일 상위 20% 문턱 ('뜨거운 날')
   last   : D일 후보 (키움 키가 없을 때 '어제 기준' 화면용, 다음날 결과 채우기용)
@@ -34,6 +34,22 @@ def _night_ndx(dates):
     except Exception as e:  # noqa: BLE001
         print("radar_base: 나스닥100 받기 실패 → β 생략", repr(e)[:120])
         return None
+
+
+def daily_grades(L, t, start="2015-01-01", minn=60):
+    """밤 끼 — 매일 갱신 (2026-12-10~, reports/밤 끼 매일 갱신): start ~ 어제(t−1행, 다음날 시가를 아는 마지막 신호)까지
+    체결 가능 +3% 신호의 다음날 시가 갭 평균(비용 뒤), 신호 minn건↑ · 250일 평균 거래대금 10억↑ 종목 안 백분위.
+    식은 연 1회 갱신(L.GM·L.GP — 퀀트 페이지·실전 추적)과 같고 갱신만 매일. 2018~2026-12 비교: 설계 샤프 1.58→1.93, 확인 1.98→2.14
+    (1~3년 이동 구간은 확인 기간에 더 나빴음 — 대형주는 +3% 날이 1년에 10~20번뿐이라 운이 섞임)"""
+    G = L.G
+    s0 = int(np.searchsorted(L.P.dates, pd.Timestamp(start)))
+    X = np.where(G.SIG_BUY[s0:t], G.GAP[s0:t] - L.COST, np.nan)
+    n = np.isfinite(X).sum(0)
+    with np.errstate(invalid="ignore"):
+        m = np.nanmean(np.where(n > 0, X, 0.0), 0)
+        liq = np.nan_to_num(G.amt250[t - 1]) >= 1e9
+    M = np.where((n >= minn) & liq, m, np.nan)
+    return M, pd.Series(M).rank(pct=True).to_numpy()
 
 
 def run(L, out_path):
@@ -68,6 +84,7 @@ def run(L, out_path):
     with np.errstate(invalid="ignore"):
         uni = np.isfinite(P.c[t]) & (np.nan_to_num(P.tv20[t]) >= 3e8) & (P.run[t] >= 60)
     J = np.nonzero(uni)[0]
+    GMd, GPd = daily_grades(L, t)
     remap = {int(j): n for n, j in enumerate(J)}
     f = lambda a, d=0: [None if not np.isfinite(v) else round(float(v), d) for v in a]
     stocks = {
@@ -79,8 +96,8 @@ def run(L, out_path):
         "tv20": f(P.tv20[t, J] / 1e8, 1),                       # 억
         "mc": f(MC[t, J] / 1e8),                                # 억
         "run": [int(P.run[t, j]) for j in J],
-        "gp": f(L.GP[t, J], 3),                                 # 등급 백분위 (그해 워크포워드)
-        "gm": f(L.GM[t, J] * 100, 3),                           # 등급 = 과거 +3% 신호 다음날 평균 갭(비용 후, %)
+        "gp": f(GPd[J], 3),                                     # 등급 백분위 (매일 갱신, daily_grades)
+        "gm": f(GMd[J] * 100, 3),                               # 등급 = 2015~어제 +3% 신호 다음날 평균 갭(비용 후, %)
         "beta": f(beta[J], 2),
         "th": [int(L.THEME[t, j]) for j in J],                  # 테마 연속일 (D일까지)
         "hi252": f(P.hi252[t, J]),
@@ -95,20 +112,21 @@ def run(L, out_path):
     hot_thr = float(np.percentile(cnt[t - 249:t + 1], 80))
 
     # D일 후보 — 대형주 등급 / 전체(연구 최종 규칙)
-    def cand(mask, keys):
-        jj = np.nonzero(mask[t])[0]
+    def cand(row, keys):
+        jj = np.nonzero(row)[0]
         rows = []
         for j in jj:
             rows.append({"c": P.tickers[j], "n": P.name.get(P.tickers[j], P.tickers[j]), "px": round(float(P.c[t, j])),
                          "day": round(float(P.day[t, j]) * 100, 2), "pos": round(float(P.pos[t, j]), 3),
                          "vr": round(float(P.v[t, j] / P.v20[t, j]), 2) if P.v20[t, j] > 0 else None,
-                         "gp": None if not np.isfinite(L.GP[t, j]) else round(float(L.GP[t, j]), 3),
-                         "gm": None if not np.isfinite(L.GM[t, j]) else round(float(L.GM[t, j]) * 100, 3),
+                         "gp": None if not np.isfinite(GPd[j]) else round(float(GPd[j]), 3),
+                         "gm": None if not np.isfinite(GMd[j]) else round(float(GMd[j]) * 100, 3),
                          "th": int(L.THEME[t, j]), "beta": None if not np.isfinite(beta[j]) else round(float(beta[j]), 2)})
         rows.sort(key=keys)
         return rows
 
-    large = L.SIG3 & L.LARGE & (L.GP >= 0.8 - 1e-12)
+    with np.errstate(invalid="ignore"):
+        large = L.SIG3[t] & L.LARGE[t] & (GPd >= 0.8 - 1e-12)
     out = {
         "asof": str(dates[t].date()),
         "dates": [str(d.date()) for d in dates[-260:]],
@@ -117,7 +135,7 @@ def run(L, out_path):
         "stocks": stocks,
         "last": {
             "large": cand(large, lambda r: -(r["gm"] if r["gm"] is not None else -9)),
-            "wide": cand(L.FINAL, lambda r: (-(r["pos"] >= 0.999), -r["th"], -r["day"])),
+            "wide": cand(L.FINAL[t], lambda r: (-(r["pos"] >= 0.999), -r["th"], -r["day"])),
         },
     }
     s = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
