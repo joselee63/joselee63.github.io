@@ -10,18 +10,21 @@
   --bg:#f6f7f9; --card:#fff; --fg:#14171c; --mu:#5b6472; --line:#e3e6eb; --soft:#f0f2f5; --hover:#f7f8fa;
   --up:#d62d3a; --dn:#1f6fd6; --ok:#13854a; --warn:#b86e00; --acc:#5b4bdb;
   --t-ok:#e3f4ea; --t-part:#fff3dc; --t-no:#fde7e8; --t-un:#eceef2; --t-acc:#ecebfd;
+  --th:#2b7a78; --t-th:#e3f2f1; --mat:#8a52ad; --t-mat:#f4ebfa;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0f1115; --card:#171a20; --fg:#e8ebf0; --mu:#98a1ae; --line:#2a2f38; --soft:#1e222a; --hover:#1c2027;
     --up:#ff5d68; --dn:#5aa2ff; --ok:#3fcf86; --warn:#f0a83a; --acc:#9a8cff;
     --t-ok:#123524; --t-part:#3a2c10; --t-no:#3d1a1d; --t-un:#252a33; --t-acc:#26224a;
+    --th:#8ccbc6; --t-th:#18302f; --mat:#cfa9e6; --t-mat:#2e2338;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f1115; --card:#171a20; --fg:#e8ebf0; --mu:#98a1ae; --line:#2a2f38; --soft:#1e222a; --hover:#1c2027;
   --up:#ff5d68; --dn:#5aa2ff; --ok:#3fcf86; --warn:#f0a83a; --acc:#9a8cff;
   --t-ok:#123524; --t-part:#3a2c10; --t-no:#3d1a1d; --t-un:#252a33; --t-acc:#26224a;
+  --th:#8ccbc6; --t-th:#18302f; --mat:#cfa9e6; --t-mat:#2e2338;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Pretendard Variable","Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
@@ -31,6 +34,7 @@ h1{font-size:20px;margin:0;letter-spacing:-.02em}
 .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .ok{background:var(--t-ok);color:var(--ok)} .part{background:var(--t-part);color:var(--warn)}
 .no{background:var(--t-no);color:var(--up)} .un{background:var(--t-un);color:var(--mu)} .acc{background:var(--t-acc);color:var(--acc)}
+.th{background:var(--t-th);color:var(--th)} .mat{background:var(--t-mat);color:var(--mat)}   /* 테마 알약 · 재료형 — 상승률 빨강과 구분 */
 .up{color:var(--up)} .dn{color:var(--dn)} .mu{color:var(--mu)} .warn{color:var(--warn)} .okc{color:var(--ok)}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer}
 button:hover{background:var(--hover)} button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -400,7 +404,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
       (t.days ? "\n" + t.days + "일 언급 · 점수 " + t.s : "") + (t.ev ? "\n근거: " + t.ev : "");
   }
   function tchip(t, guess, lab){
-    return '<span class="pill ' + (t.k > 0 ? "no" : "un") + '"' + (guess ? ' style="background:transparent;border:1px dashed currentColor"' : '') + ' title="' + esc(ttip(t, lab)) + '">' +
+    return '<span class="pill ' + (t.k > 0 ? "th" : "un") + '"' + (guess ? ' style="background:transparent;border:1px dashed currentColor"' : '') + ' title="' + esc(ttip(t, lab)) + '">' +
       esc(t.nm) + (t.k ? ' <span style="font-weight:400">' + t.k + '/' + t.n + '</span>' : '') + (guess ? ' <span style="font-weight:400">추정</span>' : '') + '</span>';
   }
   function themeChips(r, k, lab){
@@ -437,7 +441,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
   }
   function topChips(T, lab){
     return (T.top || []).map(function(t){
-      return '<span class="pill ' + ((t.avg || 0) > 0 ? "no" : "un") + '" title="' + esc(t.nm + " · 오늘 " + lab + " " + t.k + "/" + t.n + " · 평균 " + pct(t.avg) + (t.lead.length ? " · " + t.lead.join(", ") : "")) + '">' +
+      return '<span class="pill ' + ((t.avg || 0) > 0 ? "th" : "un") + '" title="' + esc(t.nm + " · 오늘 " + lab + " " + t.k + "/" + t.n + " · 평균 " + pct(t.avg) + (t.lead.length ? " · " + t.lead.join(", ") : "")) + '">' +
         esc(t.nm) + ' <span style="font-weight:400">' + t.k + '/' + t.n + '</span></span>';
     }).join(" ");
   }
@@ -449,7 +453,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     }
     var tt = D.themes_top || [];
     $("topthemes").innerHTML = tt.length ? '<b style="color:var(--fg)">강세 테마</b>' + ii("키움 테마 기준 (최근 테마 사전이 없을 때)") + ' ' + tt.map(function(t){
-      return '<span class="pill ' + (t.rt > 0 ? "no" : "un") + '" title="' + esc((t.main || "") + " · 상승 " + t.up + "/" + t.n) + '">' + esc(tname(t)) + ' ' + pct(t.rt, 1) + ' <span style="font-weight:400">' + t.up + '/' + t.n + '</span></span>';
+      return '<span class="pill ' + (t.rt > 0 ? "th" : "un") + '" title="' + esc((t.main || "") + " · 상승 " + t.up + "/" + t.n) + '">' + esc(tname(t)) + ' ' + pct(t.rt, 1) + ' <span style="font-weight:400">' + t.up + '/' + t.n + '</span></span>';
     }).join(" ") : '';
   }
 
@@ -647,7 +651,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     return r.tg.map(function(m){ return '<div><span class="mu">' + esc(m.t) + ' · ' + esc(m.chat) + '</span> ' + esc(m.text) + '</div>'; }).join("");
   }
   function causePill(r){
-    var c = {"재료형": "no", "동반형": "part", "미확인": "un"}[r.cause] || "un";
+    var c = {"재료형": "mat", "동반형": "part", "미확인": "un"}[r.cause] || "un";
     if (!r.cause) return '';
     var t = r.cause_txt || "";
     return '<span class="pill ' + c + '" title="' + esc(t) + '">' + esc(r.cause) + '</span>' + (r.cause === "동반형" && t ? '<div class="cd">' + esc(t) + '</div>' : '');
@@ -656,6 +660,11 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
   // NXT 미상장(장후엔 KRX 애프터에서만 거래) 표시 아이콘 — 'N' 에 빗금
   var NONX = '<span class="nonx" title="NXT 미상장 — 장후엔 KRX 애프터(16~20시)에서만 거래"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' +
     '<rect x="1.5" y="1.5" width="13" height="13" rx="3.2"/><path d="M5.3 11V5l5.4 6V5"/><path d="M2.6 13.4L13.4 2.6" stroke-width="1.6"/></svg></span>';
+  function gradeCell(r){
+    if (r.gp == null) return '<span class="mu">—</span>';
+    var t = r.gp >= 0.8, s = '상위 ' + Math.max(1, Math.round((1 - r.gp) * 100)) + '%';
+    return (t ? '<b>' + s + '</b>' : s) + (r.gm != null ? '<div class="cd">평균 ' + pct(r.gm) + '</div>' : '');
+  }
   function nxtTable(id, rows, withSrc){
     if (!rows || !rows.length) { $(id).innerHTML = '<tr><td class="empty">해당 종목 없음</td></tr>'; return; }
     var h = '<tr><th>종목</th>' + (withSrc ? '<th>출처</th>' : '') +
@@ -663,6 +672,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
       th("테마", TIP_T) +
       th("원인", "재료형 — 15:20 이후 공시·새 뉴스·텔레그램 언급 있음\n동반형 — 같이 움직이는 종목 중 재료형이 있음\n미확인 — 원인 못 찾음") +
       th("공시", "15:20 이후 KIND 공시") + th("뉴스", "15:20 이후 새 뉴스 수 — 마우스를 올리면 제목") + th("텔레그램", TIP_TG) +
+      th("밤 끼", "이 종목이 과거 +3% 오른 날(종가 매수) 다음날 시가 갭 평균의 순위(백분위) · 아래는 평균 갭(비용 뒤)\n상위 20% 굵게 · 전 종목은 '종목 밤 끼' 화면", 1) +
       th("민감도", "β = 나스닥 1%당 다음날 시가 갭\n선물×β = 15시 이후 나스닥 선물 변화 × β (평균적 반응, 참고)") + '</tr>';
     rows.forEach(function(r){
       var k = id + r.code;
@@ -673,8 +683,9 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
           (r.av != null ? '<div class="kc" title="장후 거래대금 (KRX+NXT, 15:37 뒤 거래량 × 지금 가격, 근사)">장후 ' + avTxt(r.av) + '</div>' : '') + '</td>' +
         '<td>' + themeChips(r, 2, "장후 +1%↑") + '</td>' +
         '<td>' + causePill(r) + '</td><td>' + discHtml(r.disc, true) + '</td><td>' + newsHtml(r, true) + '</td><td>' + tgCell(r) + '</td>' +
+        '<td class="n">' + gradeCell(r) + '</td>' +
         '<td>' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.btag === "지수형" ? "part" : "un") + '">' + r.btag + '</span>' : '—') + (r.est != null ? '<div class="cd ' + cls(r.est) + '">선물×β ' + pct(r.est) + '</div>' : '') + '</td></tr>';
-      if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 9 : 8) + '"><div class="grid" style="gap:14px"><div><b>공시</b>' + discHtml(r.disc, false) +
+      if (openN[k]) h += '<tr class="detail"><td colspan="' + (withSrc ? 10 : 9) + '"><div class="grid" style="gap:14px"><div><b>공시</b>' + discHtml(r.disc, false) +
         '<div style="margin-top:8px"><b>텔레그램</b>' + ii("최근 글부터") + tgDetail(r) + '</div><div style="margin-top:8px">' + themeList(r, "장후 +1%↑") + '</div></div><div><b>뉴스</b>' + newsHtml(r, false) + '</div></div></td></tr>';
     });
     $(id).innerHTML = h;
@@ -905,7 +916,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
         if (op) h += '<tr class="detail"><td colspan="5"><table class="sub"><tr><th>종목</th><th>원인</th><th class="n">장후 등락</th><th class="n">19:55 매수가</th><th class="n">다음날 시가</th><th class="n">수익 (비용 후)</th></tr>' +
           m.rows.map(function(r){
             return '<tr><td><span class="nm">' + esc(r.n) + '</span>' + (r.x === false ? NONX : '') + ' <span class="cd">' + esc(r.c) + '</span></td>' +
-              '<td>' + (r.cause ? '<span class="pill ' + ({"재료형": "no", "동반형": "part"}[r.cause] || "un") + '">' + esc(r.cause) + '</span>' : '') + '</td>' +
+              '<td>' + (r.cause ? '<span class="pill ' + ({"재료형": "mat", "동반형": "part"}[r.cause] || "un") + '">' + esc(r.cause) + '</span>' : '') + '</td>' +
               '<td class="n ' + cls(r.g) + '">' + pct(r.g) + '</td><td class="n">' + num(r.b) + '</td><td class="n">' + num(r.s) + '</td>' +
               '<td class="n ' + cls(r.r) + '" style="font-weight:700">' + pct(r.r) + '</td></tr>';
           }).join("") + '</table></td></tr>';
