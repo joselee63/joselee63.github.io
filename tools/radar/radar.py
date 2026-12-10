@@ -1767,7 +1767,7 @@ class H(BaseHTTPRequestHandler):
 
 def grades():
     """보드 '밤 끼' 화면 — 기초 데이터(radar_base)의 종목별 등급 + 최근 테마 2개
-    gm = 과거 +3% 오른 날(종가 매수) 다음날 시가 갭 평균(비용 뒤, %), gp = 그해 유동성 종목 중 백분위(워크포워드, 해마다 다시 계산)"""
+    gm = 과거 +3% 오른 날(종가 매수) 다음날 시가 갭 가중 평균(비용 뒤, %), gp = 유동성 종목 중 백분위 (2015~어제, 최근일수록 무겁게 — 반감기 2년, 매일 갱신: closebet/radar_base.py daily_grades)"""
     base = load_base()
     S = base["stocks"]
     try:
