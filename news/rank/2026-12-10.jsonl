@@ -1051,6 +1051,7 @@
 {"t": "13:39", "m": "뉴시스", "h": "캐나다, 기준금리 2.75%로 0.25%P 인상…\"2연속 통화 긴축\"", "u": "https://www.newsis.com/view/NISX20261210_0003903676", "f": "nsis_e"}
 {"t": "13:39", "m": "뉴시스", "h": "KB금융, 손보 등 계열사 3곳 수장 교체…KB증권 단독대표 체제로", "u": "https://www.newsis.com/view/NISX20261210_0003903664", "f": "nsis_b"}
 {"t": "13:39", "m": "코인리더스", "h": "$2960만 규모 플루이드 USDC 볼트, 출금 유동성 사실상 '0'", "u": "https://www.coinreaders.com/277658", "f": "coinr"}
+{"t": "13:40", "m": "한국경제", "h": "나도 마흔셋인데 벌써?…요즘 대기업서 벌어지는 일 '뜨끔' [도쿄나우]", "u": "https://www.hankyung.com/article/202612101774i", "f": "hk_int"}
 {"t": "13:41", "m": "매일경제", "h": "KB증권, 취약계층 아동에 온정…올해 4억1000만원 상당 물품 기부", "u": "https://www.mk.co.kr/news/stock/12230920", "f": "mk_stk"}
 {"t": "13:41", "m": "매일경제", "h": "한양증권, 안산프리미어센터 새단장…개인고객 자산관리 서비스 강화", "u": "https://www.mk.co.kr/news/stock/12230919", "f": "mk_stk"}
 {"t": "13:45", "m": "코인리더스", "h": "디파이라마 \"양자 대비 경쟁, 1등은 리플(XRP)\"", "u": "https://www.coinreaders.com/277657", "f": "coinr"}
@@ -1066,6 +1067,7 @@
 {"t": "13:52", "m": "블록미디어", "h": "“양자컴퓨터 없이도 암호 해독”…앤트로픽, 공격 비용 수억~수십억달러 추산", "u": "https://www.blockmedia.co.kr/archives/1177276?utm_source=general&utm_medium=rss", "f": "block"}
 {"t": "13:53", "m": "경향신문", "h": "‘맥도날드 주문 랩’ 존박 “짧지만 100번 연습”…김난도 “AI 시대 휴먼엣지 사례”", "u": "https://www.khan.co.kr/article/202612101353001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "13:53", "m": "뉴시스", "h": "동서울변환소 주민투표 부결…한전 \"연내 특별법 따른 절차 착수\"", "u": "https://www.newsis.com/view/NISX20261210_0003903665", "f": "nsis_e"}
+{"t": "13:53", "m": "전자신문", "h": "[뉴스줌인] 뮤즈, 무료·인스타로 韓 시장 공략…네이버·카카오·통신사와 AI 에이전트 대전", "u": "https://www.etnews.com/20261210000308", "f": "etnews"}
 {"t": "13:56", "m": "경향신문", "h": "한·체코 “두코바니 원전 차질 없이 추진”…1조원대 기업 협력도", "u": "https://www.khan.co.kr/article/202612101356011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "13:56", "m": "파이낸셜뉴스", "h": "제이케이시냅스, 반도체 소재 매출 성장세…차세대 HBM까지 노린다", "u": "https://www.fnnews.com/news/202612101353457921", "f": "fn"}
 {"t": "13:56", "m": "코인리더스", "h": "미 SEC \"향후 2년 동안 셀프커스터디 월렛·중개 업무 구분 기준 마련' 최우선 추진\"", "u": "https://www.coinreaders.com/277660", "f": "coinr"}
@@ -1097,3 +1099,15 @@
 {"t": "14:06", "m": "동아일보", "h": "서울 집값 하락폭 -0.05%로 확대…성북·동대문 상승세 급제동", "u": "https://www.donga.com/news/Economy/article/all/20261210/135176507/1", "f": "donga"}
 {"t": "14:07", "m": "동아일보", "h": "엣지케어, 씨어스에 UW20 초도 공급", "u": "https://www.donga.com/news/Economy/article/all/20261210/135176520/2", "f": "donga"}
 {"t": "14:07", "m": "뉴시스", "h": "신선 농축산물 수출 2030년 30억弗로…포도 성공모델 딸기·배로 확대", "u": "https://www.newsis.com/view/NISX20261210_0003903704", "f": "nsis_e"}
+{"t": "14:07", "m": "연합뉴스", "h": "이마트, 신세계프라퍼티로부터 동서울터미널·센터필드 지분인수", "u": "https://www.yna.co.kr/view/AKR20261210120200030", "f": "yna_mkt"}
+{"t": "14:10", "m": "파이낸셜뉴스", "h": "키움증권, 미국주식 배당금 토요일 지급 서비스", "u": "https://www.fnnews.com/news/202612101332297388", "f": "fn"}
+{"t": "14:10", "m": "파이낸셜뉴스", "h": "주식 보유하면 할인 혜택…대신증권, 주주우대서비스 출시", "u": "https://www.fnnews.com/news/202612101346291863", "f": "fn"}
+{"t": "14:10", "m": "블록미디어", "h": "루미스 의원, 비트코인 하드포크 대비 ‘HOLD 법안’ 발의…”ETF 운용사 자산 처분 제한”", "u": "https://www.blockmedia.co.kr/archives/1177348?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "14:11", "m": "파이낸셜뉴스", "h": "빗썸 방문한 필리핀 중앙은행·세계은행…자금세탁방지 운영 사례 공유", "u": "https://www.fnnews.com/news/202612101348337354", "f": "fn"}
+{"t": "14:12", "m": "연합뉴스", "h": "임실 옥정호 종합 관광 휴양지 '에코누리캠퍼스' 내년 7월 준공", "u": "https://www.yna.co.kr/view/AKR20261210124700055", "f": "yna_eco"}
+{"t": "14:12", "m": "동아일보", "h": "와이즈버즈, 메타 ‘AI 이노베이션’ 수상", "u": "https://www.donga.com/news/Economy/article/all/20261210/135176563/2", "f": "donga"}
+{"t": "14:13", "m": "코인리더스", "h": "내가 판 ETF 1주, 비트코인도 팔렸을까?", "u": "https://www.coinreaders.com/277664", "f": "coinr"}
+{"t": "14:14", "m": "헤럴드경제", "h": "금융당국, 중소 금융사 해킹 대응 강화…경찰 신고 전 계좌동결 추진", "u": "https://biz.heraldcorp.com/article/10965651", "f": "herald"}
+{"t": "14:16", "m": "매일경제", "h": "“아이도 먹었는데”…‘꿈틀꿈틀’ 유명 회전초밥집서 구더기 발견, 태국 발칵", "u": "https://www.mk.co.kr/news/world/12230941", "f": "mk_int"}
+{"t": "14:16", "m": "동아일보", "h": "KB금융, 계열사 7곳 대표이사 추천…“세대교체와 안정의 균형”", "u": "https://www.donga.com/news/Economy/article/all/20261210/135176593/1", "f": "donga"}
+{"t": "14:17", "m": "동아일보", "h": "LIG D&A, 베트남 방산전시회 참가… 계열사 아큐버·풍산프로테크와 첫 공동 전시", "u": "https://www.donga.com/news/Economy/article/all/20261210/135176602/1", "f": "donga"}
