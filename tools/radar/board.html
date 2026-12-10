@@ -35,6 +35,7 @@ h1{font-size:20px;margin:0;letter-spacing:-.02em}
 .ok{background:var(--t-ok);color:var(--ok)} .part{background:var(--t-part);color:var(--warn)}
 .no{background:var(--t-no);color:var(--up)} .un{background:var(--t-un);color:var(--mu)} .acc{background:var(--t-acc);color:var(--acc)}
 .th{background:var(--t-th);color:var(--th)} .mat{background:var(--t-mat);color:var(--mat)}   /* 테마 알약 · 재료형 — 상승률 빨강과 구분 */
+.pill.tp{background:transparent;padding:2px 8px 2px 0}                                      /* 테마명은 배경 없이 글자색만 */
 .up{color:var(--up)} .dn{color:var(--dn)} .mu{color:var(--mu)} .warn{color:var(--warn)} .okc{color:var(--ok)}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer}
 button:hover{background:var(--hover)} button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -404,7 +405,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
       (t.days ? "\n" + t.days + "일 언급 · 점수 " + t.s : "") + (t.ev ? "\n근거: " + t.ev : "");
   }
   function tchip(t, guess, lab){
-    return '<span class="pill ' + (t.k > 0 ? "th" : "un") + '"' + (guess ? ' style="background:transparent;border:1px dashed currentColor"' : '') + ' title="' + esc(ttip(t, lab)) + '">' +
+    return '<span class="pill ' + (t.k > 0 ? "th" : "un") + (guess ? '' : ' tp') + '"' + (guess ? ' style="background:transparent;border:1px dashed currentColor"' : '') + ' title="' + esc(ttip(t, lab)) + '">' +
       esc(t.nm) + (t.k ? ' <span style="font-weight:400">' + t.k + '/' + t.n + '</span>' : '') + (guess ? ' <span style="font-weight:400">추정</span>' : '') + '</span>';
   }
   function themeChips(r, k, lab){
@@ -413,7 +414,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     if (tt.length) h += tt.slice(0, k).map(function(t){ return tchip(t, false, lab); }).join("") + (tt.length > k ? '<span class="mu small">+' + (tt.length - k) + '</span>' : '');
     else if (ti.length) h += ti.slice(0, k).map(function(t){ return tchip(t, true, lab); }).join("");
     if (!h && (r.themes || []).length) h += r.themes.slice(0, Math.min(k, 2)).map(function(t){
-      return '<span class="pill un" title="' + esc("키움 테마(오래된 분류) · " + tname(t) + " · 테마 평균 " + pct(t.rt, 1) + " · 상승 " + (t.up == null ? "?" : t.up) + "/" + (t.n == null ? "?" : t.n)) + '">' + esc(tname(t)) + ' <span style="font-weight:400">키움</span></span>';
+      return '<span class="pill un tp" title="' + esc("키움 테마(오래된 분류) · " + tname(t) + " · 테마 평균 " + pct(t.rt, 1) + " · 상승 " + (t.up == null ? "?" : t.up) + "/" + (t.n == null ? "?" : t.n)) + '">' + esc(tname(t)) + ' <span style="font-weight:400">키움</span></span>';
     }).join("");
     if (!h && r.peers_nm && r.peers_nm.length) h = '<span class="small mu">' + esc(r.peers_nm.slice(0, 3).join(", ")) + ' 등과 동행</span>';
     return h ? '<div class="chips">' + h + '</div>' : '';
@@ -441,7 +442,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
   }
   function topChips(T, lab){
     return (T.top || []).map(function(t){
-      return '<span class="pill ' + ((t.avg || 0) > 0 ? "th" : "un") + '" title="' + esc(t.nm + " · 오늘 " + lab + " " + t.k + "/" + t.n + " · 평균 " + pct(t.avg) + (t.lead.length ? " · " + t.lead.join(", ") : "")) + '">' +
+      return '<span class="pill tp ' + ((t.avg || 0) > 0 ? "th" : "un") + '" title="' + esc(t.nm + " · 오늘 " + lab + " " + t.k + "/" + t.n + " · 평균 " + pct(t.avg) + (t.lead.length ? " · " + t.lead.join(", ") : "")) + '">' +
         esc(t.nm) + ' <span style="font-weight:400">' + t.k + '/' + t.n + '</span></span>';
     }).join(" ");
   }
@@ -453,7 +454,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     }
     var tt = D.themes_top || [];
     $("topthemes").innerHTML = tt.length ? '<b style="color:var(--fg)">강세 테마</b>' + ii("키움 테마 기준 (최근 테마 사전이 없을 때)") + ' ' + tt.map(function(t){
-      return '<span class="pill ' + (t.rt > 0 ? "th" : "un") + '" title="' + esc((t.main || "") + " · 상승 " + t.up + "/" + t.n) + '">' + esc(tname(t)) + ' ' + pct(t.rt, 1) + ' <span style="font-weight:400">' + t.up + '/' + t.n + '</span></span>';
+      return '<span class="pill tp ' + (t.rt > 0 ? "th" : "un") + '" title="' + esc((t.main || "") + " · 상승 " + t.up + "/" + t.n) + '">' + esc(tname(t)) + ' ' + pct(t.rt, 1) + ' <span style="font-weight:400">' + t.up + '/' + t.n + '</span></span>';
     }).join(" ") : '';
   }
 
@@ -603,7 +604,7 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
         '<td><span class="nm">' + esc(r.n) + '</span><div class="cd">' + r.c + ' · ' + (r.m === "Q" ? "코스닥" : "코스피") + '</div></td>' +
         '<td class="n">' + (r.gp != null ? (t ? '<b>' : '') + '상위 ' + Math.max(1, Math.round((1 - r.gp) * 100)) + '%' + (t ? '</b>' : '') : '<span class="mu">—</span>') + '</td>' +
         '<td class="n ' + cls(r.gm) + '">' + (r.gm != null ? pct(r.gm) : '—') + '</td>' +
-        '<td><div class="chips">' + (r.tt || []).map(function(x){ return '<span class="pill un">' + esc(x) + '</span>'; }).join("") + '</div></td>' +
+        '<td><div class="chips">' + (r.tt || []).map(function(x){ return '<span class="pill th tp">' + esc(x) + '</span>'; }).join("") + '</div></td>' +
         '<td class="n">' + eok(r.mc) + '</td><td class="n">' + (r.tv20 != null ? num(r.tv20) + '억' : '—') + '</td>' +
         '<td class="n">' + (r.beta != null ? r.beta.toFixed(2) + ' <span class="pill ' + (r.beta >= 0.6 ? "part" : "un") + '">' + (r.beta >= 0.6 ? "지수형" : (r.beta >= 0.43 ? "중간" : "개별형")) + '</span>' : '—') + '</td></tr>';
     });
