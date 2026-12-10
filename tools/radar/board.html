@@ -10,21 +10,21 @@
   --bg:#f6f7f9; --card:#fff; --fg:#14171c; --mu:#5b6472; --line:#e3e6eb; --soft:#f0f2f5; --hover:#f7f8fa;
   --up:#d62d3a; --dn:#1f6fd6; --ok:#13854a; --warn:#b86e00; --acc:#5b4bdb;
   --t-ok:#e3f4ea; --t-part:#fff3dc; --t-no:#fde7e8; --t-un:#eceef2; --t-acc:#ecebfd;
-  --th:#2b7a78; --t-th:#e3f2f1; --mat:#8a52ad; --t-mat:#f4ebfa;
+  --th:#8a6a1c; --t-th:#f6efdc; --mat:#8a52ad; --t-mat:#f4ebfa;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#0f1115; --card:#171a20; --fg:#e8ebf0; --mu:#98a1ae; --line:#2a2f38; --soft:#1e222a; --hover:#1c2027;
     --up:#ff5d68; --dn:#5aa2ff; --ok:#3fcf86; --warn:#f0a83a; --acc:#9a8cff;
     --t-ok:#123524; --t-part:#3a2c10; --t-no:#3d1a1d; --t-un:#252a33; --t-acc:#26224a;
-    --th:#8ccbc6; --t-th:#18302f; --mat:#cfa9e6; --t-mat:#2e2338;
+    --th:#d8c28c; --t-th:#2f2a1c; --mat:#cfa9e6; --t-mat:#2e2338;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f1115; --card:#171a20; --fg:#e8ebf0; --mu:#98a1ae; --line:#2a2f38; --soft:#1e222a; --hover:#1c2027;
   --up:#ff5d68; --dn:#5aa2ff; --ok:#3fcf86; --warn:#f0a83a; --acc:#9a8cff;
   --t-ok:#123524; --t-part:#3a2c10; --t-no:#3d1a1d; --t-un:#252a33; --t-acc:#26224a;
-  --th:#8ccbc6; --t-th:#18302f; --mat:#cfa9e6; --t-mat:#2e2338;
+  --th:#d8c28c; --t-th:#2f2a1c; --mat:#cfa9e6; --t-mat:#2e2338;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 "Pretendard Variable","Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
@@ -35,7 +35,7 @@ h1{font-size:20px;margin:0;letter-spacing:-.02em}
 .ok{background:var(--t-ok);color:var(--ok)} .part{background:var(--t-part);color:var(--warn)}
 .no{background:var(--t-no);color:var(--up)} .un{background:var(--t-un);color:var(--mu)} .acc{background:var(--t-acc);color:var(--acc)}
 .th{background:var(--t-th);color:var(--th)} .mat{background:var(--t-mat);color:var(--mat)}   /* 테마 알약 · 재료형 — 상승률 빨강과 구분 */
-.pill.tp{background:transparent;padding:2px 8px 2px 0}                                      /* 테마명은 배경 없이 글자색만 */
+.pill.tp{background:transparent;border:1px solid color-mix(in srgb,currentColor 45%,transparent);padding:1px 7px}   /* 테마명은 배경 없이 테두리만 */
 .up{color:var(--up)} .dn{color:var(--dn)} .mu{color:var(--mu)} .warn{color:var(--warn)} .okc{color:var(--ok)}
 button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:6px 12px;cursor:pointer}
 button:hover{background:var(--hover)} button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
