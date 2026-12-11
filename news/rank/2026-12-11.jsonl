@@ -600,6 +600,7 @@
 {"t": "10:19", "m": "경향신문", "h": "30대, 올해 돈 때문에 가장 많이 울었다…“망설이다가 투자 기회 놓쳐”", "u": "https://www.khan.co.kr/article/202612111019001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "10:20", "m": "한국경제", "h": "한국항공대, K-방산 항공우주연구소 출범…초대 소장에 강은호 前 방사청장", "u": "https://www.hankyung.com/article/202612113924i", "f": "hk_eco"}
 {"t": "10:20", "m": "연합뉴스", "h": "미국인 절반, 젠슨황 복귀에 부정적…\"경제보다 안보\"", "u": "https://www.yna.co.kr/view/AKR20261211049700009", "f": "yna_int"}
+{"t": "10:21", "m": "한국경제", "h": "[단독] 서학개미 사로잡았던 '3배의 유혹'…10년 만에 부활", "u": "https://www.hankyung.com/article/202612113889i", "f": "hk_fin"}
 {"t": "10:22", "m": "경향신문", "h": "12월 초 수출 83% 급증 ‘역대 최대’…반도체 비중 절반 육박", "u": "https://www.khan.co.kr/article/202612111022001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "10:23", "m": "매일경제", "h": "반도체 급락을 매수 찬스로 삼는 초고수들 [주식 초고수는 지금]", "u": "https://www.mk.co.kr/news/stock/12231743", "f": "mk_stk"}
 {"t": "10:23", "m": "동아일보", "h": "청라 헤드쿼터 이전 마친 하나금융…함영주 회장 “인천 기업과 성장할 것”", "u": "https://www.donga.com/news/Economy/article/all/20261211/135182542/1", "f": "donga"}
@@ -644,6 +645,7 @@
 {"t": "10:42", "m": "조선비즈", "h": "美 코인株 투자한 국민연금, 주가 급락에 수천억원 평가손실", "u": "https://biz.chosun.com/stock/finance/2026/12/11/2WWTEKXGPFCIDCDLYZDGTYGZ5A/", "f": "cbiz"}
 {"t": "10:42", "m": "뉴시스", "h": "엔비디아 스캔들에 유럽의 딜레마…美 요구도 中 공세도 부담", "u": "https://www.newsis.com/view/NISX20261211_0003904787", "f": "nsis_e"}
 {"t": "10:42", "m": "뉴시스", "h": "온코크로스 \"에이프릴·오믹스AI와 ADC 공동개발\"", "u": "https://www.newsis.com/view/NISX20261211_0003905075", "f": "nsis_b"}
+{"t": "10:42", "m": "한국경제", "h": "코스피 '매도 사이드카' 울렸는데…되레 장중 8% 급등한 달바 [종목+]", "u": "https://www.hankyung.com/article/2026121139216", "f": "hk_fin"}
 {"t": "10:44", "m": "파이낸셜뉴스", "h": "엔키화이트햇, 상장 첫날 228% 급등…공격형 보안 성장성 주목 [종목 NOW]", "u": "https://www.fnnews.com/news/202612110948438794", "f": "fn"}
 {"t": "10:44", "m": "뉴시스", "h": "현대차증권, '행복나눔 베이커리' 봉사활동 실시", "u": "https://www.newsis.com/view/NISX20261211_0003905111", "f": "nsis_b"}
 {"t": "10:44", "m": "뉴시스", "h": "예탁원, 해킹 조사 결과 주주 63명 정보 유출 확인…\"개별 통지\"", "u": "https://www.newsis.com/view/NISX20261211_0003905112", "f": "nsis_b"}
@@ -651,12 +653,14 @@
 {"t": "10:45", "m": "매일경제", "h": "“미쳤다고 해도 상관없다”…다이애나 ‘리벤지 드레스’ 누가 샀나 봤더니", "u": "https://www.mk.co.kr/news/world/12231759", "f": "mk_int"}
 {"t": "10:45", "m": "매일경제", "h": "NH농협카드, 해외 결제액 10% 캐시백…최대 5만원", "u": "https://www.mk.co.kr/news/economy/12231760", "f": "mk_eco"}
 {"t": "10:45", "m": "뉴시스", "h": "'터널 화재 1분 내 진압'…도공, 스마트 원격진압설비 시범 운영", "u": "https://www.newsis.com/view/NISX20261211_0003904972", "f": "nsis_e"}
+{"t": "10:45", "m": "한국경제", "h": "\"이미 알려진 악재\"…반도체 대장주·장비주 쓸어담은 초고수들", "u": "https://www.hankyung.com/article/202612113881i", "f": "hk_fin"}
 {"t": "10:46", "m": "연합뉴스", "h": "예탁결제원 \"해킹으로 주주 63명 정보 유출…이름·주소\"", "u": "https://www.yna.co.kr/view/AKR20261211067600008", "f": "yna_eco"}
 {"t": "10:47", "m": "동아일보", "h": "법정 정년 65세 찬성 70%….일자리 정책은 청년 고용 더 중시", "u": "https://www.donga.com/news/Economy/article/all/20261211/135182675/1", "f": "donga"}
 {"t": "10:47", "m": "뉴시스", "h": "철도망 호재 기대감…병점복합타운 공공분양 최고 92대 1", "u": "https://www.newsis.com/view/NISX20261211_0003905049", "f": "nsis_e"}
 {"t": "10:47", "m": "헤럴드경제", "h": "[인사] 메리츠금융그룹 정기 임원 인사…한정원 부사장 승진", "u": "https://biz.heraldcorp.com/article/10966563", "f": "herald"}
 {"t": "10:48", "m": "연합뉴스", "h": "美 데이터센터 건설 줄줄이 멈춰…텍사스서 공사 중단 선언", "u": "https://www.yna.co.kr/view/AKR20261211066800075", "f": "yna_int"}
 {"t": "10:49", "m": "동아일보", "h": "신입 공고 23% 늘었지만…대기업은 제자리, AI 언급은 두 배", "u": "https://www.donga.com/news/Economy/article/all/20261211/135182260/2", "f": "donga"}
+{"t": "10:49", "m": "한국경제", "h": "메리츠금융그룹, 한정원 부사장 승진…정기 임원 18명 인사", "u": "https://www.hankyung.com/article/2026121140336", "f": "hk_fin"}
 {"t": "10:50", "m": "연합뉴스", "h": "대우건설, AI 데이터센터 모듈러 사업 추진…㈜이온과 업무협약", "u": "https://www.yna.co.kr/view/AKR20261211069000003", "f": "yna_eco"}
 {"t": "10:51", "m": "매일경제", "h": "“삼전닉스 다음이 이 종목?”…거래대금 3위 꿰찬 새내기주", "u": "https://www.mk.co.kr/news/stock/12231763", "f": "mk_stk"}
 {"t": "10:51", "m": "파이낸셜뉴스", "h": "MDS테크 계열사, 'AI·사이버보안' 앞세워 첨단치안 시장 공략", "u": "https://www.fnnews.com/news/202612111048588125", "f": "fn"}
@@ -670,4 +674,25 @@
 {"t": "10:55", "m": "연합뉴스", "h": "천안시 '세외수입 체납관리단', 464명에 4억2천여만원 징수", "u": "https://www.yna.co.kr/view/AKR20261211070000063", "f": "yna_eco"}
 {"t": "10:55", "m": "뉴시스", "h": "수원 우만나구역 1651가구 재개발…한국토지신탁 사업시행자 지정", "u": "https://www.newsis.com/view/NISX20261211_0003905136", "f": "nsis_e"}
 {"t": "10:55", "m": "블록미디어", "h": "캔코어, CNRX 토큰 공개⋯이용자에 5000만개 배정", "u": "https://www.blockmedia.co.kr/archives/1177804?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "10:57", "m": "연합뉴스", "h": "AI멸망론 연대해 구글 연구원 사임…\"자율무기 금지 약속 어겨\"", "u": "https://www.yna.co.kr/view/AKR20261211069700091", "f": "yna_int"}
+{"t": "10:58", "m": "한국경제", "h": "여전히 물려있는 이차전지 투자자들…탈출 전략 짜보니", "u": "https://www.hankyung.com/article/202612102402i", "f": "hk_fin"}
 {"t": "11:00", "m": "블록미디어", "h": "앤스로픽, AI 재앙 위험 높였다…차세대 모델 개발에 ’14일 브레이크’", "u": "https://www.blockmedia.co.kr/archives/1177777?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "11:00", "m": "연합뉴스", "h": "부산은행, '썸 인큐베이터' 11기 데모데이…스타트업 지원", "u": "https://www.yna.co.kr/view/AKR20261211069600051", "f": "yna_eco"}
+{"t": "11:00", "m": "연합뉴스", "h": "\"특산물·폐자원 활용으로 승부\"…중기부, 지역창업가 13명 시상", "u": "https://www.yna.co.kr/view/AKR20261211028000030", "f": "yna_eco"}
+{"t": "11:00", "m": "뉴시스", "h": "산업부·방사청, 민군기술협력 우수 성과 공유…첨단기술 접목", "u": "https://www.newsis.com/view/NISX20261211_0003904802", "f": "nsis_e"}
+{"t": "11:00", "m": "뉴시스", "h": "산업부, 올해 프랜차이즈산업 유공 포상…'BBQ' 대통령표창", "u": "https://www.newsis.com/view/NISX20261211_0003904780", "f": "nsis_e"}
+{"t": "11:01", "m": "동아일보", "h": "교촌 ‘바르고 봉사단’, 노인복지관에 치매 예방 키트 전달…치킨 100마리도 함께", "u": "https://www.donga.com/news/Economy/article/all/20261211/135182815/1", "f": "donga"}
+{"t": "11:01", "m": "뉴시스", "h": "대우건설, '모듈러 AI 데이터센터' 사업 본격화", "u": "https://www.newsis.com/view/NISX20261211_0003905171", "f": "nsis_e"}
+{"t": "11:03", "m": "매일경제", "h": "예탁결제원도 뚫렸다…주주 63명 이름·주소 유출", "u": "https://www.mk.co.kr/news/it/12231779", "f": "mk_stk"}
+{"t": "11:04", "m": "뉴시스", "h": "[올댓차이나] 중국 증시 하락 출발…상하이지수 0.99%↓", "u": "https://www.newsis.com/view/NISX20261211_0003905177", "f": "nsis_e"}
+{"t": "11:05", "m": "코인리더스", "h": "빗썸, 미버스(MEV) 입출금 일시 중지…10일 재개", "u": "https://www.coinreaders.com/277890", "f": "coinr"}
+{"t": "11:06", "m": "뉴시스", "h": "한미반도체, 200억 규모 자사주 취득 신탁계약", "u": "https://www.newsis.com/view/NISX20261211_0003905175", "f": "nsis_b"}
+{"t": "11:06", "m": "코인리더스", "h": "[속보] 빗썸, 퓨저니스트(ACE) 거래유의종목 지정", "u": "https://www.coinreaders.com/277892", "f": "coinr"}
+{"t": "11:06", "m": "코인리더스", "h": "빗썸, 니어프로토콜(NEAR) 입출금 일시 중지…14일 오후 12시부터", "u": "https://www.coinreaders.com/277891", "f": "coinr"}
+{"t": "11:07", "m": "뉴시스", "h": "다시 고개 든 긴축 공포…코스피, 산타랠리 대신 '그린치' 오나", "u": "https://www.newsis.com/view/NISX20261211_0003905151", "f": "nsis_b"}
+{"t": "11:07", "m": "뉴시스", "h": "KB금융, 소비자생활협동조합 AI 전환에 10억 지원", "u": "https://www.newsis.com/view/NISX20261211_0003905169", "f": "nsis_b"}
+{"t": "11:07", "m": "뉴시스", "h": "디아이티, SK하이닉스와 479억 규모 제조장비 공급계약", "u": "https://www.newsis.com/view/NISX20261211_0003905187", "f": "nsis_b"}
+{"t": "11:07", "m": "헤럴드경제", "h": "금융위, 내년 1월 15일까지 금융제도 개선 아이디어 공모", "u": "https://biz.heraldcorp.com/article/10966620", "f": "herald"}
+{"t": "11:09", "m": "헤럴드경제", "h": "“전월 실적 없이 배민포인트 쌓는다”…우리카드, 내년 초 ‘배민 PLCC’ 출시", "u": "https://biz.heraldcorp.com/article/10966630", "f": "herald"}
+{"t": "11:09", "m": "코인리더스", "h": "이더리움 1,500달러 회복 실패…매파 연준에 양자컴퓨터 위협까지, 1,077달러 추락하나", "u": "https://www.coinreaders.com/277893", "f": "coinr"}
+{"t": "11:10", "m": "코인리더스", "h": "바이낸스, 비트코인(BTC) 양자 공격 경고...\"3분의 1이 위험 노출\"", "u": "https://www.coinreaders.com/277894", "f": "coinr"}
