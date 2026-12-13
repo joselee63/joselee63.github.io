@@ -230,8 +230,9 @@ def build(out, base=None):
         if src == "moneythemestock":
             rel = re.search(r"\[관련 종목\](.+)", tx)
             if rel:
-                cs = [n2c.get(x.strip()) for x in re.findall(r"([^|()]+?)\s*\(", rel.group(1))]
-                cs = [c for c in cs if c]
+                nms = [re.sub(r"\(.*?\)", "", x).strip() for x in rel.group(1).split("|")]   # '한국카본 | 태광산업' (코드 없음, 해외는 괄호에 가격)
+                cs = [n2c.get(x) or n2c.get(x.replace(" ", "")) for x in nms]
+                cs = list(dict.fromkeys(c for c in cs if c))
                 head = URL.sub(" ", tx.split("[관련 종목]")[0]).strip().splitlines()
                 if cs and head and len(cs) <= 3:
                     heads.append((t, head[0][:140], cs, W_C, "뉴스"))
