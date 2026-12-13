@@ -20,6 +20,7 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -1604,6 +1605,34 @@ def flow_push(force=False):
         log(f"시장 수급 수집 실패: {e!r}"[:200])
 
 
+_THEME_LOCK = threading.Lock()
+
+
+def theme_push(force=False):
+    """사이트 '테마' 페이지 재료: 텔레그램 테마 분류표 + 최근 3주 기사 제목 → 릴리스 theme-data (tools/radar/theme_db.py)
+    매일 20:25 · 켤 때 오늘 만든 게 없으면. 5분쯤 걸려 따로 프로세스로 돌림(레이더 화면이 느려지지 않게) · 끄려면 RADAR_THEME_DB=0"""
+    if os.environ.get("RADAR_THEME_DB") == "0" and not force:
+        return
+    if not _THEME_LOCK.acquire(blocking=False):
+        return
+    try:
+        import theme_db
+        lb = theme_db.last_built()                    # 'YYYY-MM-DD HH:MM'
+        if not force and lb[:10] >= str(now().date()) and (now().time() < dt.time(20, 25) or lb[11:16] >= "20:25"):
+            return                                    # 오늘 이미 만들었음 (20:25 뒤면 20:25 뒤에 만든 것만 인정)
+        args = [sys.executable, str(HERE / "theme_db.py")] + (["--upload"] if os.environ.get("RADAR_SITE_TRIGGER") != "0" else [])
+        r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800,
+                           env=dict(os.environ, PYTHONIOENCODING="utf-8"), creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        for ln in (r.stdout or "").strip().splitlines()[-2:]:
+            log(ln[:200])
+        if r.returncode != 0:
+            log(f"테마 분류표 만들기 실패: {(r.stderr or '').strip().splitlines()[-1:]}"[:200])
+    except Exception as e:  # noqa: BLE001
+        log(f"테마 분류표 만들기 실패: {e!r}"[:200])
+    finally:
+        _THEME_LOCK.release()
+
+
 _MIN1_TRIED = {}
 _MIN1_LOCK = threading.Lock()
 
@@ -1650,6 +1679,7 @@ def scheduler():
     threading.Thread(target=refresh, args=("start",), daemon=True).start()
     threading.Thread(target=lambda: (time.sleep(90), flow_push()), daemon=True).start()   # 켜자마자 빠진 날 채움 (시작 갱신과 겹치지 않게 90초 뒤)
     threading.Thread(target=lambda: (time.sleep(150), min1_save()), daemon=True).start()  # 1분봉도 빠진 거래일이 있으면 채움
+    threading.Thread(target=lambda: (time.sleep(300), theme_push()), daemon=True).start() # 사이트 '테마' 재료: 오늘 만든 게 없으면 (5분 뒤)
     while True:
         t = now()
         if is_trading(t.date()):
@@ -1694,6 +1724,12 @@ def scheduler():
             if key not in fired:
                 fired.add(key)
                 threading.Thread(target=flow_push, daemon=True).start()
+        # 사이트 '테마' 재료(텔레그램 테마 분류표 + 기사 제목): 매일 20:25 → 21:10 사이트 빌드가 받아 씀 (tools/radar/theme_db.py)
+        if hm == "20:25":
+            key = (str(t.date()), "themedb", hm)
+            if key not in fired:
+                fired.add(key)
+                threading.Thread(target=theme_push, daemon=True).start()
         # KODEX 200·인버스 1분봉 쌓기: 거래일 16:10 · 그 뒤로도 빠진 날이 있으면 15분마다 (tools/radar/min1_etf.py, 로컬 전용)
         if hm == "16:10" or t.minute % 15 == 0:
             key = (str(t.date()), "min1", hm)
@@ -1870,4 +1906,4 @@ if __name__ == "__main__":
     {"serve": serve, "run": lambda: refresh("manual"), "nxt": lambda: refresh_nxt("manual"), "am": lambda: refresh_am("manual"),
      "setup-kiwoom": setup_kiwoom, "setup-naver": setup_naver, "setup-telegram": _setup_tg,
      "check": check, "results": fill_all, "flow": lambda: flow_push(force=True),
-     "min1": lambda: min1_save(force=True)}.get(cmd, serve)()
+     "min1": lambda: min1_save(force=True), "themedb": lambda: theme_push(force=True)}.get(cmd, serve)()

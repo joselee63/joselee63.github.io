@@ -1218,7 +1218,7 @@ def render_page(src, page):
         here = MARKETS[MARKET]["site"]                       # 지금 페이지 위치에서 상대 경로
         there = MARKETS[m]["site"]
         href = ("../" if here else "") + (there + "/" if there else "")
-        kr_only = page in ("market.html", "briefing.html", "macro.html", "reports.html", "ranking.html", "supply.html", "supply-profile.html", "supply-market.html", "temp.html", "track.html") and m != "kr"        # 한국에만 있는 페이지 → 다른 시장은 첫 화면으로
+        kr_only = page in ("market.html", "briefing.html", "macro.html", "reports.html", "ranking.html", "theme.html", "supply.html", "supply-profile.html", "supply-market.html", "temp.html", "track.html") and m != "kr"        # 한국에만 있는 페이지 → 다른 시장은 첫 화면으로
         href = (href or "./") + ("" if page == "index.html" or kr_only else page)
         links.append(f'<a href="{href}"{" class=\"on\" aria-current=\"page\"" if m == MARKET else ""}>'
                      f'{FLAG_SVG[m]}<span>{label}</span></a>')
@@ -1231,12 +1231,28 @@ def render_page(src, page):
     for a, b in MK.get("replace", {}).items():
         out = out.replace(a, b)
     if MARKET != "kr":                                    # 시황판·브리핑·수급 등은 한국 데이터만 있음
-        out = re.sub(r'\s*<a class="tab (mkb|sup|tmp|trk|brf|mac|rpt|rnk)[^"]*"[^>]*>[\s\S]*?</a>', "", out)
+        out = re.sub(r'\s*<a class="tab (mkb|sup|tmp|trk|brf|mac|rpt|rnk|tma)[^"]*"[^>]*>[\s\S]*?</a>', "", out)
     else:                                                 # 한국: 사이트 제목을 누르면 시황판(홈)으로
         out = out.replace('<h1><a href="./"', '<h1><a href="market.html"', 1)
         if page == "index.html":                          # 한국 첫 화면 = 시황판 (섹터 차트는 ./#sector 같은 메뉴 링크로 그대로 열림)
             out = out.replace("<head>", '<head>\n<script>if(!location.hash&&!location.search)location.replace("market.html")</script>', 1)
     return out
+
+
+def write_theme_data():
+    """'테마' 페이지 데이터 site/data/theme.json — 재료는 릴리스 theme-data(워크플로가 THEME_DIR 에 받아 둠) + KRX 일별 목록 (tools/theme_page.py)
+    재료가 없거나 실패하면 만들지 않음 → 워크플로가 이전 배포의 theme.json 을 유지"""
+    src = os.environ.get("THEME_DIR", os.path.join(ROOT, "thnew"))
+    tmap = os.path.join(src, "theme_map.json")
+    if not os.path.exists(tmap):
+        print(f"      테마 페이지: 분류 데이터 없음 ({tmap}) → 이전 것 유지")
+        return
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import theme_page
+        theme_page.build(tmap, os.path.join(src, "theme_news.json"), os.path.join(SITE_DIR, "data", "theme.json"))
+    except Exception as e:                                # 테마 페이지 실패가 사이트 빌드를 막지 않게
+        print(f"      테마 페이지 데이터 생성 실패: {e}")
 
 
 def _gh_output(**kv):
@@ -1422,7 +1438,7 @@ def main():
     print("[3/3] 페이지 생성")
     with open(os.path.join(SITE_DIR, "data", "summary.js"), "w", encoding="utf-8") as f:
         f.write("window.__krsc_summary && window.__krsc_summary(" + js + ");\n")
-    for page in ("index.html", "game.html", "similar.html", "screener.html", "quant.html") + (("market.html", "supply.html", "supply-profile.html", "supply-market.html", "temp.html", "track.html", "briefing.html", "macro.html", "reports.html", "ranking.html") if MARKET == "kr" else ()):
+    for page in ("index.html", "game.html", "similar.html", "screener.html", "quant.html") + (("market.html", "supply.html", "supply-profile.html", "supply-market.html", "temp.html", "track.html", "briefing.html", "macro.html", "reports.html", "ranking.html", "theme.html") if MARKET == "kr" else ()):
         with open(os.path.join(WEB_DIR, page), encoding="utf-8") as f:
             src = f.read()
         with open(os.path.join(SITE_DIR, page), "w", encoding="utf-8") as f:
@@ -1445,6 +1461,7 @@ def main():
             write_temp_data(data, meta["build_id"])
         except Exception as e:                            # 체온계 실패가 사이트 빌드를 막지 않게
             print(f"      시장 체온계 생성 실패: {e}")
+        write_theme_data()
 
     size_mb = sum(os.path.getsize(os.path.join(dp, f)) for dp, _, fs in os.walk(SITE_DIR) for f in fs) / 1e6
     print(f"      {os.path.relpath(SITE_DIR, ROOT)}/ {size_mb:.1f}MB · 업데이트 {meta['updated_at']} · 기준일 {meta['ref_date']} "
