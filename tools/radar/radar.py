@@ -1725,8 +1725,8 @@ def scheduler():
                 fired.add(key)
                 threading.Thread(target=flow_push, daemon=True).start()
         # 사이트 '테마' 재료(텔레그램 테마 분류표 + 기사 제목): 매일 20:25 → 21:10 사이트 빌드가 받아 씀 (tools/radar/theme_db.py)
-        if hm == "20:25":
-            key = (str(t.date()), "themedb", hm)
+        if "20:25" <= hm <= "20:45":                     # 그 1분에 PC 가 바빴거나 잠깐 잠들었어도 20분 안에는 한 번
+            key = (str(t.date()), "themedb")
             if key not in fired:
                 fired.add(key)
                 threading.Thread(target=theme_push, daemon=True).start()
