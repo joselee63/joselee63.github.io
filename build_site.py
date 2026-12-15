@@ -1241,6 +1241,7 @@ def render_page(src, page):
 
 def write_theme_data():
     """'테마' 페이지 데이터 site/data/theme.json — 재료는 릴리스 theme-data(워크플로가 THEME_DIR 에 받아 둠) + KRX 일별 목록 (tools/theme_page.py)
+    거래일 10·12·16시엔 theme.yml 이 이 파일만 따로 다시 만듦 (내 PC 레이더가 장중 시세를 올린 뒤 시작)
     재료가 없거나 실패하면 만들지 않음 → 워크플로가 이전 배포의 theme.json 을 유지"""
     src = os.environ.get("THEME_DIR", os.path.join(ROOT, "thnew"))
     tmap = os.path.join(src, "theme_map.json")
@@ -1250,7 +1251,8 @@ def write_theme_data():
     try:
         sys.path.insert(0, os.path.join(ROOT, "tools"))
         import theme_page
-        theme_page.build(tmap, os.path.join(src, "theme_news.json"), os.path.join(SITE_DIR, "data", "theme.json"))
+        theme_page.build(tmap, os.path.join(src, "theme_news.json"), os.path.join(SITE_DIR, "data", "theme.json"),
+                         os.path.join(src, "theme_px.json"))           # 레이더 시세 (없으면 FinanceData 목록만)
     except Exception as e:                                # 테마 페이지 실패가 사이트 빌드를 막지 않게
         print(f"      테마 페이지 데이터 생성 실패: {e}")
 

@@ -15,7 +15,9 @@
   tme_full/<채널>.jsonl        공개 두 채널 글 보관 (레이더 tme/ 는 60일만 남기므로 여기에 계속 덧붙임)
   theme_map.json               공개용 — 테마별 구성 종목 (강·중, 종목마다 점수 상위 5개 테마까지, 사람 이름 테마 등 제외)
   theme_news.json              공개용 — 최근 3주 기사 제목·링크·시각과 그 제목이 말하는 종목·테마 (링크 있는 기사 제목만)
-python tools/radar/theme_db.py [--upload]          # 만들기 (+ 릴리스 theme-data 에 올리기)
+  theme_px.json                공개용 — 최근 12거래일 테마 종목 [정규장 등락률, 거래대금] (레이더 snap/날짜/krx_close.json · theme_px.json)
+  ../snap/<오늘>/theme_px.json --live 때 키움에서 받은 오늘 전 종목 시세 (장중이면 그 시각, 15:37 뒤면 장 마감 확정)
+python tools/radar/theme_db.py [--live] [--upload]   # 만들기 (+ 오늘 시세 받기) (+ 릴리스 theme-data 에 올리기)
 """
 import csv
 import datetime as dt
@@ -491,14 +493,96 @@ def _write_local(pairs, by, ev, msgs, n2c, c2n, mk, agg, meta):
          sorted(pairs, key=lambda p: (p[1], p[14])))
 
 
+def _load(p):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def live_snapshot(log=print):
+    """오늘 KRX 전 종목 [등락률 %, 거래대금 억] → snap/오늘/theme_px.json (레이더가 거래일 10·12·16시 · 20:25 에 --live 로 부름)
+    키움 거래대금 상위(ka10032)를 끝까지 넘기면 전 종목이 나옴 (KRX 만, 넥스트레이드 제외)
+    등락률은 레이더의 정규장 종가 파일(krx_close.json, 15:37 저장)이 있으면 그 값 → 장 마감 확정(final). 없으면 장중 현재가 기준
+    확정 스냅숏이 이미 있으면 다시 받지 않음 (16시 뒤 키움 KRX 값에는 애프터마켓 체결이 섞임)"""
+    t = kst_now()
+    if t.time() < dt.time(9, 0):
+        return None
+    d = OUT / "snap" / t.strftime("%Y%m%d")
+    f = d / "theme_px.json"
+    old = _load(f)
+    if old and old.get("final"):
+        return old
+    import kiwoom as KW
+    kw = KW.Kiwoom()
+    body = {"mrkt_tp": "000", "mang_stk_incls": "1", "stex_tp": "1"}
+    px, cont = {}, None
+    for _ in range(80):                                 # 한 쪽 100종목 안팎 · 전 종목(ETF 포함 약 4,300) 44쪽 · 약 16초
+        r, cont = kw.call("ka10032", "/api/dostk/rkinfo", body, cont)
+        rows = r.get("trde_prica_upper") or []
+        for x in rows:
+            c = str(x.get("stk_cd", "")).split("_")[0].strip()
+            rt, amt = KW.num(x.get("flu_rt")), KW.num(x.get("trde_prica"), True)     # 거래대금 단위 백만 원
+            if c and rt is not None and amt is not None and c not in px:
+                px[c] = [round(rt, 2), round(amt / 100, 1)]
+        if not rows or not cont:
+            break
+    if len(px) < 1000:
+        raise RuntimeError(f"키움 거래대금 상위가 {len(px)}종목뿐")
+    kc = _load(d / "krx_close.json") or {}
+    if kc:                                              # 정규장 종가 기준 등락률로 바꾸고 주식만 남김(ETF·ETN 빼기)
+        px = {c: [round(kc[c]["rt"], 2) if kc[c].get("rt") is not None else v[0], v[1]] for c, v in px.items() if c in kc}
+    snap = {"day": t.strftime("%Y-%m-%d"), "at": t.strftime("%Y-%m-%d %H:%M"), "final": bool(kc), "px": px}
+    d.mkdir(parents=True, exist_ok=True)
+    _write_json(f, snap)
+    log(f"테마 시세: {snap['at']} {'장 마감' if kc else '장중'} {len(px):,}종목 저장")
+    return snap
+
+
+PX_DAYS = 12                   # 사이트로 올리는 레이더 시세: 최근 12거래일 (사이트는 10거래일 보여 줌)
+
+
+def write_px(log=print):
+    """공개용 theme_px.json — 최근 거래일별 [정규장 등락률, 거래대금 억(스냅숏이 있는 날만, 없으면 null)] (테마 종목만)
+    사이트(tools/theme_page.py)가 FinanceData KRX 목록 대신 이 값을 먼저 씀 — FinanceData 는 하루 중 아무 때나 갱신돼
+    그날 마지막 파일이 장중(15:0x)이나 애프터마켓(18:3x) 값인 날이 있음 (2026-12-07~09)"""
+    tmap = _load(DATA / "theme_map.json") or {}
+    codes = {c.lstrip("~") for v in (tmap.get("themes") or {}).values() for c in v["c"]}
+    days, n = {}, 0
+    for d in sorted((OUT / "snap").glob("20[0-9][0-9][0-9][0-9][0-9][0-9]"), reverse=True):
+        kc, sp = _load(d / "krx_close.json") or {}, _load(d / "theme_px.json") or {}
+        if len(kc) < 300 and not sp.get("px"):
+            continue
+        px = {}
+        for c in codes:
+            s, k = (sp.get("px") or {}).get(c), kc.get(c)
+            rt = k["rt"] if k and k.get("rt") is not None else (s[0] if s else None)
+            if rt is not None:
+                px[c] = [round(rt, 2), s[1] if s else None]
+        if px:
+            day = f"{d.name[:4]}-{d.name[4:6]}-{d.name[6:]}"
+            days[day] = {"at": sp.get("at"), "final": bool(kc) or bool(sp.get("final")), "px": px}
+            n += 1
+        if n >= PX_DAYS:
+            break
+    if not days:
+        return None
+    obj = {"asof": max((v["at"] or "") for v in days.values()) or None, "days": days}
+    _write_json(DATA / "theme_px.json", obj)
+    last = max(days)
+    log(f"테마 시세: {len(days)}거래일({min(days)}~{last}) · 마지막 {days[last]['at'] or '종가만'}{'' if days[last]['final'] else ' 장중'}")
+    return obj
+
+
 def upload(log=print):
-    """릴리스 theme-data 에 theme_map.json · theme_news.json 올림 (사이트 daily.yml 이 받아 씀)"""
+    """릴리스 theme-data 에 theme_map.json · theme_news.json · theme_px.json 올림 (사이트 daily.yml · theme.yml 이 받아 씀)"""
     sys.path.insert(0, str(ROOT / "tools" / "market"))
     import flow_kiwoom as FK
     if FK.gh("release", "view", RELEASE, check=False).returncode != 0:
         FK.gh("release", "create", RELEASE, "--prerelease", "--title", "테마 분류 데이터",
               "--notes", "사이트 '테마' 페이지용 — 테마별 구성 종목과 최근 3주 기사 제목·링크. 내 PC 의 tools/radar/theme_db.py 가 매일 올림")
-    FK.gh("release", "upload", RELEASE, str(DATA / "theme_map.json"), str(DATA / "theme_news.json"), "--clobber")
+    files = [str(DATA / n) for n in ("theme_map.json", "theme_news.json", "theme_px.json") if (DATA / n).exists()]
+    FK.gh("release", "upload", RELEASE, *files, "--clobber")
     log("테마 분류표: 릴리스 theme-data 에 올림")
 
 
@@ -512,5 +596,11 @@ def last_built():
 
 if __name__ == "__main__":
     build()
+    if "--live" in sys.argv:                    # 분류표(약 5분) 뒤에 받음 → 16:00 장후 급등 조회와 키움 조회가 겹치지 않음
+        try:
+            live_snapshot()
+        except Exception as e:  # noqa: BLE001
+            print(f"테마 시세 받기 실패: {e!r}"[:200])
+    write_px()
     if "--upload" in sys.argv:
         upload()

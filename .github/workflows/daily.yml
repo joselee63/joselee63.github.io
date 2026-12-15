@@ -55,7 +55,7 @@ jobs:
           gh release download closebet-data -p turtle.bin -D cbnew || echo "터틀 데이터(turtle.bin) 없음"
           gh release download reports-data -p data.json -p ai.json -D rpnew || echo "리포트 요약 데이터 없음 (내 PC 의 tools/report_digest 가 하루 두 번 올림)"
           gh release download flow-data -p market.json -D fwnew || echo "시장 수급 데이터 없음 (내 PC 의 tools/market/flow_kiwoom.py 가 거래일 20:12 에 올림)"
-          gh release download theme-data -p theme_map.json -p theme_news.json -D thnew || echo "테마 분류 데이터 없음 (내 PC 의 tools/radar/theme_db.py 가 매일 올림)"
+          gh release download theme-data -p theme_map.json -p theme_news.json -p theme_px.json -D thnew || echo "테마 분류 데이터 없음 (내 PC 의 tools/radar/theme_db.py 가 매일 올림)"
 
       - name: 배포된 기준일 읽기
         id: prev

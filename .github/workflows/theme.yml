@@ -1,0 +1,59 @@
+name: theme
+# 사이트 '테마' 페이지(data/theme.json)만 바로 반영 — 전체 빌드(daily.yml)를 기다리지 않음
+#   내 PC 종베 레이더가 거래일 10:00 · 12:00 · 16:00 에 테마 분류표 · 기사 제목 · 키움 시세(theme_px.json)를
+#   릴리스 theme-data 에 올린 뒤 이 워크플로를 시작 (tools/radar/radar.py theme_push → tools/radar/theme_db.py --live --upload)
+#   10 · 12시는 그 시각까지의 장중 시세, 16시부터는 정규장 종가 기준 · 밤 21:10 전체 빌드도 theme.json 을 다시 만듦
+#   PC 가 꺼져 있으면 새 시세가 없으므로 GitHub 예약 실행은 두지 않음
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: theme-publish
+  cancel-in-progress: false
+
+jobs:
+  theme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: src
+          sparse-checkout: tools/theme_page.py
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 패키지 · 릴리스 theme-data 받기
+        run: |
+          pip install -q pandas requests
+          gh release download theme-data -p theme_map.json -p theme_news.json -p theme_px.json -D thnew -R "$GITHUB_REPOSITORY"
+          ls -l thnew
+
+      - name: theme.json 만들기
+        run: python src/tools/theme_page.py thnew/theme_map.json thnew/theme_news.json theme.json thnew/theme_px.json
+
+      - name: gh-pages 에 data/theme.json 반영
+        run: |
+          for i in 1 2 3; do
+            rm -rf pages
+            git clone -q --depth 1 -b gh-pages "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pages
+            mkdir -p pages/data
+            cp theme.json pages/data/theme.json
+            cd pages
+            git add data/theme.json
+            if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -q -m "theme $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            if git push -q origin gh-pages; then echo "테마 페이지 반영 완료"; exit 0; fi
+            cd ..
+            echo "push 실패(다른 반영과 겹침?) — ${i}번째 재시도"; sleep 15
+          done
+          exit 1

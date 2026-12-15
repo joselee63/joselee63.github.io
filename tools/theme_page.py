@@ -3,8 +3,11 @@
 재료
   theme_map.json · theme_news.json   릴리스 theme-data — 내 PC 의 tools/radar/theme_db.py 가 매일 올림
                                      (텔레그램 글로 만든 테마별 구성 종목 · 최근 3주 기사 제목과 링크)
-  KRX 일별 전 종목 시세               FinanceData KRX 목록 캐시 (build_site 의 KRX 상장 목록과 같은 곳)
-                                     → 정규장 종가 기준 등락률(ChagesRatio) · KRX 거래대금(Amount)
+  theme_px.json                      릴리스 theme-data — 내 PC 레이더가 저장한 최근 12거래일 [정규장 등락률, 거래대금]
+                                     + 거래일 10·12·16시 키움 장중 시세 (theme_db.py --live) → 아래 FinanceData 보다 먼저 씀
+  KRX 일별 전 종목 시세               FinanceData KRX 목록 캐시 (build_site 의 KRX 상장 목록과 같은 곳) — 그 밖의 날 · 종목, 20거래일 평균
+                                     → 등락률(ChagesRatio) · KRX 거래대금(Amount)
+                                     ※ 하루 중 아무 때나 갱신돼 그날 마지막 파일이 장중(15:0x)·애프터마켓(18:3x) 값인 날이 있음 (2026-12-07~09)
 계산 (화면이 다시 계산하지 않는 것만 여기서)
   종목별 날짜별 [등락률 %, 거래대금 억, 직전 20거래일 평균 거래대금 억]
   테마·섹터별 그날 '이유' 후보 — 그날 기사 제목 중
@@ -13,7 +16,7 @@
     · 이 테마 종목이 그 방향으로 3% 넘게 움직였고 그 종목을 다룬 제목       +1 + 움직임/10
     · 제목이 반대 방향(하락 ↔ 상승)을 말하면 뺌. 직접 말한 제목도 종목 3% 움직임도 없으면 '이유 없음'
   오른 쪽 이유(up)·내린 쪽 이유(dn) 를 따로 최대 2개씩
-python tools/theme_page.py theme_map.json theme_news.json out.json      # 따로 돌려 보기
+python tools/theme_page.py theme_map.json theme_news.json out.json [theme_px.json]     # 따로 돌려 보기 (theme.yml 이 이렇게 부름)
 """
 import datetime as dt
 import io
@@ -71,6 +74,50 @@ def listings(need=NDAYS + HIST, back=70, log=print):
     return out
 
 
+def _radar(px_path, log=print):
+    """레이더 시세 theme_px.json → {날짜: {"at", "final", "px": {코드: [등락률, 거래대금 억 | None]}}}"""
+    if not px_path:
+        return {}
+    try:
+        return json.load(open(px_path, encoding="utf-8")).get("days") or {}
+    except Exception:  # noqa: BLE001
+        log("      테마: 레이더 시세(theme_px.json) 없음 → FinanceData 목록만 씀")
+        return {}
+
+
+def merge(L, RD, need=NDAYS + HIST, log=print):
+    """FinanceData 일별 목록 L 에 레이더 시세를 덮어씀
+    · 같은 날: 등락률 = 레이더(KRX 정규장 종가 기준), 거래대금 = 레이더 스냅숏이 있으면 그 값
+    · FinanceData 에 없는 날(오늘 장중 등): 레이더 스냅숏에 거래대금이 1,000종목 이상 있으면 새 날로 넣음 (이름·시장은 가장 최근 목록)"""
+    if not L or not RD:
+        return L
+    have = dict(L)
+    tmpl = L[-1][1]
+    fixed, added = 0, []
+    for d in sorted(RD):
+        px = RD[d].get("px") or {}
+        rt = pd.Series({c: v[0] for c, v in px.items() if v[0] is not None}, dtype=float)
+        am = pd.Series({c: v[1] * 1e8 for c, v in px.items() if v[1] is not None}, dtype=float)
+        if d in have:
+            df = have[d]
+            i = rt.index.intersection(df.index)
+            fixed += int((df.loc[i, "ChagesRatio"] - rt[i]).abs().gt(0.005).sum())
+            df.loc[i, "ChagesRatio"] = rt[i]
+            i = am.index.intersection(df.index)
+            df.loc[i, "Amount"] = am[i]
+            df.loc[i, "Volume"] = (am[i] > 0).astype(float)      # 거래량은 '거래 있었나'만 씀 (FinanceData 장중 파일엔 0 일 수 있음)
+        elif (am > 0).sum() >= 1000 and d > L[0][0]:
+            df = tmpl[["Name", "Market"]].copy()
+            df["ChagesRatio"] = rt.reindex(df.index)
+            df["Amount"] = am.reindex(df.index)
+            df["Volume"] = (df["Amount"] > 0).astype(float)
+            have[d] = df
+            added.append(d)
+    out = sorted(have.items())[-need:]
+    log(f"      테마: 레이더 시세 {len(RD)}일 반영 (등락률 바로잡은 종목·날 {fixed:,}" + (f" · 새로 넣은 날 {', '.join(added)}" if added else "") + ")")
+    return out
+
+
 def _entries(themes):
     """테마와 섹터(같은 묶음 테마들의 종목 합집합) → {('t'|'g', 이름): (종목 set, 그 안 테마 이름 set)}"""
     ent, grp = {}, {}
@@ -113,7 +160,7 @@ def _why(news, members, rets, names, groups, g_of, s):
     return out[:NWHY]
 
 
-def build(map_path, news_path, out_path, log=print):
+def build(map_path, news_path, out_path, px_path=None, log=print):
     tmap = json.load(open(map_path, encoding="utf-8"))
     try:
         tnews = json.load(open(news_path, encoding="utf-8"))
@@ -121,7 +168,8 @@ def build(map_path, news_path, out_path, log=print):
         tnews = {"days": {}}
         log("      테마: 기사 제목(theme_news.json) 없음 → 이유 없이 만듦")
     themes = tmap["themes"]
-    L = listings(log=log)
+    RD = _radar(px_path, log)
+    L = merge(listings(log=log), RD, log=log)
     if len(L) < NDAYS + 1:
         raise RuntimeError(f"KRX 일별 목록이 {len(L)}일뿐")
     codes = sorted({c.lstrip("~") for v in themes.values() for c in v["c"]})
@@ -170,7 +218,10 @@ def build(map_path, news_path, out_path, log=print):
                 W[u][k] = pair
         why[key] = W
         news_out[key] = [[nw[i]["t"], nw[i]["h"], nw[i]["u"], nw[i]["k"], nw[i]["s"]] for i in sorted(used, key=used.get)]
-    res = {"asof": show[-1].replace("-", ""), "built": f"{dt.datetime.now(KST):%Y-%m-%d %H:%M}",
+    lr = RD.get(show[-1]) or {}
+    live = {"day": show[-1].replace("-", ""), "at": lr["at"]} if lr.get("at") and not lr.get("final") else None    # 마지막 날이 장중 시세
+    res = {"asof": show[-1].replace("-", ""), "built": f"{dt.datetime.now(KST):%Y-%m-%d %H:%M}", "live": live,
+           "px_at": lr.get("at"),
            "map_asof": tmap.get("asof"), "news_asof": tnews.get("asof"), "n_messages": tmap.get("n_messages"),
            "dates": [d.replace("-", "") for d in show], "stocks": stocks, "themes": themes, "px": px, "news": news_out, "why": why}
     js = json.dumps(res, ensure_ascii=False, separators=(",", ":"))
@@ -182,4 +233,4 @@ def build(map_path, news_path, out_path, log=print):
 
 
 if __name__ == "__main__":
-    build(*sys.argv[1:4])
+    build(*sys.argv[1:5])

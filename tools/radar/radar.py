@@ -62,6 +62,7 @@ SITE_REPO = "joselee63/joselee63.github.io"
 NEWS_LIVE = ("08:00", "20:00")   # 거래일 이 시간엔 사이트 시황판 뉴스를 10분마다 갱신 (아래 scheduler · tools/market/news_tg.py)
 SITE_JOBS = [("18:42", "closebet.yml"), ("20:10", "investor-data.yml"), ("20:50", "alpha-data.yml"),
              ("21:10", "daily.yml"), ("21:20", "alpha-reports.yml")]
+THEME_LIVE = ("10:00", "12:00", "16:00")   # 거래일 이 시각엔 사이트 '테마' 페이지를 장중 시세로 갱신 (theme_push → theme.yml), 밤엔 20:25 + 21:10 전체 빌드
 LOG = []
 STATE = {"running": False, "last": None, "next": None}
 _lock = threading.Lock()
@@ -1608,25 +1609,31 @@ def flow_push(force=False):
 _THEME_LOCK = threading.Lock()
 
 
-def theme_push(force=False):
-    """사이트 '테마' 페이지 재료: 텔레그램 테마 분류표 + 최근 3주 기사 제목 → 릴리스 theme-data (tools/radar/theme_db.py)
-    매일 20:25 · 켤 때 오늘 만든 게 없으면. 5분쯤 걸려 따로 프로세스로 돌림(레이더 화면이 느려지지 않게) · 끄려면 RADAR_THEME_DB=0"""
+def theme_push(force=False, dispatch=False):
+    """사이트 '테마' 페이지 재료: 텔레그램 테마 분류표 + 최근 3주 기사 제목 + 시세 → 릴리스 theme-data (tools/radar/theme_db.py)
+    매일 20:25 · 켤 때 오늘 만든 게 없으면 · 거래일 THEME_LIVE(10·12·16시)엔 장중 시세를 받고 theme.yml 로 사이트에 바로 반영(dispatch)
+    거래일 09시 뒤면 키움 오늘 시세도 받음(--live, 16시 뒤 확정본이 있으면 다시 안 받음)
+    5분쯤 걸려 따로 프로세스로 돌림(레이더 화면이 느려지지 않게) · 끄려면 RADAR_THEME_DB=0"""
     if os.environ.get("RADAR_THEME_DB") == "0" and not force:
         return
-    if not _THEME_LOCK.acquire(blocking=False):
+    if not _THEME_LOCK.acquire(blocking=force, timeout=1200 if force else -1):   # 정시 갱신은 앞 작업이 끝나길 20분까지 기다림
         return
     try:
         import theme_db
         lb = theme_db.last_built()                    # 'YYYY-MM-DD HH:MM'
         if not force and lb[:10] >= str(now().date()) and (now().time() < dt.time(20, 25) or lb[11:16] >= "20:25"):
             return                                    # 오늘 이미 만들었음 (20:25 뒤면 20:25 뒤에 만든 것만 인정)
-        args = [sys.executable, str(HERE / "theme_db.py")] + (["--upload"] if os.environ.get("RADAR_SITE_TRIGGER") != "0" else [])
+        up = os.environ.get("RADAR_SITE_TRIGGER") != "0"
+        live = is_trading(now().date()) and now().time() >= dt.time(9, 0) and bool(KW.credentials())
+        args = [sys.executable, str(HERE / "theme_db.py")] + (["--live"] if live else []) + (["--upload"] if up else [])
         r = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800,
                            env=dict(os.environ, PYTHONIOENCODING="utf-8"), creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        for ln in (r.stdout or "").strip().splitlines()[-2:]:
+        for ln in (r.stdout or "").strip().splitlines()[-4:]:
             log(ln[:200])
         if r.returncode != 0:
             log(f"테마 분류표 만들기 실패: {(r.stderr or '').strip().splitlines()[-1:]}"[:200])
+        elif dispatch and up:
+            site_dispatch("theme.yml")
     except Exception as e:  # noqa: BLE001
         log(f"테마 분류표 만들기 실패: {e!r}"[:200])
     finally:
@@ -1730,6 +1737,12 @@ def scheduler():
             if key not in fired:
                 fired.add(key)
                 threading.Thread(target=theme_push, daemon=True).start()
+        # 사이트 '테마' 장중 갱신: 거래일 10:00 · 12:00 · 16:00 (분류표 5분 → 키움 시세 → 릴리스 → theme.yml, 사이트엔 7분쯤 뒤)
+        for x in THEME_LIVE:
+            key = (str(t.date()), "themelive", x)
+            if is_trading(t.date()) and x <= hm <= _plus(x, 20) and key not in fired and os.environ.get("RADAR_THEME_DB") != "0":
+                fired.add(key)
+                threading.Thread(target=theme_push, kwargs={"force": True, "dispatch": True}, daemon=True).start()
         # KODEX 200·인버스 1분봉 쌓기: 거래일 16:10 · 그 뒤로도 빠진 날이 있으면 15분마다 (tools/radar/min1_etf.py, 로컬 전용)
         if hm == "16:10" or t.minute % 15 == 0:
             key = (str(t.date()), "min1", hm)
@@ -1906,4 +1919,4 @@ if __name__ == "__main__":
     {"serve": serve, "run": lambda: refresh("manual"), "nxt": lambda: refresh_nxt("manual"), "am": lambda: refresh_am("manual"),
      "setup-kiwoom": setup_kiwoom, "setup-naver": setup_naver, "setup-telegram": _setup_tg,
      "check": check, "results": fill_all, "flow": lambda: flow_push(force=True),
-     "min1": lambda: min1_save(force=True), "themedb": lambda: theme_push(force=True)}.get(cmd, serve)()
+     "min1": lambda: min1_save(force=True), "themedb": lambda: theme_push(force=True, dispatch=True)}.get(cmd, serve)()
