@@ -525,6 +525,7 @@
 {"t": "09:17", "m": "이데일리", "h": "노타, K에이전트 수주 기대감에 10%대 상승[특징주]", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=02138566645678848", "f": "edaily"}
 {"t": "09:18", "m": "매일경제", "h": "[MK시그널] 인텔리안테크, 저궤도 위성 안테나 수주 확대 및 실적 턴어라운드 기대감 등에 MK시그널 추천 후 주가 상승률 22.12% 기록", "u": "https://www.mk.co.kr/news/stock/12234335", "f": "mk_stk"}
 {"t": "09:18", "m": "파이낸셜뉴스", "h": "수능 끝난 고3에 '첫 월급·학자금 대출' 수업…학생·교사들은 \"대만족\"", "u": "https://www.fnnews.com/news/202612150915361693", "f": "fn"}
+{"t": "09:19", "m": "한국경제", "h": "[개장시황] AI 투자 불안에 삼성전자·SK하이닉스 약세…코스피 5100선 내줘", "u": "https://www.hankyung.com/article/202612150128i", "f": "hk_fin"}
 {"t": "09:20", "m": "조선비즈", "h": "[특징주] 유수홀딩스, 스틱인베스트먼트 인수 소식에 2연속 ‘上’", "u": "https://biz.chosun.com/stock/stock_general/2026/12/15/JUK4JKBY4NBWHGBAJBBT2N3QPQ/", "f": "cbiz"}
 {"t": "09:20", "m": "이데일리", "h": "신용 만기는 다가오는데 매수 기회가 보인다면", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=33875846645678848", "f": "edaily"}
 {"t": "09:20", "m": "전자신문", "h": "한준호 “국민 생명·안전 지키며 더 겸허하게 최선 다할 것”", "u": "https://www.etnews.com/20261215000055", "f": "etnews"}
@@ -570,6 +571,7 @@
 {"t": "09:40", "m": "연합뉴스", "h": "[바이오스냅] 식약처, 희귀질환치료제 개발 간담회", "u": "https://www.yna.co.kr/view/AKR20261215040300017", "f": "yna_eco"}
 {"t": "09:40", "m": "연합뉴스", "h": "[건강포커스] 헤비메탈밴드 사망률 높은 멤버는…\"드러머 아니고 보컬리스트\"", "u": "https://www.yna.co.kr/view/AKR20261214061100009", "f": "yna_int"}
 {"t": "09:40", "m": "조선비즈", "h": "[특징주] 오리엔트정공, 주식병합 거래재개 이틀째 20%대 강세", "u": "https://biz.chosun.com/stock/stock_general/2026/12/15/TEGK5EO4KFDLRE6MNHNM3ZDZRY/", "f": "cbiz"}
+{"t": "09:40", "m": "코인리더스", "h": "美 암호화폐협회 “거래소, 고객 동의 없는 암호화폐 대여 금지해야”", "u": "https://www.coinreaders.com/278717", "f": "coinr"}
 {"t": "09:42", "m": "뉴시스", "h": "월가 \"내년 美 증시 20% 오른다\"…AI 투자 둔화·고금리 우려에도 낙관", "u": "https://www.newsis.com/view/NISX20261215_0003908935", "f": "nsis_e"}
 {"t": "09:43", "m": "연합뉴스", "h": "\"美 장단기금리 역전 눈앞…역사상 가장 유명한 침체시그널 가동 직전\"", "u": "https://www.yna.co.kr/view/AKR20261215048800008", "f": "yna_eco"}
 {"t": "09:44", "m": "연합뉴스", "h": "속초시, 2027년 모범음식점 95곳 선정…관광객 먹거리 안전 강화", "u": "https://www.yna.co.kr/view/AKR20261215052700062", "f": "yna_eco"}
@@ -580,4 +582,33 @@
 {"t": "09:45", "m": "이데일리", "h": "한솔홈데코 등 건자재 업계, 건설경기 회복 대비 중", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=02276326645678848", "f": "edaily"}
 {"t": "09:46", "m": "조선비즈", "h": "[특징주] 롯데쇼핑, 4분기 실적 부진 전망에…9%대 급락", "u": "https://biz.chosun.com/stock/stock_general/2026/12/15/YWJ4OGSSUFF4HHSALGPBXAGHNY/", "f": "cbiz"}
 {"t": "09:46", "m": "조선비즈", "h": "[특징주] 삼천당제약, 경구용 의약품 기술 유럽 특허 확보 추진에 강세", "u": "https://biz.chosun.com/stock/stock_general/2026/12/15/MWY64QIGENG6LLZMTBICWVFDVA/", "f": "cbiz"}
+{"t": "09:47", "m": "연합뉴스", "h": "[인사] 다우키움그룹", "u": "https://www.yna.co.kr/view/AKR20261215054200008", "f": "yna_mkt"}
 {"t": "09:48", "m": "뉴시스", "h": "\"학술 지견 공유\"…메디톡스, 비만미용학회 참가", "u": "https://www.newsis.com/view/NISX20261215_0003909089", "f": "nsis_b"}
+{"t": "09:48", "m": "조선비즈", "h": "[특징주] 네오사피엔스, ‘타입캐스트’ 챗GPT 플러그인 출시 소식에 ‘上’", "u": "https://biz.chosun.com/stock/stock_general/2026/12/15/LBFOOL2S6ZHQ3LJEEQ2H2P7W7Y/", "f": "cbiz"}
+{"t": "09:49", "m": "연합뉴스", "h": "[경제스냅] 블록체인 기업 DSRV, 일본 DEP 프로토콜 검증자 합류", "u": "https://www.yna.co.kr/view/AKR20261215054500002", "f": "yna_eco"}
+{"t": "09:49", "m": "연합뉴스", "h": "한화운용 'PLUS 200커버드콜액티브', 12월 분배금 주당 52원", "u": "https://www.yna.co.kr/view/AKR20261215053100008", "f": "yna_eco"}
+{"t": "09:49", "m": "코인리더스", "h": "갤럭시 “BTC 34% 급락에도 주요 디파이 부실채권 $0.29 그쳐”", "u": "https://www.coinreaders.com/278718", "f": "coinr"}
+{"t": "09:50", "m": "뉴시스", "h": "대신증권, 내년 증시 전망·투자전략 온라인 세미나 18일 개최", "u": "https://www.newsis.com/view/NISX20261215_0003909090", "f": "nsis_b"}
+{"t": "09:50", "m": "이데일리", "h": "젠큐릭스, 자궁내막암 'POLE' 유전자 검사 안전성·유효성 인정", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=02296006645678848", "f": "edaily"}
+{"t": "09:50", "m": "코인리더스", "h": "암호화폐 시장 또 폭락…뚜렷한 악재도 없는데 매도세 쏟아진 이유는?", "u": "https://www.coinreaders.com/278716", "f": "coinr"}
+{"t": "09:50", "m": "코인리더스", "h": "운용 규모 60분의 1인데...코인베이스(COIN), 토큰화 펀드서 블랙록(BLK) 추월", "u": "https://www.coinreaders.com/278715", "f": "coinr"}
+{"t": "09:51", "m": "연합뉴스", "h": "업비트, 전국서 고3 대상 금융특강 '미래 금융 클래스' 진행", "u": "https://www.yna.co.kr/view/AKR20261215055200002", "f": "yna_eco"}
+{"t": "09:51", "m": "경향신문", "h": "전자발찌 차고 쇼핑몰서 흉기 난동 50대 첫 공판···반성문 3차례 제출", "u": "https://www.khan.co.kr/article/202612150951001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "09:51", "m": "뉴시스", "h": "이수화학, 암모니아 활용 청정수소 사업 착수", "u": "https://www.newsis.com/view/NISX20261215_0003909095", "f": "nsis_b"}
+{"t": "09:51", "m": "블록미디어", "h": "“본인 선거에 10만원 베팅했다가…” 폴리마켓, 美 하원의원 후보에 벌금·5년 퇴출 철퇴", "u": "https://www.blockmedia.co.kr/archives/1179024?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "09:53", "m": "연합뉴스", "h": "높아진 회사채 시장 '문턱'…신규 발행 기업 5년래 최저", "u": "https://www.yna.co.kr/view/AKR20261215051700008", "f": "yna_eco"}
+{"t": "09:53", "m": "연합뉴스", "h": "[게시판] 대신증권, 18일 '2027년 증시전망' 온라인 세미나", "u": "https://www.yna.co.kr/view/AKR20261215056800008", "f": "yna_mkt"}
+{"t": "09:53", "m": "연합뉴스", "h": "이스라엘 새 정부도 연일 난타전…하마스 이어 헤즈볼라도 타격", "u": "https://www.yna.co.kr/view/AKR20261215047500009", "f": "yna_int"}
+{"t": "09:54", "m": "뉴시스", "h": "삼성전자·SK하이닉스, 美 반도체주 급락에 동반↓[핫스탁]", "u": "https://www.newsis.com/view/NISX20261215_0003909104", "f": "nsis_b"}
+{"t": "09:55", "m": "연합뉴스", "h": "교황청 국무원장, 이란 대통령과 통화…\"대화만이 평화의 길\"", "u": "https://www.yna.co.kr/view/AKR20261215054800009", "f": "yna_int"}
+{"t": "09:55", "m": "파이낸셜뉴스", "h": "유수홀딩스, 주당 1만3000원 공개매수에 이틀째 상한가 [종목NOW]", "u": "https://www.fnnews.com/news/202612150948117547", "f": "fn"}
+{"t": "09:55", "m": "뉴시스", "h": "하나은행, '하나원큐'서 영상 콘텐츠 '원큐씬' 서비스 출시", "u": "https://www.newsis.com/view/NISX20261215_0003909127", "f": "nsis_b"}
+{"t": "09:55", "m": "이데일리", "h": "한투운용, '2027년 양의 해'…ETF 투자 키워드 ‘S.H.E.E.P’", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=02328806645678848", "f": "edaily"}
+{"t": "09:55", "m": "이데일리", "h": "매수 타이밍은 왔는데 자금이 잠겼다…계좌 운용 해법은?", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=33882406645678848", "f": "edaily"}
+{"t": "09:57", "m": "코인리더스", "h": "메타플래닛, $6600만 BTC 코인베이스 프라임 입금", "u": "https://www.coinreaders.com/278719", "f": "coinr"}
+{"t": "09:58", "m": "매일경제", "h": "AI 투자 둔화 우려에…골드만삭스, 내년 美 성장률 2.3%→2.0% 하향", "u": "https://www.mk.co.kr/news/world/12234376", "f": "mk_stk"}
+{"t": "10:00", "m": "디지털애셋", "h": "DSRV, 일본 DEP 프로토콜 검증자 합류", "u": "https://www.digitalasset.works/news/articleView.html?idxno=44972", "f": "dasset"}
+{"t": "10:00", "m": "코인리더스", "h": "[경제스냅] 관세청, 수출기업 지원 우수사례 12편…대구세관 대상", "u": "https://www.coinreaders.com/278723", "f": "coinr"}
+{"t": "10:00", "m": "코인리더스", "h": "카카오모빌리티, 엔비디아 주최 자율주행 AI 대회서 우승", "u": "https://www.coinreaders.com/278722", "f": "coinr"}
+{"t": "10:00", "m": "코인리더스", "h": "\"美여야, 상무부에 엔비디아 동남아 판매허가 철회 요구\"", "u": "https://www.coinreaders.com/278721", "f": "coinr"}
+{"t": "10:00", "m": "코인리더스", "h": "[그래픽] 엔비디아 주가 추이", "u": "https://www.coinreaders.com/278720", "f": "coinr"}
