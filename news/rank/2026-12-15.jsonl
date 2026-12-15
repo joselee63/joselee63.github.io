@@ -1422,6 +1422,7 @@
 {"t": "15:59", "m": "매일경제", "h": "월가 “앤트로픽 매출 1500조 간다”며 내놓은 목표가는", "u": "https://www.mk.co.kr/news/stock/12234713", "f": "mk_stk"}
 {"t": "15:59", "m": "매일경제", "h": "인터넷은행 출범 10년…“AI 시대, 디지털뱅크로 이름 바꾸자”", "u": "https://www.mk.co.kr/news/economy/12234715", "f": "mk_eco"}
 {"t": "15:59", "m": "경향신문", "h": "코스피 ‘5000선’ 간신히 사수···SK하닉 자사주 매입 종료 임박, AI 산업 우려 지속", "u": "https://www.khan.co.kr/article/202612151559001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "15:59", "m": "코인리더스", "h": "업비트, INJ 입출금 일시 중단", "u": "https://www.coinreaders.com/278830", "f": "coinr"}
 {"t": "16:00", "m": "매일경제", "h": "현대차·GM, 신차 공동개발 접는다 … 80만대 양산 구상 흔들", "u": "https://www.mk.co.kr/news/business/12234698", "f": "mk_stk"}
 {"t": "16:00", "m": "코인리더스", "h": "\"미국 관세·EU 역내산 우대…내년 보호무역주의 확대 대비해야\"", "u": "https://www.coinreaders.com/278828", "f": "coinr"}
 {"t": "16:00", "m": "코인리더스", "h": "\"미국 관세·EU 역내산 우대…내년 보호무역주의 확대 대비해야\"", "u": "https://www.coinreaders.com/278827", "f": "coinr"}
@@ -1442,6 +1443,7 @@
 {"t": "16:00", "m": "전자신문", "h": "대구PPP 3전산실 민간에 추가 개방…네이버 등 5개사 이상 경쟁 구도", "u": "https://www.etnews.com/20261215000231", "f": "etnews"}
 {"t": "16:00", "m": "전자신문", "h": "[人사이트] 조영철 파이오링크 대표 “사이버보안, 경영의 언어로 바꿔야”", "u": "https://www.etnews.com/20261215000188", "f": "etnews"}
 {"t": "16:00", "m": "블록미디어", "h": "비트코인 4만5000달러 붕괴…롱 포지션 연쇄 청산에 낙폭 확대", "u": "https://www.blockmedia.co.kr/archives/1179238?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "16:00", "m": "코인리더스", "h": "업비트, LWP 입출금 일시 중단", "u": "https://www.coinreaders.com/278831", "f": "coinr"}
 {"t": "16:01", "m": "코인리더스", "h": "[창작·오픈소스] 250초 걸린 편집 37초로…알리바바 ‘큐원’ 오픈소스", "u": "https://www.coinreaders.com/278829", "f": "coinr"}
 {"t": "16:02", "m": "연합뉴스", "h": "주담대 금리 또 오른다…11월 코픽스 2년 11개월 만에 최고", "u": "https://www.yna.co.kr/view/AKR20261215144300002", "f": "yna_eco"}
 {"t": "16:04", "m": "연합뉴스", "h": "\"어디서든 의결권 행사\" 전자주총 도입 앞두고 시연행사(종합)", "u": "https://www.yna.co.kr/view/AKR20261215093751008", "f": "yna_mkt"}
@@ -1452,3 +1454,42 @@
 {"t": "16:05", "m": "동아일보", "h": "車 지붕위 샤크핀 없애고 통신 속도 20% 높인다…LG전자, 세계 첫 실증", "u": "https://www.donga.com/news/Economy/article/all/20261215/135204253/1", "f": "donga"}
 {"t": "16:06", "m": "연합뉴스", "h": "美, '암살자' 리퍼 드론 결국 생산 재개…이란전 손실 만회", "u": "https://www.yna.co.kr/view/AKR20261215140700009", "f": "yna_int"}
 {"t": "16:06", "m": "이데일리", "h": "하이퍼코퍼레이션, ‘스위스퍼펙션 스파’ 모바일 상품권 출시", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03857286645678848", "f": "edaily"}
+{"t": "16:06", "m": "연합뉴스", "h": "코스피, 2.4% 내린 5,010 마감…간신히 '5천피' 사수(종합)", "u": "https://www.yna.co.kr/view/AKR20261215140351008", "f": "yna_eco"}
+{"t": "16:08", "m": "연합뉴스", "h": "산업부 \"EU서 한국 중요성 인식 확산…산업가속화법 대응 강화\"", "u": "https://www.yna.co.kr/view/AKR20261215141600003", "f": "yna_eco"}
+{"t": "16:08", "m": "연합뉴스", "h": "AP시스템, 애프터마켓서 10%대 급등", "u": "https://www.yna.co.kr/view/AKR20261215149200008", "f": "yna_mkt"}
+{"t": "16:08", "m": "연합뉴스", "h": "한·아세안 금융협력포럼 자카르타서 열려…금융혁신 등 논의", "u": "https://www.yna.co.kr/view/AKR20261215148300104", "f": "yna_int"}
+{"t": "16:09", "m": "연합뉴스", "h": "삼성전자 2%대 하락 마감…장중 시총 1천조원 밑돌기도(종합2보)", "u": "https://www.yna.co.kr/view/AKR20261215043152008", "f": "yna_eco"}
+{"t": "16:10", "m": "연합뉴스", "h": "'닥공' 외치지만…주택공급 법안 3건 중 2건 국회 문턱 못넘어", "u": "https://www.yna.co.kr/view/AKR20261215148800003", "f": "yna_eco"}
+{"t": "16:10", "m": "뉴시스", "h": "용인 SK에코 반도체 건설현장서 정전…\"공사용 가설선로 단선 추정\"", "u": "https://www.newsis.com/view/NISX20261215_0003909979", "f": "nsis_e"}
+{"t": "16:11", "m": "연합뉴스", "h": "소리의 산업화… 국립판소리산업복합단지 남원에 설립 추진", "u": "https://www.yna.co.kr/view/AKR20261215149500055", "f": "yna_eco"}
+{"t": "16:11", "m": "조선비즈", "h": "피난처였던 금융주도… ‘유동성 한파’에 방어주마저 무너졌다", "u": "https://biz.chosun.com/stock/stock_general/2026/12/15/MN345JTRCRFXJDOWOBBYILICBU/", "f": "cbiz"}
+{"t": "16:11", "m": "코인리더스", "h": "업비트, ZIL 입출금 일시 중단", "u": "https://www.coinreaders.com/278832", "f": "coinr"}
+{"t": "16:12", "m": "연합뉴스", "h": "코이카, 행안부 주관 공공데이터 품질인증 3년 연속 '최우수'", "u": "https://www.yna.co.kr/view/AKR20261215149900371", "f": "yna_int"}
+{"t": "16:12", "m": "뉴시스", "h": "SGC에너지, SGC그린파워 지분 매각…\"AI데이터센터 확장\"", "u": "https://www.newsis.com/view/NISX20261215_0003910037", "f": "nsis_e"}
+{"t": "16:13", "m": "연합뉴스", "h": "미국 증시 하락·달러 강세에 환율 22.1원 급등…1,340원대로", "u": "https://www.yna.co.kr/view/AKR20261215148500002", "f": "yna_eco"}
+{"t": "16:13", "m": "연합뉴스", "h": "순창군, 공공임대주택 100호 조성…2031년 준공 목표", "u": "https://www.yna.co.kr/view/AKR20261215149600055", "f": "yna_eco"}
+{"t": "16:13", "m": "연합뉴스", "h": "\"AI 자본지출, 내년 정점 찍고 3∼4년 고원 정체\"<JP모건>", "u": "https://www.yna.co.kr/view/AKR20261215133400009", "f": "yna_mkt"}
+{"t": "16:13", "m": "파이낸셜뉴스", "h": "외국인 3조 매도에 코스피 2.36% 하락…5000선은 지켰다", "u": "https://www.fnnews.com/news/202612151606265065", "f": "fn"}
+{"t": "16:14", "m": "뉴시스", "h": "초광역특구 노사정 대화 2라운드…인력양성·산업안전 재논의", "u": "https://www.newsis.com/view/NISX20261215_0003909993", "f": "nsis_e"}
+{"t": "16:14", "m": "서울경제", "h": "[부고] 이승배씨(서울경제신문 기자) 모친상", "u": "https://www.sedaily.com/article/20126977", "f": "sed"}
+{"t": "16:14", "m": "이데일리", "h": "알파칩스, '반도체 본고장' 미국 진출", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03919606645678848", "f": "edaily"}
+{"t": "16:16", "m": "경향신문", "h": "양극화 완화 내세운 내년 경제정책…공공일자리·서민금융에 방점", "u": "https://www.khan.co.kr/article/202612151616001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "16:16", "m": "헤럴드경제", "h": "금융보안원, 내년 1월 조직개편…신입 채용 늘리고 90%는 IT·정보보호 인력으로", "u": "https://biz.heraldcorp.com/article/10970283", "f": "herald"}
+{"t": "16:16", "m": "코인리더스", "h": "바이낸스 해커 추정 주소, $1910만 ETH 분산 이체", "u": "https://www.coinreaders.com/278833", "f": "coinr"}
+{"t": "16:17", "m": "뉴시스", "h": "IPARK현대산업개발, 기업혁신대상 산업부 장관상", "u": "https://www.newsis.com/view/NISX20261215_0003909852", "f": "nsis_e"}
+{"t": "16:18", "m": "뉴시스", "h": "남재헌 해수차관, 어선 어업계 CPTPP 의견 청취", "u": "https://www.newsis.com/view/NISX20261215_0003909954", "f": "nsis_e"}
+{"t": "16:19", "m": "뉴시스", "h": "현대해상, 구세군에 2억원 전달…보험사들 연말 나눔 활발", "u": "https://www.newsis.com/view/NISX20261215_0003910040", "f": "nsis_b"}
+{"t": "16:20", "m": "뉴시스", "h": "박홍근 \"미래기금, 금방 사라질 돈 아냐\"…좋으면 100조~200조 적립 전망\"", "u": "https://www.newsis.com/view/NISX20261215_0003910043", "f": "nsis_e"}
+{"t": "16:20", "m": "뉴시스", "h": "AI칩 '1년 외상'…엔비디아, 아마존에 대금 지급 유예", "u": "https://www.newsis.com/view/NISX20261215_0003909741", "f": "nsis_e"}
+{"t": "16:23", "m": "이데일리", "h": "‘상고하저’ 뚜렷…4분기 주요 증권사 영업익 4000억 밑돌 듯", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03981926645678848", "f": "edaily"}
+{"t": "16:25", "m": "동아일보", "h": "하나은행, 지드래곤이 디자인한 ‘나라사랑카드’ 선봬…“시작 앞둔 모두를 응원”", "u": "https://www.donga.com/news/Economy/article/all/20261215/135205184/1", "f": "donga"}
+{"t": "16:25", "m": "파이낸셜뉴스", "h": "엔스케일 악재에 증안펀드도 부담...'방어주' 금융주 더 떨어졌다", "u": "https://www.fnnews.com/news/202612151544012960", "f": "fn"}
+{"t": "16:25", "m": "이데일리", "h": "급락장에 현금 쌓은 부자들…내년엔 실적주·채권·달러·금 주목", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03995046645678848", "f": "edaily"}
+{"t": "16:26", "m": "경향신문", "h": "AI 해킹 급증에 인력난까지 “퍼펙트스톰 온다” 경고…국정원도 경보 상향", "u": "https://www.khan.co.kr/article/202612151626001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "16:27", "m": "서울경제", "h": "새마을금고, 100억 투입해 검사시스템 개편", "u": "https://www.sedaily.com/article/20126990", "f": "sed"}
+{"t": "16:29", "m": "동아일보", "h": "“AI 비서, 선·후발 없는 초기 시장…경쟁보다 파이 키울 것”", "u": "https://www.donga.com/news/Economy/article/all/20261215/135202967/1", "f": "donga"}
+{"t": "16:29", "m": "경향신문", "h": "차 안전도 BMW iX3·기아 셀토스·아우디 A6 1등급…현대차 ST1 등 4종은 5등급", "u": "https://www.khan.co.kr/article/202612151629001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "16:30", "m": "헤럴드경제", "h": "[단독] ISS “국민연금 포함 모든 기관투자자에 사외이사 후보 추천 기회 동등하게 보장해야”", "u": "https://biz.heraldcorp.com/article/10970246", "f": "herald"}
+{"t": "16:30", "m": "헤럴드경제", "h": "[단독] ISS “금융사 CEO 연임 요건 강화, 소수 주주에 사실상 거부권”", "u": "https://biz.heraldcorp.com/article/10970242", "f": "herald"}
+{"t": "16:30", "m": "헤럴드경제", "h": "[단독] ISS “금융회사 독립이사, 추천 경로가 독립성 좌우 안 해…정부 이익 우선 땐 반대 권고”", "u": "https://biz.heraldcorp.com/article/10970227", "f": "herald"}
+{"t": "16:30", "m": "코인리더스", "h": "이더리움(ETH) '암호 전시 체제' 돌입...부테린 \"AI 대재앙서 살아남겠다\"", "u": "https://www.coinreaders.com/278834", "f": "coinr"}
