@@ -61,7 +61,7 @@ def listings(need=NDAYS + HIST, back=70, log=print):
         if (pd.to_numeric(df["Amount"], errors="coerce") > 0).sum() < 1000:     # 값이 빈 날 파일 (2026-12-03 처럼 가격이 '-') → 없는 날로
             continue
         for col in ("ChagesRatio", "Amount", "Volume"):
-            df[col] = pd.to_numeric(df[col], errors="coerce")
+            df[col] = pd.to_numeric(df[col], errors="coerce").astype(float)     # float — 레이더 값을 덮어쓸 때 새 pandas 가 정수 열에 소수 넣기를 막음
         sig = (float(df["Amount"].sum()), float(df["Volume"].sum()))
         if out and sig == sig_prev:                  # 같은 자료 → 더 오래된 날짜가 진짜 거래일
             out[-1] = (d, df)
