@@ -296,7 +296,9 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
   </div>
   <div class="card">
     <div class="hhead">
-      <h2 style="margin:0">② 장후 급등 — 19:55 장후가 매수 → 다음날 09:00 시가 <span id="hmPeriod" class="small"></span><span class="ii" tabindex="0" data-tip="'장후 KRX·NXT' 화면 ② 목록 중 장후가가 KRX 종가보다 +2%↑(20일 평균 거래대금 10억↑)인 종목을 19:55 장후가에 같은 금액씩 사서 다음날 09:00 시가에 매도.
+      <h2 style="margin:0">② 장후 급등 — 19:55 장후가 매수 → 다음날 NXT 08시 매도 <span id="hmPeriod" class="small"></span><span class="ii" tabindex="0" data-tip="'장후 KRX·NXT' 화면 ② 목록 중 장후가가 KRX 종가보다 +2%↑(20일 평균 거래대금 10억↑)인 종목을 19:55 장후가에 같은 금액씩 사서 다음날 매도.
+매도가: NXT 있음 = 다음날 NXT 프리 08:00·08:01·08:02·08:03 1분봉 종가 평균 (체결 없는 분은 빼고 평균) · NXT 없음 = 09:00 시가.
+NXT 있음인데 08:00~08:03 체결이 없었으면 09:00 시가로 셉니다 (종목 줄에 '09시' 표시).
 비중 규칙이 없어 매일 그 그룹 종목에 전액을 같은 금액씩 나눴다고 보고 복리로 누적.
 NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 애프터(16~20시)에서만 거래된 종목.
 12/08 전 기록은 NXT 종목만 모았으므로 'NXT 없음'은 12/08부터입니다.
@@ -904,6 +906,8 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
         (g.days.length ? ' <span class="small">' + g.days[0].d.slice(5).replace("-", "/") + '부터 · ' + g.days.length + '일</span>' : '') + '</div>' +
         (g.all.length ? '<div class="hk">' + kbox("종목 평균", pct(a), g.all.length + "건 · 승률 " + winOf(g.all), cls(a)) +
           kbox("누적 (매일 전액·종목 균등)", pct(lastv), "하루 평균의 복리", cls(lastv)) + '</div>' +
+          (g.key === "a" ? (function(){ var r9 = g.all.map(function(r){ return {r: r.r9}; }), a9 = avgOf(r9), n8 = g.all.filter(function(r){ return r.t === "08"; }).length;
+            return '<div class="small">08시 매도 ' + n8 + '건 · 09시 시가 ' + (g.all.length - n8) + '건 · 전부 09:00 시가였다면 종목 평균 <b class="' + cls(a9) + '">' + pct(a9) + '</b></div>'; })() : '') +
           '<div class="small">원인별 ' + (causes || "—") + '</div>' : '<div class="empty">기록 없음</div>') + '</div>';
     }).join("") + (unk ? '<div class="small" style="flex-basis:100%">NXT 여부를 모르는 기록 ' + unk + '건은 두 그룹에서 뺐습니다</div>' : '');
     lineChart($("hmChart"), M.map(function(m){ return m.d; }), GR.map(function(g){ return {n: g.n, short: g.short, c: g.c, v: g.v}; }), function(i){
@@ -915,12 +919,14 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
       M.slice().reverse().map(function(m){
         var op = !!openH[m.d];
         var h = '<tr class="row" data-hd="' + m.d + '"><td class="nm">' + wdTxt(m.d) + '</td><td class="n">' + cell(m.a) + '</td><td class="n">' + cell(m.z) + '</td><td class="n">' + cell(m.rows) + '</td><td class="mu" style="width:20px">' + (op ? "▾" : "▸") + '</td></tr>';
-        if (op) h += '<tr class="detail"><td colspan="5"><table class="sub"><tr><th>종목</th><th>원인</th><th class="n">장후 등락</th><th class="n">19:55 매수가</th><th class="n">다음날 시가</th><th class="n">수익 (비용 후)</th></tr>' +
+        if (op) h += '<tr class="detail"><td colspan="5"><table class="sub"><tr><th>종목</th><th>원인</th><th class="n">장후 등락</th><th class="n">19:55 매수가</th><th class="n">매도가</th><th class="n">수익 (비용 후)</th><th class="n">09:00 시가였다면</th></tr>' +
           m.rows.map(function(r){
             return '<tr><td><span class="nm">' + esc(r.n) + '</span>' + (r.x === false ? NONX : '') + ' <span class="cd">' + esc(r.c) + '</span></td>' +
               '<td>' + (r.cause ? '<span class="pill ' + ({"재료형": "mat", "동반형": "part"}[r.cause] || "un") + '">' + esc(r.cause) + '</span>' : '') + '</td>' +
-              '<td class="n ' + cls(r.g) + '">' + pct(r.g) + '</td><td class="n">' + num(r.b) + '</td><td class="n">' + num(r.s) + '</td>' +
-              '<td class="n ' + cls(r.r) + '" style="font-weight:700">' + pct(r.r) + '</td></tr>';
+              '<td class="n ' + cls(r.g) + '">' + pct(r.g) + '</td><td class="n">' + num(r.b) + '</td><td class="n">' + num(r.s) +
+              ' <span class="cd">' + (r.t === "08" ? "08시" : "09시") + '</span></td>' +
+              '<td class="n ' + cls(r.r) + '" style="font-weight:700">' + pct(r.r) + '</td>' +
+              '<td class="n ' + (r.t === "08" ? cls(r.r9) : 'mu') + '">' + (r.t === "08" ? pct(r.r9) : '—') + '</td></tr>';
           }).join("") + '</table></td></tr>';
         return h;
       }).join("");
