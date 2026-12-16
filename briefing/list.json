@@ -1,6 +1,12 @@
 [
 {
 "date": "2026-12-16",
+"kind": "close",
+"file": "2026-12-16_close.html",
+"v": 1797408651
+},
+{
+"date": "2026-12-16",
 "kind": "morning",
 "file": "2026-12-16_morning.html",
 "v": 1797373685
