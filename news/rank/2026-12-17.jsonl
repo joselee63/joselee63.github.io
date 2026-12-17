@@ -1601,9 +1601,11 @@
 {"t": "17:16", "m": "연합뉴스", "h": "한은 \"세종 이전에 최소 9천600억원…본점 신축에만 8년 이상\"", "u": "https://www.yna.co.kr/view/AKR20261217163400002", "f": "yna_eco"}
 {"t": "17:16", "m": "코인리더스", "h": "리플 CLO “암호화폐, 현금 대비 보안·자율성 측면 우위”", "u": "https://www.coinreaders.com/279449", "f": "coinr"}
 {"t": "17:17", "m": "한국경제", "h": "SK하이닉스, AI 서비스별 맞춤형 HBM 설계 플랫폼 'STCO' 공개", "u": "https://www.hankyung.com/article/202612176941i", "f": "hk_eco"}
+{"t": "17:18", "m": "한국경제", "h": "\"쉬고 있는 천리마 올라타라…증권·바이오·화장품 주목\"", "u": "https://www.hankyung.com/article/202612176887i", "f": "hk_fin"}
 {"t": "17:19", "m": "연합뉴스", "h": "양구군, 지방세정 종합 평가 2년 연속 장려상 받아", "u": "https://www.yna.co.kr/view/AKR20261217167400062", "f": "yna_eco"}
 {"t": "17:19", "m": "이데일리", "h": "벤처기업協, 고용서비스 우수기관 2회 연속 선정…\"인력난 해소 기여\"", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04136086645679504", "f": "edaily"}
 {"t": "17:19", "m": "코인리더스", "h": "\"BTC, 2018년보다 경제 여건 불리...인플레이션 문제\"", "u": "https://www.coinreaders.com/279450", "f": "coinr"}
+{"t": "17:19", "m": "한국경제", "h": "\"비행기 주문하면 10년 기다린다\"…순이익 2배 '껑충'", "u": "https://www.hankyung.com/article/202612176682i", "f": "hk_fin"}
 {"t": "17:20", "m": "연합뉴스", "h": "4년간 전통 공예로 쌓은 한-키르기즈 '우정'…ODA 사업 일단락", "u": "https://www.yna.co.kr/view/AKR20261217167200005", "f": "yna_int"}
 {"t": "17:20", "m": "뉴시스", "h": "서울 아파트값, 민간 통계서도 하락 전환…96주 상승 마감", "u": "https://www.newsis.com/view/NISX20261217_0003913764", "f": "nsis_e"}
 {"t": "17:21", "m": "경향신문", "h": "환율 높다고 수출기업 유리? 수출업종 65%도 원가 부담 더 커", "u": "https://www.khan.co.kr/article/202612171721001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
@@ -1657,8 +1659,21 @@
 {"t": "17:39", "m": "조선비즈", "h": "우리은행, 희망퇴직 접수… 최대 31개월치 기본급 지급", "u": "https://biz.chosun.com/stock/finance/2026/12/17/7GKIXWXCGREZJGATFQ5GAEUAFY/", "f": "cbiz"}
 {"t": "17:40", "m": "매일경제", "h": "정상회담 하루만에…中 \"美와 무역휴전 연장\"", "u": "https://www.mk.co.kr/news/world/12237023", "f": "mk_int"}
 {"t": "17:40", "m": "매일경제", "h": "[포토] 통합 대한항공 이륙 준비 끝", "u": "https://www.mk.co.kr/news/economy/12237021", "f": "mk_eco"}
+{"t": "17:41", "m": "한국경제", "h": "\"원·달러 환율 1250원이 적정…막대한 경상흑자가 떠받칠 것\"", "u": "https://www.hankyung.com/article/2026121772271", "f": "hk_fin"}
 {"t": "17:43", "m": "동아일보", "h": "한화 건설부문, 데이터센터 13개 사업 수행… 시장 공략 강화", "u": "https://www.donga.com/news/Economy/article/all/20261217/135220811/1", "f": "donga"}
+{"t": "17:43", "m": "코인리더스", "h": "콘플럭스 \"12/13 네트워크 오류, 긴급 하드포크로 복구\"", "u": "https://www.coinreaders.com/279451", "f": "coinr"}
 {"t": "17:45", "m": "경향신문", "h": "“더 지어도 되고, 안 지어도 되고”…결국 ‘정부 맘대로’ 길 연 원전 공론화", "u": "https://www.khan.co.kr/article/202612171745001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "17:47", "m": "연합뉴스", "h": "우리은행장 \"AI 악용 해킹, 2차 인증까지 우회…원점서 재점검\"", "u": "https://www.yna.co.kr/view/AKR20261217172100002", "f": "yna_eco"}
+{"t": "17:47", "m": "한국경제", "h": "\"내년 로봇·증권·바이오주 유망\"", "u": "https://www.hankyung.com/article/2026121772701", "f": "hk_fin"}
+{"t": "17:47", "m": "한국경제", "h": "OCI, 한달새 28% 껑충…태양광·반도체 쌍끌이", "u": "https://www.hankyung.com/article/2026121771611", "f": "hk_fin"}
 {"t": "17:48", "m": "동아일보", "h": "AI 서비스마다 최적 HBM 메모리 다르다…SK하이닉스, 성능 검증 플랫폼 공개", "u": "https://www.donga.com/news/Economy/article/all/20261217/135221272/1", "f": "donga"}
+{"t": "17:49", "m": "한국경제", "h": "\"반도체에 가려졌던 우량주 반격…쉬고 있는 천리마 올라타라\"", "u": "https://www.hankyung.com/article/2026121772241", "f": "hk_fin"}
 {"t": "17:51", "m": "헤럴드경제", "h": "전북은행 “비트코인 담보대출 상용화…스테이블코인 송금은 아직” [크립토360]", "u": "https://biz.heraldcorp.com/article/10973167", "f": "herald"}
+{"t": "17:54", "m": "동아일보", "h": "[경제계 인사]코스맥스", "u": "https://www.donga.com/news/Economy/article/all/20261217/135221011/1", "f": "donga"}
+{"t": "17:56", "m": "연합뉴스", "h": "폴라리스AI파마, 75억유증…폴라리스오피스 등에 3자 배정", "u": "https://www.yna.co.kr/view/AKR20261217174400008", "f": "yna_eco"}
+{"t": "17:56", "m": "한국경제", "h": "건설업 꺾이면 내수 못 살리는데…정부는 부양 대신 규제 늘렸다", "u": "https://www.hankyung.com/article/2026121771961", "f": "hk_fin"}
+{"t": "17:56", "m": "한국경제", "h": "건설업 최악 한파…일자리 16만개 증발", "u": "https://www.hankyung.com/article/2026121772671", "f": "hk_fin"}
+{"t": "17:56", "m": "서울경제", "h": "‘4% 금리’ 은행으로 예금 이탈…농협은 대출 늘려 연체 물타기도", "u": "https://www.sedaily.com/article/20128133", "f": "sed"}
+{"t": "17:58", "m": "한국경제", "h": "\"28일까지 사야\" 수익률 8% 배당주 [한경 프리미엄9 TODAY]", "u": "https://www.hankyung.com/article/2026121771791", "f": "hk_fin"}
+{"t": "17:58", "m": "동아일보", "h": "대우건설·현대건설·GS건설 기장 연구용원자로 건물 축조 완료…내년 12월 준공", "u": "https://www.donga.com/news/Economy/article/all/20261217/135221350/1", "f": "donga"}
+{"t": "18:00", "m": "코인리더스", "h": "트럭째 털린 2천700억원 엔비디아칩…美고속도로 한복판서 회수", "u": "https://www.coinreaders.com/279452", "f": "coinr"}
