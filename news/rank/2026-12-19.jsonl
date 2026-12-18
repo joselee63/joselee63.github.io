@@ -2,6 +2,7 @@
 {"t": "00:00", "m": "뉴시스", "h": "\"매출 성장 둔화와 업황 꺾임은 달라\"…반도체 사이클의 변수는", "u": "https://www.newsis.com/view/NISX20261218_0003914333", "f": "nsis_b"}
 {"t": "00:01", "m": "연합뉴스", "h": "뉴욕증시, 마이크론 가이던스 실망감에도 상승 출발", "u": "https://www.yna.co.kr/view/AKR20261219000200009", "f": "yna_mkt"}
 {"t": "00:03", "m": "코인리더스", "h": "엘라토스, 메인체인 노드용 ELA v1.0.4 출시", "u": "https://www.coinreaders.com/279834", "f": "coinr"}
+{"t": "00:05", "m": "동아일보", "h": "KLPGA 유지나, 타이완 모바일 레이디스 오픈 우승", "u": "https://www.donga.com/news/Sports/article/all/20261219/135229191/1", "f": "donga"}
 {"t": "00:06", "m": "연합뉴스", "h": "EU 회원국, 한국산 車부품 'EU산' 인정 여부 결정 미뤄…협상 교착", "u": "https://www.yna.co.kr/view/AKR20261218180200098", "f": "yna_int"}
 {"t": "00:06", "m": "뉴시스", "h": "뉴욕증시, AI·반도체주 약세 속 혼조 출발…마이크론 실적 전망에 실망", "u": "https://www.newsis.com/view/NISX20261219_0003915757", "f": "nsis_e"}
 {"t": "00:07", "m": "코인리더스", "h": "앱토스, 메인넷 양자내성 서명 도입안 온체인 투표", "u": "https://www.coinreaders.com/279835", "f": "coinr"}
@@ -22,3 +23,45 @@
 {"t": "01:03", "m": "코인리더스", "h": "바이낸스, EU 제재 대상 암호화폐 업체 관련 거래 중단", "u": "https://www.coinreaders.com/279842", "f": "coinr"}
 {"t": "01:05", "m": "이데일리", "h": "스트래티지, 비트코인 보안 우려·기관 자금 유입 둔화…목표가 '하향'-시티", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=01111926645680160", "f": "edaily"}
 {"t": "01:10", "m": "코인리더스", "h": "부스트 앱, 2027년 1/15 종료…HPP 에어드롭 청구 12/31 마감", "u": "https://www.coinreaders.com/279843", "f": "coinr"}
+{"t": "01:20", "m": "코인리더스", "h": "아즈텍 랩스, 지케이머니에 비공개 ETH 결제 기능 추가", "u": "https://www.coinreaders.com/279844", "f": "coinr"}
+{"t": "01:25", "m": "코인리더스", "h": "코인베이스, 외부 신원 인증업체 보안 사고로 일부 고객 정보 노출", "u": "https://www.coinreaders.com/279845", "f": "coinr"}
+{"t": "01:26", "m": "연합뉴스", "h": "방미 통상본부장 \"美와 디지털 등 비관세장벽 합의이행 논의\"", "u": "https://www.yna.co.kr/view/AKR20261219000900071", "f": "yna_int"}
+{"t": "01:31", "m": "연합뉴스", "h": "美 러트닉 논란 확산…수사 개입에 일가 이해충돌 의혹까지", "u": "https://www.yna.co.kr/view/AKR20261219001000071", "f": "yna_int"}
+{"t": "01:33", "m": "한국경제", "h": "산타랠리 복병 마이크론…'네 마녀의 날' 운명은?[박신영의 개장전 요것만]", "u": "https://www.hankyung.com/article/202612199821i", "f": "hk_eco"}
+{"t": "01:33", "m": "이데일리", "h": "[美특징주]레딧, 구글 데이터 공급 계약 연장…AI 수익 확대 기대에 주가 5%↑", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=01115206645680160", "f": "edaily"}
+{"t": "01:39", "m": "코인리더스", "h": "멀티버스X, 내부 테스트넷서 계정 암호체계 전환 시험", "u": "https://www.coinreaders.com/279846", "f": "coinr"}
+{"t": "01:40", "m": "연합뉴스", "h": "\"칩 전쟁서 美약점 쥔 中…러트닉 청문회의 불편한 진실\"", "u": "https://www.yna.co.kr/view/AKR20261219001200072", "f": "yna_int"}
+{"t": "01:40", "m": "동아일보", "h": "“유산균으로 숙성시킨 2, 3등급 한우, 1+ 제쳐”… 수출길도 넓힌다[허진석의 톡톡 스타트업]", "u": "https://www.donga.com/news/Economy/article/all/20261219/135228046/2", "f": "donga"}
+{"t": "01:40", "m": "동아일보", "h": "정부, 대미투자 1호에 76억달러 더 보낸다", "u": "https://www.donga.com/news/Economy/article/all/20261218/135228863/2", "f": "donga"}
+{"t": "01:40", "m": "동아일보", "h": "서울 전역-경기 12곳 토허구역 6개월 연장", "u": "https://www.donga.com/news/Economy/article/all/20261218/135228737/2", "f": "donga"}
+{"t": "01:40", "m": "동아일보", "h": "국제 유가 하루만에 4% 넘게 치솟아… 이란의 유조선 8척 공격에 공급 우려", "u": "https://www.donga.com/news/Economy/article/all/20261218/135228732/2", "f": "donga"}
+{"t": "01:40", "m": "동아일보", "h": "드론 날리고 반려견과 산책하고… 경유지였던 휴게소 목적지 됐다", "u": "https://www.donga.com/news/Economy/article/all/20261218/135227880/2", "f": "donga"}
+{"t": "01:40", "m": "동아일보", "h": "美에선 PB 상품 팔고 日엔 대관람차… 휴게소, 관광 코스 됐다", "u": "https://www.donga.com/news/Economy/article/all/20261218/135227875/2", "f": "donga"}
+{"t": "01:40", "m": "동아일보", "h": "[지표로 보는 경제]12월 19일", "u": "https://www.donga.com/news/Economy/article/all/20261218/135228060/2", "f": "donga"}
+{"t": "01:42", "m": "코인리더스", "h": "푸틴, 암호화폐 거래 통제·과세 강화 촉구", "u": "https://www.coinreaders.com/279847", "f": "coinr"}
+{"t": "01:44", "m": "연합뉴스", "h": "美소비자심리 10개월만에 최고…\"전반적 위축은 여전\"", "u": "https://www.yna.co.kr/view/AKR20261219002000072", "f": "yna_int"}
+{"t": "01:48", "m": "이데일리", "h": "[美특징주]퀄컴, 반도체株 투자심리 위축 속 글로벌 인력 감축 발표…주가 약세", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=01118486645680160", "f": "edaily"}
+{"t": "01:49", "m": "연합뉴스", "h": "위기의 볼보, 벨기에·중국 공장 中지리에 7천800억원에 매각", "u": "https://www.yna.co.kr/view/AKR20261219002100098", "f": "yna_int"}
+{"t": "01:55", "m": "동아일보", "h": "감자튀김까지 파고든 中 저가 공세…‘종주국’ 벨기에 휘청", "u": "https://www.donga.com/news/Inter/article/all/20261219/135229230/1", "f": "donga"}
+{"t": "01:55", "m": "동아일보", "h": "엔비디아 하락에 베팅했던 마이클 버리…이번엔 상승에 돈 걸었다, 왜?", "u": "https://www.donga.com/news/Inter/article/all/20261219/135229227/1", "f": "donga"}
+{"t": "01:57", "m": "동아일보", "h": "“금·은·비트코인도 다 떨어지는데”… 전 세계 돈 몰린 곳은", "u": "https://www.donga.com/news/Economy/article/all/20261219/135229247/1", "f": "donga"}
+{"t": "01:58", "m": "연합뉴스", "h": "미셸 오바마 성인용품 언급에 美 '성주체성·품격문제' 찬반대립", "u": "https://www.yna.co.kr/view/AKR20261219001900071", "f": "yna_int"}
+{"t": "01:59", "m": "코인리더스", "h": "크립토퀀트 \"공개키 노출 비트코인 비중 28%... 역대 최저\"", "u": "https://www.coinreaders.com/279849", "f": "coinr"}
+{"t": "02:00", "m": "코인리더스", "h": "방미 통상본부장 \"美와 디지털 등 비관세장벽 합의이행 논의\"", "u": "https://www.coinreaders.com/279848", "f": "coinr"}
+{"t": "02:02", "m": "이데일리", "h": "웨이페어, 시장점유율 확대·수익성 개선 기대…'매수'-키뱅크", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=01138166645680160", "f": "edaily"}
+{"t": "02:03", "m": "연합뉴스", "h": "엔비디아, AI 클라우드 하위 고객까지 심사 요구…수출통제 강화", "u": "https://www.yna.co.kr/view/AKR20261219001500072", "f": "yna_int"}
+{"t": "02:07", "m": "코인리더스", "h": "서클, USDC 외 자산 크로스체인 전송 지원 확대", "u": "https://www.coinreaders.com/279850", "f": "coinr"}
+{"t": "02:11", "m": "연합뉴스", "h": "전운 감도는 카리브해…美국방부 '쿠바 군사작전' 극비 회의", "u": "https://www.yna.co.kr/view/AKR20261219002300087", "f": "yna_int"}
+{"t": "02:16", "m": "코인리더스", "h": "판테라 캐피털 \"양자내성 보안 전환, 암호화폐 업계 새 기회 될 것\"", "u": "https://www.coinreaders.com/279851", "f": "coinr"}
+{"t": "02:17", "m": "연합뉴스", "h": "방미 통상본부장 \"美와 디지털 등 비관세장벽 합의이행 논의\"(종합)", "u": "https://www.yna.co.kr/view/AKR20261219000951071", "f": "yna_int"}
+{"t": "02:17", "m": "뉴시스", "h": "러 중앙은행, 기준금리 14% 동결…물가 불안에 인상 가능성 시사", "u": "https://www.newsis.com/view/NISX20261219_0003915773", "f": "nsis_e"}
+{"t": "02:17", "m": "블록미디어", "h": "코인 시총 1.93%↓⋯HYPE는 주간 11.46% 상승", "u": "https://www.blockmedia.co.kr/archives/1181313?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "02:37", "m": "연합뉴스", "h": "독일·사우디 등 8개국 \"호르무즈 상선 공격 중단하라\"", "u": "https://www.yna.co.kr/view/AKR20261219003300082", "f": "yna_int"}
+{"t": "02:45", "m": "뉴시스", "h": "美 소비자심리 10개월 만에 최고…물가 상승 우려는 여전", "u": "https://www.newsis.com/view/NISX20261219_0003915775", "f": "nsis_e"}
+{"t": "02:48", "m": "코인리더스", "h": "브라질 누뱅크, 1.2억 건 데이터 유출 의혹... 판매자 $3430 요구", "u": "https://www.coinreaders.com/279852", "f": "coinr"}
+{"t": "02:56", "m": "뉴시스", "h": "엔비디아, AI 클라우드 고객사 검증 강화…中 우회 접근 차단", "u": "https://www.newsis.com/view/NISX20261219_0003915776", "f": "nsis_e"}
+{"t": "02:57", "m": "이데일리", "h": "[美특징주]다든레스토랑, 우버와 독점 배달 계약·올리브가든 실적 호조…주가 급등", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=01148006645680160", "f": "edaily"}
+{"t": "03:00", "m": "코인리더스", "h": "방미 통상본부장 \"美와 디지털 등 비관세장벽 합의이행 논의\"(종합)", "u": "https://www.coinreaders.com/279856", "f": "coinr"}
+{"t": "03:00", "m": "코인리더스", "h": "방미 통상본부장 \"美와 디지털 등 비관세장벽 합의이행 논의\"", "u": "https://www.coinreaders.com/279855", "f": "coinr"}
+{"t": "03:00", "m": "코인리더스", "h": "방미 통상본부장 \"美와 디지털 등 비관세장벽 합의이행 논의\"", "u": "https://www.coinreaders.com/279854", "f": "coinr"}
+{"t": "03:00", "m": "코인리더스", "h": "엔비디아, AI 클라우드 하위 고객까지 심사 요구…수출통제 강화", "u": "https://www.coinreaders.com/279853", "f": "coinr"}
