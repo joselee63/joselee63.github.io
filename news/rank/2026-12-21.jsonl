@@ -377,12 +377,14 @@
 {"t": "09:30", "m": "코인리더스", "h": "니어, 서비스 거부 공격에 블록 생성 차질", "u": "https://www.coinreaders.com/280157", "f": "coinr"}
 {"t": "09:31", "m": "한국경제", "h": "현대모비스, 램프사업 분할 강행 소식에 연이틀 '급등'", "u": "https://www.hankyung.com/article/2026122120596", "f": "hk_fin"}
 {"t": "09:31", "m": "뉴시스", "h": "도쿄증시, 美 기술주 훈풍에 상승 출발…AI·반도체주 강세", "u": "https://www.newsis.com/view/NISX20261221_0003916951", "f": "nsis_e"}
+{"t": "09:31", "m": "전자신문", "h": "구글, 유럽서 매출 136조원 벌었는데…전체 이익 90%는 미국에 신고", "u": "https://www.etnews.com/20261221000054", "f": "etnews"}
 {"t": "09:32", "m": "연합뉴스", "h": "원주 반곡근린공원 조성·개방…장기 미집행 도시계획시설 해소", "u": "https://www.yna.co.kr/view/AKR20261221034700062", "f": "yna_eco"}
 {"t": "09:32", "m": "연합뉴스", "h": "원주시, 강원도 지방세정 평가 3년 연속 우수기관 선정", "u": "https://www.yna.co.kr/view/AKR20261221034300062", "f": "yna_eco"}
 {"t": "09:33", "m": "조선비즈", "h": "[특징주] 비대면 진료 제도화… 마크로젠 등 관련주 일제히 강세", "u": "https://biz.chosun.com/stock/stock_general/2026/12/21/VYRAANS7ZZG2HBF7IH626WMGPQ/", "f": "cbiz"}
 {"t": "09:33", "m": "연합뉴스", "h": "휴가 첫날 숨진 육군 병장…불법 채권추심 피해 정황에 경찰 수사", "u": "https://www.yna.co.kr/view/AKR20261221034100053", "f": "yna_eco"}
 {"t": "09:34", "m": "조선비즈", "h": "NH투자증권, AX본부장에 카카오페이증권 출신 이형주 상무 영입", "u": "https://biz.chosun.com/stock/stock_general/2026/12/21/IW42ZZZ3RVGUBJE5UOFXMQWDNQ/", "f": "cbiz"}
 {"t": "09:35", "m": "파이낸셜뉴스", "h": "美 S&P500 초과수익 노린다…삼성액티브운용, ETF 신규 상장", "u": "https://www.fnnews.com/news/202612210932073461", "f": "fn"}
+{"t": "09:36", "m": "전자신문", "h": "코스피 0.9% 상승해 5190선 출발…코스닥 1.6%↑", "u": "https://www.etnews.com/20261221000064", "f": "etnews"}
 {"t": "09:37", "m": "뉴시스", "h": "새마을금고, 상시감시 악성앱 탐지 시스템 도입", "u": "https://www.newsis.com/view/NISX20261221_0003916981", "f": "nsis_b"}
 {"t": "09:37", "m": "연합뉴스", "h": "[테크스냅] 코난테크놀로지, GPU 1장으로 문서 검색하는 경량AI 출시", "u": "https://www.yna.co.kr/view/AKR20261221034600017", "f": "yna_eco"}
 {"t": "09:37", "m": "매일경제", "h": "[MK시그널] 하나마이크론, 패키징 외주 확대 및 호실적 등에 주가 상승세... MK시그널 추천 후 상승률 16.86% 기록", "u": "https://www.mk.co.kr/news/stock/12239002", "f": "mk_stk"}
@@ -424,6 +426,27 @@
 {"t": "09:58", "m": "조선비즈", "h": "[특징주] 아틀라스에 CES 기대감까지…현대차그룹株 장초반 강세", "u": "https://biz.chosun.com/stock/stock_general/2026/12/21/YNDOXJ4JBVC33H674NY2ZQUDRQ/", "f": "cbiz"}
 {"t": "09:58", "m": "뉴시스", "h": "대신증권, 숏폼 IR 채널 개설…주주 소통 확대", "u": "https://www.newsis.com/view/NISX20261221_0003917060", "f": "nsis_b"}
 {"t": "09:58", "m": "이데일리", "h": "[특징주]일양약품, 위궤양 예방 임상서 유효성 입증에 급등", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=01804006645680816", "f": "edaily"}
+{"t": "09:58", "m": "연합뉴스", "h": "오세훈 \"한미동맹 마지막 골든타임 놓쳐…대통령 직접 설명해야\"", "u": "https://www.yna.co.kr/view/AKR20261221041800004", "f": "yna_eco"}
 {"t": "10:00", "m": "동아일보", "h": "비타콘이 만든 키움증권 유튜브 ‘채널크크’, 2개월 만에 조회 수 176만 회", "u": "https://www.donga.com/news/Economy/article/all/20261218/135226003/1", "f": "donga"}
 {"t": "10:00", "m": "경향신문", "h": "구광모 “AI 시대는 우리가 준비해 온 시간, 반드시 잡아야”", "u": "https://www.khan.co.kr/article/202612211000001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "10:00", "m": "디지털애셋", "h": "저스틴 선, 월드리버티파이낸셜과 ‘코인 동결’ 소송 계속한다", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45078", "f": "dasset"}
+{"t": "10:00", "m": "연합뉴스", "h": "피지컬AI, 실험실 넘어 공장으로…정부, 내년 상용화 본격 지원", "u": "https://www.yna.co.kr/view/AKR20261221029000017", "f": "yna_eco"}
+{"t": "10:00", "m": "동아일보", "h": "“전기 덜 쓴 것도 아닌데 요금 줄어”…기업 빌딩 전기요금 고정비용의 재발견", "u": "https://www.donga.com/news/Economy/article/all/20261221/135221321/2", "f": "donga"}
+{"t": "10:00", "m": "전자신문", "h": "구광모 “AI 시대는 반드시 잡아야 할 기회”…LG계열사·빅테크 협력 강조", "u": "https://www.etnews.com/20261221000081", "f": "etnews"}
+{"t": "10:00", "m": "전자신문", "h": "데이톤, 비엣텔 자회사 캄푸시멘트 'AI 에너지관리' 지원", "u": "https://www.etnews.com/20261220000052", "f": "etnews"}
+{"t": "10:00", "m": "코인리더스", "h": "카카오페이, 美 코인베이스와 원화 스테이블코인 해외활용 추진", "u": "https://www.coinreaders.com/280159", "f": "coinr"}
+{"t": "10:00", "m": "코인리더스", "h": "카카오페이, 美 코인베이스와 원화 스테이블코인 해외활용 추진", "u": "https://www.coinreaders.com/280158", "f": "coinr"}
+{"t": "10:02", "m": "뉴시스", "h": "[속보] 中, 기준금리 1년물 LPR 3.0% 5년물 3.5%…19개월 연속 동결", "u": "https://www.newsis.com/view/NISX20261221_0003917095", "f": "nsis_e"}
+{"t": "10:02", "m": "뉴시스", "h": "\"바코드로 등록\"…메디아나, 환자감시장치 출시", "u": "https://www.newsis.com/view/NISX20261221_0003916973", "f": "nsis_b"}
+{"t": "10:03", "m": "매일경제", "h": "[MK시그널] 콤프X 인터내셔널 매도신호 포착, 수익률 44.2% 달성", "u": "https://www.mk.co.kr/news/stock/12239025", "f": "mk_stk"}
+{"t": "10:03", "m": "경향신문", "h": "기아, CES 2027서 ‘모듈 갈아 끼우는 PBV’ 실물 첫 시연…아틀라스 물류 투입 구상도", "u": "https://www.khan.co.kr/article/202612211003001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "10:04", "m": "연합뉴스", "h": "NH증권, 신설 AX 전략 총괄에 카카오페이증권 출신 영입", "u": "https://www.yna.co.kr/view/AKR20261221045900008", "f": "yna_eco"}
+{"t": "10:04", "m": "연합뉴스", "h": "주북中대사, 인민일보 기고…\"올해 북중관계 발전 특별한 의미\"", "u": "https://www.yna.co.kr/view/AKR20261221043100083", "f": "yna_int"}
+{"t": "10:04", "m": "동아일보", "h": "한은 과거 보고서에 “공공기관 거점도시로 옮겨야”…‘이전 반대’ 조사국장 공동 집필", "u": "https://www.donga.com/news/Economy/article/all/20261221/135236048/1", "f": "donga"}
+{"t": "10:04", "m": "뉴시스", "h": "대원, 마이크로바이옴 브랜드 '엑시바이옴' 론칭", "u": "https://www.newsis.com/view/NISX20261221_0003917012", "f": "nsis_b"}
+{"t": "10:06", "m": "연합뉴스", "h": "\"올해 크리스마스 시즌 세계 항공 여행객 역대 최다\"", "u": "https://www.yna.co.kr/view/AKR20261221036100009", "f": "yna_mkt"}
+{"t": "10:07", "m": "연합뉴스", "h": "[게시판] 삼환기업, 건설현장 한파 대비 대표이사 현장점검", "u": "https://www.yna.co.kr/view/AKR20261221048100003", "f": "yna_eco"}
+{"t": "10:07", "m": "연합뉴스", "h": "한투증권, 연금저축 투자 일임 서비스 '개인연금 MP랩' 출시", "u": "https://www.yna.co.kr/view/AKR20261221047900008", "f": "yna_eco"}
+{"t": "10:07", "m": "이데일리", "h": "NH증권 AX본부 신설…본부장엔 '카카오 출신' 이형주", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=01849926645680816", "f": "edaily"}
+{"t": "10:08", "m": "뉴시스", "h": "토스뱅크, 장외파생상품 투자매매업 인가 획득", "u": "https://www.newsis.com/view/NISX20261221_0003917088", "f": "nsis_b"}
+{"t": "10:10", "m": "헤럴드경제", "h": "카카오페이, 美 코인베이스와 맞손…‘원화 스테이블코인’ 해외 활용 모색", "u": "https://biz.heraldcorp.com/article/10975671", "f": "herald"}
