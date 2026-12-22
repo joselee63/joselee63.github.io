@@ -1,0 +1,457 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🌙 마감브리핑 — 2026-12-22 (화)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 사이트(joselee63.github.io) '섹터 강도' 화면과 같은 디자인: 블랙·화이트·그레이, 둥근 카드, 회색 머리띠, 빨강 상승·파랑 하락 */
+:root{
+  --bg:#fbfbfd; --card:#ffffff; --ink:#1d1d1f; --sub:#6e6e73; --line:rgba(0,0,0,.07); --soft:#f2f2f4; --band:#f5f5f7;
+  --up:#E5383B; --down:#1D63D8; --accent:#1d1d1f; --accent-fg:#ffffff; --accent-soft:#f2f2f4; --pill-hover:rgba(0,0,0,.05);
+  --th:#f5f5f7; --zebra:#fafafb; --badge:rgba(217,119,6,.13); --badge-ink:#b45309;
+  --judge:rgba(22,163,74,.08); --judge-line:#16a34a;
+  --in-bg:rgba(229,56,59,.12); --in-ink:#E5383B; --out-bg:rgba(29,99,216,.12); --out-ink:#1D63D8; --imp-bg:rgba(217,119,6,.13); --imp-ink:#b45309;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 10px 32px rgba(0,0,0,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --card:#1c1c1e; --ink:#f5f5f7; --sub:#98989d; --line:rgba(255,255,255,.09); --soft:#2c2c2e; --band:#232325;
+    --up:#ff5a5f; --down:#4b8dff; --accent:#f5f5f7; --accent-fg:#1d1d1f; --accent-soft:#2c2c2e; --pill-hover:rgba(255,255,255,.08);
+    --th:#232325; --zebra:#202022; --badge:rgba(251,191,36,.15); --badge-ink:#fbbf24;
+    --judge:rgba(63,207,134,.10); --judge-line:#3fcf86;
+    --in-bg:rgba(255,90,95,.16); --in-ink:#ff8a8e; --out-bg:rgba(75,141,255,.16); --out-ink:#8cb6ff; --imp-bg:rgba(251,191,36,.14); --imp-ink:#fbbf24;
+    --shadow:0 0 0 1px rgba(255,255,255,.05),0 10px 32px rgba(0,0,0,.55);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:15px;line-height:1.65;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 64px}
+.hero{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;
+  padding:24px 26px 20px;box-shadow:var(--shadow)}
+.hero .kind{font-size:12px;letter-spacing:.08em;color:var(--sub);font-weight:700}
+.hero h1{margin:4px 0 14px;font-size:26px;line-height:1.3;letter-spacing:-.6px}
+.hero .summary{background:var(--band);border-radius:14px;padding:14px 18px}
+.hero .summary p,.hero .summary li{margin:4px 0}
+.hero .summary ol,.hero .summary ul{margin:0;padding-left:20px}
+.hero .summary blockquote{margin:0;padding:0;border:0;background:none}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+nav.toc a{font-size:13px;text-decoration:none;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);
+  padding:6px 13px;border-radius:980px;font-weight:600;white-space:nowrap;transition:background .15s}
+@media (hover:hover){ nav.toc a:hover{background:var(--pill-hover)} }
+section.card{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  padding:0 24px 20px;margin-top:16px;box-shadow:var(--shadow);scroll-margin-top:12px}
+section.card h2{font-size:17px;font-weight:700;letter-spacing:-.3px;line-height:1.4;margin:0 -24px 14px;padding:14px 24px 12px;
+  background:var(--band);border-bottom:1px solid var(--line);border-radius:17px 17px 0 0;display:flex;align-items:center;gap:10px}
+section.card h2 .num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;
+  background:var(--accent);color:var(--accent-fg);font-size:13px}
+section.card h3{font-size:16px;margin:18px 0 6px}
+p{margin:8px 0} ul,ol{padding-left:22px;margin:6px 0} li{margin:4px 0}
+li::marker{color:var(--sub)}
+a{color:inherit;text-decoration:underline;text-decoration-color:rgba(127,127,127,.55);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{background:var(--th);color:var(--ink);font-weight:600;text-align:left;font-size:12.5px}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--zebra)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.up{color:var(--up);font-weight:700}.down{color:var(--down);font-weight:700}
+.src{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;
+  background:var(--badge);color:var(--badge-ink);vertical-align:1px;white-space:nowrap}
+.yt{font-size:12px;margin-left:3px;opacity:.8;cursor:help;vertical-align:1px}
+.fold{padding-bottom:0}
+.fold details[open]{padding-bottom:20px}
+.fold details:not([open]) h2{border-radius:17px;border-bottom:0;margin-bottom:0}
+.fold summary{list-style:none;cursor:pointer}
+.fold summary::-webkit-details-marker{display:none}
+.fold h2 .hint{margin-left:auto;font-size:12px;font-weight:600;color:var(--sub)}
+.fold h2 .hint::after{content:" ▾"}
+.fold details[open] h2 .hint{font-size:0}
+.fold details[open] h2 .hint::after{content:"접기 ▴";font-size:12px}
+.judge{background:var(--judge);border-left:4px solid var(--judge-line);border-radius:10px;
+  padding:10px 14px;margin:12px 0}
+blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--sub);
+  background:var(--band);border-radius:10px}
+blockquote p{margin:4px 0}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.foot{color:var(--sub);font-size:12.5px;margin-top:20px;text-align:center}
+.star{color:#f59e0b;letter-spacing:-1px;white-space:nowrap}
+/* ---- 가독성: 카드형 항목 · 라벨 · 소제목 ---- */
+section.card h3{font-size:15.5px;margin:22px 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+section.card h3.flow{border:0;display:inline-block;padding:5px 12px;border-radius:999px;font-size:14.5px}
+section.card h3.flow.in{background:var(--in-bg);color:var(--in-ink)}
+section.card h3.flow.out{background:var(--out-bg);color:var(--out-ink)}
+ul.blks{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:1fr;gap:10px}
+.s-grid ul.blks{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+ul.blks>li{background:var(--band);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0}
+ul.blks>li>strong:first-child{font-size:15px}
+li.blk>ul,li.blk>ol{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:5px}
+li.blk>ul>li,li.blk>ol>li{margin:0;font-size:14px;line-height:1.6;color:var(--ink);padding-left:0;border:0}
+li.blk>ul>li::before{content:none}
+.lb{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.02em;padding:1px 7px;border-radius:6px;margin-right:7px;
+  vertical-align:1px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.lb-1{background:var(--soft);color:var(--ink)}
+.lb-2{background:var(--imp-bg);color:var(--imp-ink)}
+.imp{margin-top:6px}
+section.card ol:not(.blks){list-style:none;padding:0;margin:8px 0;counter-reset:n}
+section.card ol:not(.blks)>li{counter-increment:n;position:relative;padding:12px 0 12px 38px;margin:0;border-bottom:1px solid var(--line)}
+section.card ol:not(.blks)>li:last-child{border-bottom:0}
+section.card ol:not(.blks)>li::before{content:counter(n);position:absolute;left:0;top:12px;width:26px;height:26px;border-radius:8px;
+  background:var(--soft);color:var(--ink);font-weight:800;font-size:13px;display:grid;place-items:center}
+section.card ol.blks{counter-reset:none}
+ul.blks>li.judge{background:var(--judge);border-color:var(--judge-line);border-left-width:4px}
+blockquote.judgeq{background:var(--judge);border-left-color:var(--judge-line)}
+section.card>ul:not(.blks)>li{margin:7px 0}
+@media (max-width:600px){
+  ul.blks{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:14px 12px 48px} .hero{padding:20px 18px 16px;border-radius:16px}
+  .hero h1{font-size:22px} section.card{padding:0 16px 16px}
+  section.card h2{margin:0 -16px 12px;padding:12px 16px 10px}
+  table{font-size:13px} th,td{padding:7px 9px}
+}
+@media print{body{background:#fff} section.card,.hero{box-shadow:none;break-inside:avoid}}
+</style></head><body><div class="wrap">
+<header class="hero"><div class="kind">CLOSING BRIEFING</div><h1>🌙 마감브리핑 — 2026-12-22 (화)</h1>
+<div class="summary"><p><strong>3줄 요약</strong></p>
+<ol>
+<li><strong>반도체 대형주가 지수를 끌어내린 하루였다.</strong> 코스피는 <span class="down">−2.21%</span>(5,173.41)로 어제 상승분을 대부분 반납했지만, 오른 종목(486개)이 내린 종목(377개)보다 많았다.</li>
+<li><strong>미 의회의 대중 반도체 수출통제 법안 통과가 핵심 원인이다.</strong> 외국인이 코스피에서 <span class="down">−1조</span> 1,319억을 팔았고 그 3분의 2가 삼성전자·SK하이닉스였다. 미 10년물 5%와 브렌트 90달러도 부담을 더했다.</li>
+<li><strong>내일은 코스피 5,150과 코스닥 745가 갈림길이다.</strong> 삼성전자가 20일선(약 18만 2,600원)을 바로 되찾는지, 밤 10시 30분 미국 PCE 물가가 어떻게 나오는지가 중요하다.</li>
+</ol></div></header>
+<nav class="toc"><a href="#s1">시장 데이터</a><a href="#s2">수급 (억원)</a><a href="#s3">중요 뉴스</a><a href="#s4">돈이 몰린 섹터</a><a href="#s5">향후 주요 일정</a><a href="#s6">선취매 관찰 후보 (투자 권유 아님</a></nav>
+<section class="card" id="s1"><h2><span class="num">1</span>시장 데이터</h2><div class="tbl"><table>
+<thead>
+<tr>
+<th>지수</th>
+<th>시가</th>
+<th>고가</th>
+<th>저가</th>
+<th>종가</th>
+<th>등락</th>
+<th>거래대금</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>코스피</td>
+<td>5,261.63</td>
+<td>5,289.79</td>
+<td>5,152.49</td>
+<td>5,173.41</td>
+<td><span class="down">−2.21%</span></td>
+<td>11조 3,081억</td>
+</tr>
+<tr>
+<td>코스닥</td>
+<td>759.56</td>
+<td>759.99</td>
+<td>741.34</td>
+<td>744.27</td>
+<td><span class="down">−1.97%</span></td>
+<td>7조 268억</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>시장</th>
+<th>상승(상한)</th>
+<th>보합</th>
+<th>하락(하한)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>코스피</td>
+<td>486 (0)</td>
+<td>45</td>
+<td>377 (0)</td>
+</tr>
+<tr>
+<td>코스닥</td>
+<td>578 (5)</td>
+<td>102</td>
+<td>1,069 (1)</td>
+</tr>
+</tbody>
+</table></div>
+<ul class="blks">
+<li class="blk"><strong>환율·매크로:</strong> 원/달러는 오후 3시 30분 1,339.3원(<span class="up">+6.9원</span>)으로 올라 외국인 수급에 불리했다.<ul>
+<li>미 10년물 5.01%, 브렌트 90.54달러, WTI 81.74달러, 달러인덱스 106.29다(오후 5시 무렵).</li>
+<li>대만 가권 <span class="down">−2.16%</span>, 닛케이 <span class="down">−0.69%</span>, 상하이 <span class="down">−0.59%</span>로 반도체 비중이 큰 증시가 더 빠졌다(머니투데이).</li>
+</ul>
+</li>
+<li class="blk"><strong>장중 흐름:</strong> <span class="down">−0.54%</span>로 출발해 외국인 매도가 늘면서 낙폭이 커졌고, 저가 부근에서 마쳤다.<ul>
+<li><span class="lb lb-3">근거</span>외국인 순매도는 오전 11시 16분 5,694억에서 마감 때 1조 1,319억으로 두 배가 됐다(머니투데이).</li>
+<li>어제 오후를 이끈 반도체 매수가 오늘은 거의 붙지 않았다.</li>
+</ul>
+</li>
+<li class="blk"><strong>지수 위치 판단:</strong> 단기 지지선에 걸쳐 있어 내일 되돌리지 못하면 조정이 길어질 수 있다.<ul>
+<li><span class="lb lb-3">근거</span>코스피는 5일선(5,162)과 20일선(5,156) 위에서 마쳤지만, 어제 넘었던 15일선(5,219)과 40일선(5,239)은 다시 잃었다.</li>
+<li><span class="lb lb-6">체크</span>코스닥 종가는 60일선(745.3)을 1포인트가량 밑돌았다. 내일 바로 회복해야 이탈로 굳지 않는다.</li>
+<li><span class="lb lb-4">리스크</span>코스피 거래대금이 어제 14조 5천억 원대에서 11조 3천억 원대로 줄었다. 받아 줄 매수가 얇다는 뜻이다.</li>
+</ul>
+</li>
+</ul></section><section class="card" id="s2"><h2><span class="num">2</span>수급 (억원)</h2><div class="tbl"><table>
+<thead>
+<tr>
+<th>시장</th>
+<th>개인</th>
+<th>외국인</th>
+<th>기관</th>
+<th>기타법인<span class="src">추정</span></th>
+<th>프로그램 합계</th>
+<th>차익</th>
+<th>비차익</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>코스피</td>
+<td><span class="up">+10,045</span></td>
+<td><span class="down">−11,319</span></td>
+<td><span class="up">+63</span></td>
+<td><span class="up">+1,211</span></td>
+<td><span class="down">−6,073</span></td>
+<td><span class="down">−179</span></td>
+<td><span class="down">−5,893</span></td>
+</tr>
+<tr>
+<td>코스닥</td>
+<td><span class="up">+3,169</span></td>
+<td><span class="down">−1,495</span></td>
+<td><span class="down">−1,499</span></td>
+<td><span class="down">−175</span></td>
+<td><span class="down">−1,865</span></td>
+<td><span class="down">−63</span></td>
+<td><span class="down">−1,803</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>투자자별은 정규장 마감 기준(서울경제·뉴스핌), 프로그램은 오후 5시대 집계다.</p>
+<ul class="blks">
+<li class="blk"><strong>외국인:</strong> 코스피 13거래일 연속 순매도이고, 어제 4,210억으로 줄었던 매도가 다시 1조 원대로 늘었다.<ul>
+<li><span class="lb lb-0">종목</span>삼성전자 <span class="down">−4,380억</span>, SK하이닉스 <span class="down">−3,067억</span>에 집중됐다. 이 기간 누적 매도는 13조 7,360억이다(헤럴드경제).</li>
+<li><span class="lb lb-3">근거</span>프로그램 매도 대부분이 비차익이다. 선물과의 가격 차가 아니라 대형주를 묶어서 판 물량이다.</li>
+<li>셀트리온 등 제약·바이오는 소폭 샀다<span class="src">추정</span>.</li>
+</ul>
+</li>
+<li class="blk"><strong>기관:</strong> 어제 <span class="up">+12,962억</span>에서 <span class="up">+63억</span>으로 매수가 사실상 멈췄다.<ul>
+<li><span class="lb lb-0">종목</span>삼성전자와 현대차·기아·현대모비스를 사고 SK하이닉스를 팔았다. 조선·방산도 담았다<span class="src">추정</span>.</li>
+</ul>
+</li>
+<li class="blk"><strong>개인:</strong> 코스피 <span class="up">+10,045억</span>, 코스닥 <span class="up">+3,169억</span>으로 외국인 물량을 받아냈다.<ul>
+<li><span class="lb lb-4">리스크</span>신용융자가 이달 12거래일 연속 늘었다(매일경제). 지수가 더 밀리면 매물로 돌아올 수 있다.</li>
+</ul>
+</li>
+<li class="blk judge"><strong>판단:</strong> 외국인 매도 진정은 확인되지 않았고, 내일도 매도 우위가 이어질 가능성이 높다.<ul>
+<li><span class="lb lb-3">근거</span>금리·유가·반도체 규제 가운데 풀린 것이 없고, 밤사이 PCE를 앞둔 관망도 겹친다.</li>
+<li><span class="lb lb-6">체크</span>외국인 매도가 5,000억 원 안쪽이면 배당 매수 마감일(12/28)까지 기관이 감당할 수 있다. 1조 원이 이틀 이어지면 지지선이 위험하다.</li>
+</ul>
+</li>
+</ul></section><section class="card" id="s3"><h2><span class="num">3</span>중요 뉴스</h2><ol>
+<li><strong>미 의회, 대중 반도체 수출통제 법안 최종 통과.</strong> 하원이 331 대 0으로 가결해 대통령 서명만 남았다. 동맹국 장비 수출도 미국 수준으로 묶고, 이미 설치된 장비의 수리까지 규제할 수 있다(ABC·서울경제).<br class="ib"><span class="lb lb-2 imp">영향</span>주성엔지니어링 <span class="down">−8.48%</span> 등 장비주 직격. 중국 사업 비중이 큰 업체일수록 불리.</li>
+<li><strong>삼성전자·SK하이닉스 중국 공장은 예외, 다만 장비 반입 허가가 연말에 끝난다.</strong> 기존 해외 기업 시설은 법안의 직접 규제를 받지 않는다. 내년 허가가 까다로워질 수 있다는 걱정은 남았다(한국경제TV).<br class="ib"><span class="lb lb-2 imp">영향</span>두 회사는 낸드 등의 약 30~40%를 중국에서 만드는 것으로 추정돼, 연장 여부가 다음 변수.</li>
+<li><strong>미 의회, 바이오시밀러 규제 완화 법안도 통과.</strong> 약국에서 대체 조제가 쉬워지고 비교 임상 부담이 줄어든다. 대통령 서명을 남겨 뒀다(서울경제).<br class="ib"><span class="lb lb-2 imp">영향</span>삼성에피스홀딩스 <span class="up">+14.16%</span>, 셀트리온 등 바이오시밀러 업체.</li>
+<li><strong>중국, 보복 조치 시사.</strong> 외교부가 자국 권익을 지키기 위한 조치를 취하겠다고 밝혔고, 희토류 수출 제한이 거론된다(뉴스핌).<br class="ib"><span class="lb lb-2 imp">영향</span>유니온머티리얼·유니온 등 희토류 테마 급등. 2차전지·로봇 부품은 공급 위험.</li>
+<li><strong>이란, 쿠웨이트 내 미군 패트리엇 기지에 미사일 발사 주장.</strong> 원유 공급 불안이 커졌다(인베스팅라이브).<br class="ib"><span class="lb lb-2 imp">영향</span>방공 무기 수요 기대로 방산에 우호적. 유가 상승은 증시 전체에 부담.</li>
+<li><strong>삼성SDI, 헝가리 증설 건물 사용승인 절차 정지.</strong> 기관도 5거래일 연속 팔았다(톱스타뉴스).<br class="ib"><span class="lb lb-2 imp">영향</span>삼성SDI <span class="down">−6.17%</span>. 유럽 공장 가동 일정 확인 필요.</li>
+<li><strong>금융당국, 단일종목 레버리지 상품의 상장폐지 가능성 거론.</strong> 거래대금은 고점의 2% 수준인 3,607억으로 줄었다(한국경제·연합뉴스).<br class="ib"><span class="lb lb-2 imp">영향</span>삼성전자·SK하이닉스의 장 막판 변동성은 장기적으로 줄어들 요인.</li>
+</ol></section><section class="card s-grid" id="s4"><h2><span class="num">4</span>돈이 몰린 섹터</h2><p>정규장 종가가 확인된 종목은 그 값을, 나머지 종목과 업종·테마는 오후 5시대 집계값을 썼다(시간외 거래 반영으로 조금 다를 수 있음).</p>
+<h3 class="flow in">🟢 들어온 곳</h3>
+<ul class="blks">
+<li class="blk"><strong>우주항공·방산</strong><ul>
+<li><span class="lb lb-0">종목</span>우주항공과국방 업종 <span class="up">+2.82%</span>; AP위성 <span class="up">+29.97%</span>, 하나에어로 <span class="up">+23.58%</span>, 한화에어로스페이스 <span class="up">+3.86%</span>, LIG디펜스앤에어로스페이스 <span class="up">+2.75%</span>, 현대로템 <span class="up">+2.14%</span></li>
+<li><span class="lb lb-1">이유</span>중동 긴장과 수출 확대 기대에 정부의 재사용 발사체 육성, 엔비디아·스페이스X의 우주 데이터센터 구상이 더해졌다(뉴스핌).</li>
+<li><span class="lb lb-4">리스크</span>LIG디펜스앤에어로스페이스는 장중 467,000원까지 오른 뒤 430,000원대로 밀렸다. 고점 매물이 나왔다.</li>
+</ul>
+</li>
+<li class="blk"><strong>제약·바이오</strong><ul>
+<li><span class="lb lb-0">종목</span>제약 업종 <span class="up">+2.13%</span>; 삼성에피스홀딩스 <span class="up">+14.16%</span>, 삼성바이오로직스 <span class="up">+2.93%</span>, 셀트리온 <span class="up">+2.41%</span></li>
+<li><span class="lb lb-1">이유</span>미국 바이오시밀러 규제 완화 법안 통과다. 어제 쉬었던 대형 바이오로 자금이 돌아왔다.</li>
+</ul>
+</li>
+<li class="blk"><strong>보안</strong><ul>
+<li><span class="lb lb-0">종목</span>한컴위드 <span class="up">+25.86%</span>, 안랩 <span class="up">+3.79%</span>, 엔키화이트햇 <span class="up">+5.40%</span></li>
+<li><span class="lb lb-1">이유</span>금융권 정보 유출 사고로 보안 수요 기대가 커졌고, 한컴위드는 양자내성암호 특허를 등록했다(뉴스핌).</li>
+<li><span class="lb lb-4">리스크</span>한컴위드의 보안 매출 비중은 약 2%다(톱스타뉴스). 내일 금융위 간담회에서 재료가 소진될 수 있다.</li>
+</ul>
+</li>
+<li class="blk"><strong>자동차</strong><ul>
+<li><span class="lb lb-0">종목</span>기아 <span class="up">+2.62%</span>, 현대차 <span class="up">+0.64%</span>, 현대모비스 <span class="up">+0.11%</span></li>
+<li><span class="lb lb-1">이유</span><span class="src">추정</span> CES 로봇 기대가 이어지는 가운데 어제 덜 오른 기아로 매수가 옮겨 갔다.</li>
+<li>현대차는 장중 327,500원에서 316,000원으로 밀려 차익 매물을 소화 중이다.</li>
+</ul>
+</li>
+<li class="blk"><strong>희토류·백화점</strong><ul>
+<li><span class="lb lb-0">종목</span>희귀금속 테마 <span class="up">+3.57%</span>, 백화점 업종 <span class="up">+2.56%</span>; 유니온머티리얼 <span class="up">+17.75%</span>, 롯데쇼핑 <span class="up">+2.65%</span></li>
+<li><span class="lb lb-1">이유</span>희토류는 중국의 보복 가능성, 백화점은 연말 소비와 외국인 관광객 증가 기대다.</li>
+</ul>
+</li>
+</ul>
+<h3 class="flow out">🔴 빠져나간 곳</h3>
+<ul class="blks">
+<li class="blk"><strong>대형 반도체</strong><ul>
+<li><span class="lb lb-0">종목</span>반도체 업종 <span class="down">−4.81%</span>; SK하이닉스 <span class="down">−5.21%</span>, 삼성전자 <span class="down">−3.61%</span>, 삼성전자우 <span class="down">−3.97%</span>, SK스퀘어 <span class="down">−5.86%</span></li>
+<li><span class="lb lb-1">이유</span>수출통제 법안 통과에 외국인 매도가 집중됐다. 엔비디아의 내년 고성능 GPU 출하 전망이 50만 개 낮아진 점(디지타임스)도 심리를 눌렀다.</li>
+</ul>
+</li>
+<li class="blk"><strong>반도체 장비·기판</strong><ul>
+<li><span class="lb lb-0">종목</span>반도체 기판 테마 <span class="down">−5.84%</span>; 주성엔지니어링 <span class="down">−8.48%</span>, 한미반도체 <span class="down">−6.56%</span>, 심텍 <span class="down">−5.83%</span>, 삼성전기 <span class="down">−5.70%</span></li>
+<li><span class="lb lb-1">이유</span>중국향 장비 판매에 유지보수 매출까지 막힐 수 있다는 우려다. 간밤 미국 장비주도 3%대 내렸다.</li>
+</ul>
+</li>
+<li class="blk"><strong>2차전지·로봇</strong><ul>
+<li><span class="lb lb-0">종목</span>삼성SDI <span class="down">−6.17%</span>, 레인보우로보틱스 <span class="down">−4.74%</span></li>
+<li><span class="lb lb-1">이유</span>삼성SDI는 헝가리 공장 문제이고, 로봇은 AI 관련주 매도에 함께 밀렸다<span class="src">추정</span>.</li>
+</ul>
+</li>
+<li class="blk"><strong>최근 상장주</strong><ul>
+<li><span class="lb lb-0">종목</span>다비오 <span class="down">−28.77%</span>, 인터엑스 <span class="down">−28.71%</span></li>
+<li><span class="lb lb-1">이유</span><span class="src">추정</span> 상장 직후 급등에 따른 차익 매물이다. 오늘 상장한 데스틴파워도 장중 <span class="up">+114%</span>에서 <span class="up">+37.33%</span>로 줄었다.</li>
+</ul>
+</li>
+</ul>
+<div class="judge"><strong>판단</strong>: 돈은 반도체와 AI 하드웨어에서 빠져 방산·바이오·자동차로 옮겨 갔다. 시장 전체의 투매가 아니라 대형 반도체에 몰린 매도였지만, 거래대금이 줄어 오른 업종만으로 지수를 되돌리기는 어렵다.</div></section><section class="card" id="s5"><h2><span class="num">5</span>향후 주요 일정</h2><div class="tbl"><table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>일정</th>
+<th>중요도</th>
+<th>관련 섹터</th>
+<th>관전 포인트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12/23(수) 00:00</td>
+<td>미 12월 소비자신뢰지수 (이전 103.3)</td>
+<td><span class="star">⭐⭐</span></td>
+<td>소비재·금리</td>
+<td>10년물 5% 위 안착 여부</td>
+</tr>
+<tr>
+<td>12/23(수)</td>
+<td>금융위 양자보안 간담회 <span class="src">예정·확인 필요</span></td>
+<td><span class="star">⭐⭐⭐</span></td>
+<td>보안·양자암호</td>
+<td>정책 내용과 차익 매물</td>
+</tr>
+<tr>
+<td>12/23(수) 22:30</td>
+<td>미 11월 PCE 물가, 3분기 GDP 확정치</td>
+<td><span class="star">⭐⭐⭐⭐⭐</span></td>
+<td>전 업종·환율</td>
+<td>근원 PCE 예상치 전월비 <span class="up">+0.2%</span>(10월 <span class="up">+0.3%</span>)</td>
+</tr>
+<tr>
+<td>12/24(목)</td>
+<td>비대면 진료 정식 시행, 미국 조기 폐장</td>
+<td><span class="star">⭐⭐⭐</span></td>
+<td>의료AI</td>
+<td>시행일 재료 소진</td>
+</tr>
+<tr>
+<td>12/25(금)</td>
+<td>성탄절, 한국·미국 휴장</td>
+<td><span class="star">⭐⭐</span></td>
+<td>—</td>
+<td>연휴 앞 거래 감소</td>
+</tr>
+<tr>
+<td>12/28(월)</td>
+<td>12월 결산 배당 매수 마감일</td>
+<td><span class="star">⭐⭐⭐⭐</span></td>
+<td>삼성전자·고배당</td>
+<td>금융투자 매수의 마지막 날</td>
+</tr>
+<tr>
+<td>12/29(화)</td>
+<td>배당락</td>
+<td><span class="star">⭐⭐⭐⭐</span></td>
+<td>전 업종</td>
+<td>금융투자 매도 전환 규모</td>
+</tr>
+<tr>
+<td>12/30(수)</td>
+<td>올해 마지막 거래일</td>
+<td><span class="star">⭐⭐⭐</span></td>
+<td>전 업종</td>
+<td>연말 수급 마무리</td>
+</tr>
+<tr>
+<td>연내</td>
+<td>반도체 통제·바이오시밀러 법안 서명 <span class="src">예정·확인 필요</span></td>
+<td><span class="star">⭐⭐⭐⭐</span></td>
+<td>반도체·바이오</td>
+<td>서명 여부와 중국의 보복</td>
+</tr>
+<tr>
+<td>연말</td>
+<td>삼성전자·SK하이닉스 중국 공장 장비 반입 허가 만료</td>
+<td><span class="star">⭐⭐⭐⭐</span></td>
+<td>반도체</td>
+<td>내년 허가 연장</td>
+</tr>
+<tr>
+<td>1/6~9</td>
+<td>CES 2027 (라스베이거스)</td>
+<td><span class="star">⭐⭐⭐⭐</span></td>
+<td>로봇·자동차</td>
+<td>현대차그룹 로봇 전략</td>
+</tr>
+<tr>
+<td>1/8(금)</td>
+<td>삼성전자 4분기 잠정실적 <span class="src">예정·확인 필요</span></td>
+<td><span class="star">⭐⭐⭐⭐⭐</span></td>
+<td>반도체</td>
+<td>낮아진 눈높이 충족 여부</td>
+</tr>
+</tbody>
+</table></div></section><section class="card" id="s6"><h2><span class="num">6</span>선취매 관찰 후보 (투자 권유 아님 — 관찰용)</h2><div class="tbl"><table>
+<thead>
+<tr>
+<th>종목</th>
+<th>연결 이벤트(날짜)</th>
+<th>근거(수급·차트·뉴스)</th>
+<th>리스크 / 무효화 조건</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>셀트리온</td>
+<td>바이오시밀러 법안 서명(연내, 예정·확인 필요)</td>
+<td><span class="up">+2.41%</span>로 삼성에피스홀딩스보다 덜 올랐다. 외국인 순매수 유입<span class="src">추정</span></td>
+<td>20일선(약 217,600원) 아래라 추세 확인 전이다. 오늘 저가 207,000원 이탈 시 무효</td>
+</tr>
+<tr>
+<td>한화에어로스페이스</td>
+<td>중동 긴장, 방공 수출 확대</td>
+<td>이틀 연속 상승, 어제 8,612억 원 계약, 20일선 위</td>
+<td>중동 휴전 소식에 취약하다. 오늘 저가 700,000원 이탈 시 무효</td>
+</tr>
+<tr>
+<td>기아</td>
+<td>CES 2027(1/6~9)</td>
+<td><span class="up">+2.62%</span>, 현대차보다 덜 올랐고 기관 매수<span class="src">추정</span>. 60일선(약 101,500원) 위</td>
+<td>그룹주 차익 매물이 변수. 60일선을 다시 깨면 무효</td>
+</tr>
+<tr>
+<td>삼성전자</td>
+<td>배당 매수 마감(12/28), 잠정실적(1/8 예정·확인 필요)</td>
+<td>오늘 저가 178,000원으로 어제 저가 177,300원은 지켰다. 기관 매수<span class="src">추정</span></td>
+<td>20일선 안착에 또 실패했다. 177,300원 이탈 시 무효, 182,600원 회복 뒤 접근이 유리</td>
+</tr>
+</tbody>
+</table></div>
+<p>SK하이닉스는 어제 제시한 기준인 1,202,000원을 깨고 1,182,000원에 마쳐 후보에서 뺐다.</p>
+<blockquote>
+<p>내일은 먼저 사기보다 확인이 우선이다. 코스피 5,150과 코스닥 745, 외국인 매도 5,000억 원 안쪽을 확인한 뒤 나눠서 접근하고, PCE 발표 전에는 비중을 크게 늘리지 않는다.</p>
+</blockquote></section>
+<div class="foot">투자 판단의 참고 자료이며 투자 권유가 아닙니다.</div>
+</div></body></html>
