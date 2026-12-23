@@ -973,6 +973,7 @@
 {"t": "12:00", "m": "전자신문", "h": "[AI·클라우드 네이티브 서밋] 베스핀글로벌, 에이전틱 AI로 사이버 복원력 강화", "u": "https://www.etnews.com/20261223000022", "f": "etnews"}
 {"t": "12:00", "m": "전자신문", "h": "[AI·클라우드 네이티브 서밋] 메가존클라우드 “AI 에이전트 시대, 인프라 핵심은 통제·컨텍스트·기반”", "u": "https://www.etnews.com/20261223000021", "f": "etnews"}
 {"t": "12:00", "m": "한국경제", "h": "55만원짜리 패딩의 굴욕…영하 1도서 입혔더니 '대반전'", "u": "https://www.hankyung.com/article/202612237579g", "f": "hk_eco"}
+{"t": "12:00", "m": "파이낸셜뉴스", "h": "내년부터 운용사 유튜브 신규 ETF 광고도 사전심사…'뒷광고' 점검 강화", "u": "https://www.fnnews.com/news/202612231151232949", "f": "fn"}
 {"t": "12:01", "m": "코인리더스", "h": "[청산 리포트] 비트코인(BTC) 숏 72% 청산…세 코인 하루 5억1,571만달러", "u": "https://www.coinreaders.com/280688", "f": "coinr"}
 {"t": "12:02", "m": "코인리더스", "h": "HTX리서치 “일본 금리 인상에 엔화 급등하면 BTC 매도 압력 커질 수 있어”", "u": "https://www.coinreaders.com/280690", "f": "coinr"}
 {"t": "12:02", "m": "코인리더스", "h": "빗썸, 네오 N3 네트워크 계열 2종 입출금 일시 중지", "u": "https://www.coinreaders.com/280689", "f": "coinr"}
@@ -1097,14 +1098,29 @@
 {"t": "14:00", "m": "뉴시스", "h": "부유식 원전 상용화 대비…원안위, 해수부와 해양 SMR 규제체계 마련", "u": "https://www.newsis.com/view/NISX20261223_0003920749", "f": "nsis_e"}
 {"t": "14:00", "m": "이데일리", "h": "‘국민주’ 삼성전자 배당 받으려면 언제까지 사야 하나", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03899926645681472", "f": "edaily"}
 {"t": "14:00", "m": "전자신문", "h": "[AI·SW마에스트로 창업 우수팀] ④Q.E.D., 수학 풀이 막힌 지점 AI가 진단…앱 '푸리' 유료화 성과", "u": "https://www.etnews.com/20261223000315", "f": "etnews"}
+{"t": "14:00", "m": "코인리더스", "h": "가렛 진, $138만 BNB 바이낸스 입금", "u": "https://www.coinreaders.com/280725", "f": "coinr"}
 {"t": "14:01", "m": "연합뉴스", "h": "평창군, 인구감소 대응 5개년 계획 마련…정주여건 개선 추진", "u": "https://www.yna.co.kr/view/AKR20261223047600062", "f": "yna_eco"}
 {"t": "14:01", "m": "동아일보", "h": "마인드코브, 거제 수해 주민·아동 겨울나기에 1000만원 상당 이불 후원", "u": "https://www.donga.com/news/Economy/article/all/20261223/135254478/1", "f": "donga"}
 {"t": "14:01", "m": "디지털애셋", "h": "미국 이더리움 현물 ETF, 하루새 3250만달러 순유출", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45131", "f": "dasset"}
 {"t": "14:01", "m": "디지털애셋", "h": "미국 비트코인 현물 ETF, 하루새 7730만달러 순유출", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45130", "f": "dasset"}
 {"t": "14:02", "m": "연합뉴스", "h": "바디프랜드, 치료보조기기 분야 특허출원 1위", "u": "https://www.yna.co.kr/view/AKR20261223106400030", "f": "yna_eco"}
+{"t": "14:05", "m": "코인리더스", "h": "바이낸스 XRP 입금 지갑, 출금보다 1.9만개 많아", "u": "https://www.coinreaders.com/280726", "f": "coinr"}
 {"t": "14:06", "m": "연합뉴스", "h": "전북 각계 \"공공기관 15곳 이전 환영…실질적인 발전 대책 필요\"", "u": "https://www.yna.co.kr/view/AKR20261223105600055", "f": "yna_eco"}
 {"t": "14:06", "m": "파이낸셜뉴스", "h": "코스피 5200선 지켰지만 상승폭 축소…외국인 '팔자' 전환[fn오후시황]", "u": "https://www.fnnews.com/news/202612231359289531", "f": "fn"}
 {"t": "14:06", "m": "뉴시스", "h": "이지스, 인니 기후변화 대응 플랫폼 구축 사업 수주", "u": "https://www.newsis.com/view/NISX20261223_0003921203", "f": "nsis_b"}
 {"t": "14:06", "m": "이데일리", "h": "바이오플러스, 자회사 매각해 585억 확보…3년 만에 12.5배 회수", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=03916326645681472", "f": "edaily"}
 {"t": "14:07", "m": "파이낸셜뉴스", "h": "AI 에이전트에 주식 투자 맡겼더니… 투자금 3분의 1 날렸다", "u": "https://www.fnnews.com/news/202612231327467973", "f": "fn"}
 {"t": "14:07", "m": "뉴시스", "h": "키움증권, 퇴직연금 전용 ELS 첫 출시…최고 연 13.1% 수익 추구", "u": "https://www.newsis.com/view/NISX20261223_0003921220", "f": "nsis_b"}
+{"t": "14:08", "m": "연합뉴스", "h": "英 총리 \"中 '국정 방향성' 우리는 부족\"…야권 반발", "u": "https://www.yna.co.kr/view/AKR20261223107600009", "f": "yna_int"}
+{"t": "14:09", "m": "조선비즈", "h": "지방 이전에 희비 갈린 금융권… 상호금융 ‘반발’, 금감원·국책은행 ‘안도’", "u": "https://biz.chosun.com/stock/finance/2026/12/23/HLAP5PMVWZE57GIVMZIOK266AQ/", "f": "cbiz"}
+{"t": "14:09", "m": "뉴시스", "h": "영우디에스피, 반도체 웨이퍼 검사장비 첫 출하", "u": "https://www.newsis.com/view/NISX20261223_0003921229", "f": "nsis_b"}
+{"t": "14:11", "m": "연합뉴스", "h": "의정부시, 지방세 등 체납액 징수 100억원 돌파", "u": "https://www.yna.co.kr/view/AKR20261223108600060", "f": "yna_eco"}
+{"t": "14:11", "m": "매일경제", "h": "[단독]토종 PEF 전주행 신호탄···10조 굴리는 IMM PE도 사무소 연다", "u": "https://www.mk.co.kr/news/stock/12241194", "f": "mk_stk"}
+{"t": "14:13", "m": "동아일보", "h": "한일시멘트, 대한민국 최우량기업대상 수상…“기술혁신 성과 인정”", "u": "https://www.donga.com/news/Economy/article/all/20261223/135254622/1", "f": "donga"}
+{"t": "14:14", "m": "뉴시스", "h": "DSRV, 도플러 파이낸스와 맞손…글로벌 금융기관 RWA 시장 공략", "u": "https://www.newsis.com/view/NISX20261223_0003921233", "f": "nsis_b"}
+{"t": "14:15", "m": "동아일보", "h": "퓨잇-스카일로, 위성 기반 긴급통신 솔루션 개발 협력", "u": "https://www.donga.com/news/Economy/article/all/20261223/135253794/1", "f": "donga"}
+{"t": "14:15", "m": "이데일리", "h": "반등을 기대하기 전에 점검해야 할 신용미수대환 조건", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=33908646645681472", "f": "edaily"}
+{"t": "14:16", "m": "파이낸셜뉴스", "h": "\"글로벌에스엠, 보유 현금이 시총 웃돌아…로봇 부품 양산 주목\"", "u": "https://www.fnnews.com/news/202612231334359593", "f": "fn"}
+{"t": "14:16", "m": "파이낸셜뉴스", "h": "키움증권, 퇴직연금 전용 ELS 2종 첫 출시…최고 연 13.1% 추구", "u": "https://www.fnnews.com/news/202612231345301019", "f": "fn"}
+{"t": "14:17", "m": "블록미디어", "h": "비트코인 현물 ETF, 하루 7738만달러 순유출…비트와이즈 자금 이탈 주도", "u": "https://www.blockmedia.co.kr/archives/1182779?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "14:18", "m": "파이낸셜뉴스", "h": "빗썸 'AI 트레이드 킷', 출시 5개월여 만에 거래대금 1조원 돌파", "u": "https://www.fnnews.com/news/202612231338428246", "f": "fn"}
