@@ -1103,6 +1103,7 @@
 {"t": "14:01", "m": "동아일보", "h": "마인드코브, 거제 수해 주민·아동 겨울나기에 1000만원 상당 이불 후원", "u": "https://www.donga.com/news/Economy/article/all/20261223/135254478/1", "f": "donga"}
 {"t": "14:01", "m": "디지털애셋", "h": "미국 이더리움 현물 ETF, 하루새 3250만달러 순유출", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45131", "f": "dasset"}
 {"t": "14:01", "m": "디지털애셋", "h": "미국 비트코인 현물 ETF, 하루새 7730만달러 순유출", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45130", "f": "dasset"}
+{"t": "14:01", "m": "한국경제", "h": "2027년 증시, 버블의 마지막 기회와 가장 큰 위험", "u": "https://www.hankyung.com/article/202612189249i", "f": "hk_fin"}
 {"t": "14:02", "m": "연합뉴스", "h": "바디프랜드, 치료보조기기 분야 특허출원 1위", "u": "https://www.yna.co.kr/view/AKR20261223106400030", "f": "yna_eco"}
 {"t": "14:05", "m": "코인리더스", "h": "바이낸스 XRP 입금 지갑, 출금보다 1.9만개 많아", "u": "https://www.coinreaders.com/280726", "f": "coinr"}
 {"t": "14:06", "m": "연합뉴스", "h": "전북 각계 \"공공기관 15곳 이전 환영…실질적인 발전 대책 필요\"", "u": "https://www.yna.co.kr/view/AKR20261223105600055", "f": "yna_eco"}
@@ -1118,6 +1119,7 @@
 {"t": "14:11", "m": "매일경제", "h": "[단독]토종 PEF 전주행 신호탄···10조 굴리는 IMM PE도 사무소 연다", "u": "https://www.mk.co.kr/news/stock/12241194", "f": "mk_stk"}
 {"t": "14:13", "m": "동아일보", "h": "한일시멘트, 대한민국 최우량기업대상 수상…“기술혁신 성과 인정”", "u": "https://www.donga.com/news/Economy/article/all/20261223/135254622/1", "f": "donga"}
 {"t": "14:14", "m": "뉴시스", "h": "DSRV, 도플러 파이낸스와 맞손…글로벌 금융기관 RWA 시장 공략", "u": "https://www.newsis.com/view/NISX20261223_0003921233", "f": "nsis_b"}
+{"t": "14:14", "m": "한국경제", "h": "[오후시황]외국인 다시 '매도' 전환, 기관이 받아내…LS에코에너지 '상한가'", "u": "https://www.hankyung.com/article/202612237953i", "f": "hk_fin"}
 {"t": "14:15", "m": "동아일보", "h": "퓨잇-스카일로, 위성 기반 긴급통신 솔루션 개발 협력", "u": "https://www.donga.com/news/Economy/article/all/20261223/135253794/1", "f": "donga"}
 {"t": "14:15", "m": "이데일리", "h": "반등을 기대하기 전에 점검해야 할 신용미수대환 조건", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=33908646645681472", "f": "edaily"}
 {"t": "14:16", "m": "파이낸셜뉴스", "h": "\"글로벌에스엠, 보유 현금이 시총 웃돌아…로봇 부품 양산 주목\"", "u": "https://www.fnnews.com/news/202612231334359593", "f": "fn"}
@@ -1140,9 +1142,31 @@
 {"t": "14:25", "m": "연합뉴스", "h": "경영난 딛고 일어선 국악기 업체…소상공인 재기에 3천153억", "u": "https://www.yna.co.kr/view/AKR20261223109700002", "f": "yna_eco"}
 {"t": "14:25", "m": "매일경제", "h": "“스캔들 터지자 사라졌다”…‘젠슨 황’ 불륜녀 앨리스 황이 설립한 이 회사", "u": "https://www.mk.co.kr/news/world/12241205", "f": "mk_int"}
 {"t": "14:26", "m": "연합뉴스", "h": "한은 노조, 세종 이전 발표에 반발…\"정부에 전면전 선포\"(종합2보)", "u": "https://www.yna.co.kr/view/AKR20261223040852002", "f": "yna_eco"}
+{"t": "14:26", "m": "매일경제", "h": "수도권 집값 뛸 때 지방은 제자리…가계 빚 부담마저 역전", "u": "https://www.mk.co.kr/news/economy/12241208", "f": "mk_eco"}
 {"t": "14:27", "m": "경향신문", "h": "하나금융, 참전유공자에 겨울나기 물품 지원", "u": "https://www.khan.co.kr/article/202612231427011/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "14:27", "m": "경향신문", "h": "한은 “금리 0.75%p 인상시 1년 후 서울 아파트값 10% 하락 효과”", "u": "https://www.khan.co.kr/article/202612231427001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "14:28", "m": "연합뉴스", "h": "[바이오스냅] 메디스비 '로보암', 식약처 의료기기 제조인증 획득", "u": "https://www.yna.co.kr/view/AKR20261223109400017", "f": "yna_eco"}
 {"t": "14:28", "m": "코인리더스", "h": "비트코인 역사적 바닥 신호 떴다…그런데 왜 추가 폭락 경고하나?", "u": "https://www.coinreaders.com/280729", "f": "coinr"}
 {"t": "14:29", "m": "동아일보", "h": "“인류를 죽이거나 지배하지 말라”…앤스로픽, AI 헌법 개정", "u": "https://www.donga.com/news/It/article/all/20261223/135254593/2", "f": "donga"}
+{"t": "14:29", "m": "코인리더스", "h": "하이퍼리퀴드, 30일간 $8850만 HYPE 바이백", "u": "https://www.coinreaders.com/280731", "f": "coinr"}
+{"t": "14:29", "m": "코인리더스", "h": "업비트, 만트라 입출금 일시 중단", "u": "https://www.coinreaders.com/280730", "f": "coinr"}
 {"t": "14:30", "m": "뉴시스", "h": "'재테크 변질' 특공 빼고 물심 지원…지방行 당근책 될까[공공기관 이전]", "u": "https://www.newsis.com/view/NISX20261223_0003921095", "f": "nsis_e"}
+{"t": "14:30", "m": "연합뉴스", "h": "지식재산처, 지식재산 투자 선도기관 20곳 선정", "u": "https://www.yna.co.kr/view/AKR20261223038900063", "f": "yna_eco"}
+{"t": "14:30", "m": "연합뉴스", "h": "[연합뉴스 이 시각 헤드라인] - 14:30", "u": "https://www.yna.co.kr/view/AKR20261223107500011", "f": "yna_eco"}
+{"t": "14:30", "m": "동아일보", "h": "파업·소송에 삭발식 열고 청와대 행진…2차 지방이전 공공기관 반발 확산", "u": "https://www.donga.com/news/Society/article/all/20261223/135254784/1", "f": "donga"}
+{"t": "14:31", "m": "연합뉴스", "h": "H&Q 이어 IMM도 내달 국민연금 곁으로…사모펀드도 전주행 확대", "u": "https://www.yna.co.kr/view/AKR20261223113600008", "f": "yna_mkt"}
+{"t": "14:31", "m": "뉴시스", "h": "노동계, '속도전'에 반발…\"노정협의 보장해야\"[공공기관 이전]", "u": "https://www.newsis.com/view/NISX20261223_0003921218", "f": "nsis_e"}
+{"t": "14:31", "m": "뉴시스", "h": "前금통위원들 \"한은 지방 이전시 정책 효율성 크게 훼손\"[공공기관 이전]", "u": "https://www.newsis.com/view/NISX20261223_0003921287", "f": "nsis_b"}
+{"t": "14:32", "m": "연합뉴스", "h": "두 아들 징집 피해 한국 온 러시아 가장에 치료비 온정", "u": "https://www.yna.co.kr/view/AKR20261223112300051", "f": "yna_int"}
+{"t": "14:32", "m": "헤럴드경제", "h": "신복위 노조, 세종 이전에 반발 “지방 이전 비용 취약채무자에 전가 우려”", "u": "https://biz.heraldcorp.com/article/10978574", "f": "herald"}
+{"t": "14:33", "m": "동아일보", "h": "IBK기업은행, 中企 근로자-가족에 29억 지원…수혜자 “받은 도움, 사회에 환원할 것”", "u": "https://www.donga.com/news/Economy/article/all/20261223/135254921/1", "f": "donga"}
+{"t": "14:33", "m": "뉴시스", "h": "\"너무 참담하다\" \"한숨 돌렸다\"…지방이전에 금융권 희비 교차(종합)[공공기관 지방이전]", "u": "https://www.newsis.com/view/NISX20261223_0003921245", "f": "nsis_b"}
+{"t": "14:34", "m": "연합뉴스", "h": "금융기관 지방 이전에 엇갈린 희비…노조 반발 잇따라(종합)", "u": "https://www.yna.co.kr/view/AKR20261223085251002", "f": "yna_eco"}
+{"t": "14:34", "m": "매일경제", "h": "실손보험료 9% 오르는데…자동차보험료는 1% 내린다", "u": "https://www.mk.co.kr/news/economy/12241215", "f": "mk_eco"}
+{"t": "14:35", "m": "매일경제", "h": "올들어 출생아 24.3만명...7년 만에 최다", "u": "https://www.mk.co.kr/news/economy/12241222", "f": "mk_eco"}
+{"t": "14:35", "m": "동아일보", "h": "스페이스X, 세계 첫 로켓 1·2단 모두 회수…韓은 2033년 1단 회수 도전", "u": "https://www.donga.com/news/Economy/article/all/20261223/135254432/1", "f": "donga"}
+{"t": "14:35", "m": "헤럴드경제", "h": "前 금통위원들도 나섰다…“한은, 금융·경제 중심지에 위치해야” 지방 이전 반발", "u": "https://biz.heraldcorp.com/article/10978577", "f": "herald"}
+{"t": "14:35", "m": "블록미디어", "h": "은행 인가 특혜 논란에 저스틴 선 소송까지…트럼프 WLFI ‘첩첩산중’", "u": "https://www.blockmedia.co.kr/archives/1182753?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "14:35", "m": "코인리더스", "h": "싱가포르 DBS 은행, OKX에 $289만 ETH 입금", "u": "https://www.coinreaders.com/280732", "f": "coinr"}
+{"t": "14:36", "m": "서울경제", "h": "카카오뱅크, 제휴 증권사 금융상품 판매액 1조 돌파", "u": "https://www.sedaily.com/article/20130263", "f": "sed"}
+{"t": "14:36", "m": "서울경제", "h": "[부고] 성회용씨(에이팩트 이사회의장) 장인상", "u": "https://www.sedaily.com/article/20130262", "f": "sed"}
