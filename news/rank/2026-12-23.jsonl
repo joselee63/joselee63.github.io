@@ -872,6 +872,7 @@
 {"t": "11:26", "m": "코인리더스", "h": "Hut8, 팔콘엑스에 1623 BTC 입금", "u": "https://www.coinreaders.com/280679", "f": "coinr"}
 {"t": "11:27", "m": "매일경제", "h": "AI 투자 광풍 1년…반도체주는 웃고 빅테크는 시험대", "u": "https://www.mk.co.kr/news/stock/12241120", "f": "mk_stk"}
 {"t": "11:27", "m": "매일경제", "h": "오토바이 뺏으려고…‘숲에서 5명 시신 발견’ 사형 선고받은 태국인 2명", "u": "https://www.mk.co.kr/news/world/12241121", "f": "mk_int"}
+{"t": "11:28", "m": "한국경제", "h": "\"CJ대한통운 주식 두배 된다\" 택배업계 수익성 회복 기대 이유는?", "u": "https://www.hankyung.com/article/202612237553i", "f": "hk_fin"}
 {"t": "11:29", "m": "연합뉴스", "h": "농협·수협 노조, 공공기관 이전 포함에 반발…\"계획 철회하라\"", "u": "https://www.yna.co.kr/view/AKR20261223080900030", "f": "yna_eco"}
 {"t": "11:29", "m": "연합뉴스", "h": "세종, 한은·예보 등 공공기관 이전 환영…\"행정수도 완성 동력\"", "u": "https://www.yna.co.kr/view/AKR20261223081000063", "f": "yna_eco"}
 {"t": "11:29", "m": "뉴시스", "h": "공공기관도 아닌 농협중앙회 전북행…법 개정부터 '첩첩산중' [공공기관 이전]", "u": "https://www.newsis.com/view/NISX20261223_0003920736", "f": "nsis_e"}
@@ -969,14 +970,23 @@
 {"t": "12:00", "m": "전자신문", "h": "[AI·클라우드 네이티브 서밋] 베스핀글로벌, 에이전틱 AI로 사이버 복원력 강화", "u": "https://www.etnews.com/20261223000022", "f": "etnews"}
 {"t": "12:00", "m": "전자신문", "h": "[AI·클라우드 네이티브 서밋] 메가존클라우드 “AI 에이전트 시대, 인프라 핵심은 통제·컨텍스트·기반”", "u": "https://www.etnews.com/20261223000021", "f": "etnews"}
 {"t": "12:01", "m": "코인리더스", "h": "[청산 리포트] 비트코인(BTC) 숏 72% 청산…세 코인 하루 5억1,571만달러", "u": "https://www.coinreaders.com/280688", "f": "coinr"}
+{"t": "12:02", "m": "코인리더스", "h": "HTX리서치 “일본 금리 인상에 엔화 급등하면 BTC 매도 압력 커질 수 있어”", "u": "https://www.coinreaders.com/280690", "f": "coinr"}
+{"t": "12:02", "m": "코인리더스", "h": "빗썸, 네오 N3 네트워크 계열 2종 입출금 일시 중지", "u": "https://www.coinreaders.com/280689", "f": "coinr"}
 {"t": "12:04", "m": "뉴시스", "h": "공공기관 떠난 땅에 집 짓는다…공급 예정지 5곳 먼저 옮겨[공공기관 이전]", "u": "https://www.newsis.com/view/NISX20261223_0003921042", "f": "nsis_e"}
 {"t": "12:05", "m": "뉴시스", "h": "LH, 수도권 민간택지 미분양 매입확약…PF 부담 낮춰 조기착공 유도", "u": "https://www.newsis.com/view/NISX20261223_0003920983", "f": "nsis_e"}
 {"t": "12:06", "m": "뉴시스", "h": "주산연 \"내년 전국 집값 0.6% 하락…서울은 0.5% 상승\"", "u": "https://www.newsis.com/view/NISX20261223_0003920778", "f": "nsis_e"}
+{"t": "12:06", "m": "코인리더스", "h": "바이낸스·BNB 체인, 대만 대형 금융지주 KGI와 MOU… RWA 토큰화 공동 모색", "u": "https://www.coinreaders.com/280692", "f": "coinr"}
+{"t": "12:09", "m": "코인리더스", "h": "ETH 대규모 손실 속 비트마인 톰 리 회장 연 1.88억 달러 보수 지급 논란", "u": "https://www.coinreaders.com/280691", "f": "coinr"}
 {"t": "12:11", "m": "연합뉴스", "h": "쏘카 \"자회사 나인투원 주식 250억원에 추가취득…지분율 100%\"", "u": "https://www.yna.co.kr/view/AKR20261223090900008", "f": "yna_eco"}
 {"t": "12:12", "m": "뉴시스", "h": "'실세' 이찬진의 힘?…'서울 금감원-세종 한은' 운명 왜 갈렸나", "u": "https://www.newsis.com/view/NISX20261223_0003921046", "f": "nsis_b"}
 {"t": "12:13", "m": "경향신문", "h": "한·에콰도르 FTA 28일 발효…한국산 라면 관세 닷새 만에 30%→24%", "u": "https://www.khan.co.kr/article/202612231213001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
 {"t": "12:13", "m": "뉴시스", "h": "경마장 갈 곳 못 정했는데 본사는 영천행…마사회 '이중 이전' 부담 [공공기관 이전]", "u": "https://www.newsis.com/view/NISX20261223_0003920850", "f": "nsis_e"}
 {"t": "12:14", "m": "동아일보", "h": "청사진 넘어 실제 차량 구현으로… 현대차그룹, ‘Pleos 27’ 참가자 모집", "u": "https://www.donga.com/news/Economy/article/all/20261223/135253945/1", "f": "donga"}
 {"t": "12:15", "m": "디지털애셋", "h": "40% of South Korean Banks and Securities Firms Plan to Increase Equity Investments in Crypto Exchanges", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45129", "f": "dasset"}
+{"t": "12:15", "m": "연합뉴스", "h": "[바이오스냅] 식품의약품안전평가원, 첨단 바이오의약 가이드라인 마련", "u": "https://www.yna.co.kr/view/AKR20261223085600017", "f": "yna_eco"}
 {"t": "12:16", "m": "동아일보", "h": "차량용 부품 다듬어 우주 찍었다…LG이노텍, 지구 촬영 첫 성공", "u": "https://www.donga.com/news/Economy/article/all/20261223/135253957/1", "f": "donga"}
+{"t": "12:18", "m": "코인리더스", "h": "분석 \"AI 대기업 보안 감사업체 인수, 암호화폐 보안 레이어 통제 목적\"", "u": "https://www.coinreaders.com/280693", "f": "coinr"}
 {"t": "12:19", "m": "동아일보", "h": "자전거·장난감에 손편지 더했다…한국농어촌공사, 연말 지역사회 나눔활동 전개", "u": "https://www.donga.com/news/Economy/article/all/20261223/135253966/1", "f": "donga"}
+{"t": "12:23", "m": "연합뉴스", "h": "상장사 감사위·외부감사인 소통 확대…\"작년 평균 3.95회\"", "u": "https://www.yna.co.kr/view/AKR20261223091200008", "f": "yna_eco"}
+{"t": "12:23", "m": "블록미디어", "h": "비트코인 5만달러 뚫어도 안심 못 한다… 과거 급락장 절반은 다시 추락", "u": "https://www.blockmedia.co.kr/archives/1182696?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "12:25", "m": "매일경제", "h": "“배당금으로 노후 월세 번다”…직장인 울리는 ETF 등 광고 ‘확’ 뜯어고친다", "u": "https://www.mk.co.kr/news/economy/12241142", "f": "mk_eco"}
