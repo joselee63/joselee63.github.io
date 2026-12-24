@@ -1302,6 +1302,7 @@
 {"t": "17:00", "m": "연합뉴스", "h": "국고채 금리 대체로 하락…\"미래기금 수급 기대\"(종합)", "u": "https://www.yna.co.kr/view/AKR20261224142451008", "f": "yna_eco"}
 {"t": "17:00", "m": "조선비즈", "h": "더라미, 경영권 매각 추진… 탄탄한 재무에도 ‘몸값’이 걸림돌", "u": "https://biz.chosun.com/stock/market_trend/2026/12/24/QANFT4CMURBYLAWGRLK5IIHC7Y/", "f": "cbiz"}
 {"t": "17:00", "m": "한국경제", "h": "엔비디아 신형 루빈 임대료 시간당 6.8달러…AI 반도체 가격의 비밀 [김주완의 글로벌머니 X파일]", "u": "https://www.hankyung.com/article/202612240535i", "f": "hk_eco"}
+{"t": "17:00", "m": "한국경제", "h": "외국인 던지고 기관 받았다…코스피 좌우하는 수급의 힘", "u": "https://www.hankyung.com/article/202612241062i", "f": "hk_fin"}
 {"t": "17:04", "m": "뉴시스", "h": "한은, 다음달 최대 7.4조원 규모 통안증권 발행", "u": "https://www.newsis.com/view/NISX20261224_0003923569", "f": "nsis_b"}
 {"t": "17:04", "m": "조선비즈", "h": "KB증권, 조직개편 단행…AI·디지털 강화하고 IB 사업 재편", "u": "https://biz.chosun.com/stock/stock_general/2026/12/24/OMCBJUFPQNFS7BN5E3DC7NV6KU/", "f": "cbiz"}
 {"t": "17:05", "m": "연합뉴스", "h": "육일씨엔에쓰 \"종속회사 컴버스테크 주식 28억원에 추가취득\"", "u": "https://www.yna.co.kr/view/AKR20261224148900008", "f": "yna_eco"}
@@ -1354,6 +1355,7 @@
 {"t": "17:29", "m": "연합뉴스", "h": "내년 1월 국고채 15조5천억원 발행…재정증권은 미발행", "u": "https://www.yna.co.kr/view/AKR20261224153100002", "f": "yna_eco"}
 {"t": "17:29", "m": "한국경제", "h": "\"성탄절엔 AI 개발 경쟁 휴전하자\"", "u": "https://www.hankyung.com/article/2026122412881", "f": "hk_int"}
 {"t": "17:30", "m": "이데일리", "h": "에이비온, 13억달러 규모 항체 치료제 기술이전 계약 해지", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04631366645681800", "f": "edaily"}
+{"t": "17:30", "m": "한국경제", "h": "올해 자사주 산 상장사 임원, 10명 중 7명이 손실", "u": "https://www.hankyung.com/article/2026122412981", "f": "hk_fin"}
 {"t": "17:32", "m": "한국경제", "h": "\"쿠바에는 석유가 없다\"던 트럼프…공습·암살 카드 꺼내나", "u": "https://www.hankyung.com/article/2026122412767", "f": "hk_int"}
 {"t": "17:32", "m": "뉴시스", "h": "냉장고 멈추고 공장 섰다…AI발 사이버 위협 내년 더 커진다", "u": "https://www.newsis.com/view/NISX20261224_0003923357", "f": "nsis_e"}
 {"t": "17:32", "m": "이데일리", "h": "[인사]KB자산운용", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04641206645681800", "f": "edaily"}
@@ -1365,7 +1367,36 @@
 {"t": "17:35", "m": "매일경제", "h": "美 규제 완화 … 훈풍 올라탄 삼성에피스", "u": "https://www.mk.co.kr/news/stock/12242488", "f": "mk_stk"}
 {"t": "17:35", "m": "매일경제", "h": "개인투자용 국채 발행 … 내달 2800억 역대최대", "u": "https://www.mk.co.kr/news/economy/12242490", "f": "mk_eco"}
 {"t": "17:36", "m": "한국경제", "h": "\"외계인 만나러 간다\"…싱가포르 버스 45대 들이받아", "u": "https://www.hankyung.com/article/202612240938H", "f": "hk_int"}
+{"t": "17:36", "m": "한국경제", "h": "미래대응기금 증시 유입 효과?…기관, 삼전닉스 1.5조 쓸어담아", "u": "https://www.hankyung.com/article/2026122413131", "f": "hk_fin"}
 {"t": "17:37", "m": "매일경제", "h": "베네수 대통령 생포하더니 이젠 쿠바 압박…살해 검토까지 한다는 트럼프", "u": "https://www.mk.co.kr/news/world/12242493", "f": "mk_int"}
 {"t": "17:37", "m": "서울경제", "h": "[단독] 예보 사장 “이전 기준 납득 어려워…서울 남아야”", "u": "https://www.sedaily.com/article/20130914", "f": "sed"}
+{"t": "17:37", "m": "한국경제", "h": "코스피, 외국인 수급 동조화 '역대 최고'", "u": "https://www.hankyung.com/article/2026122413121", "f": "hk_fin"}
 {"t": "17:38", "m": "한국경제", "h": "美, 동맹국 기술이전 규제 완화…K방산 수출 빗장 풀렸다", "u": "https://www.hankyung.com/article/2026122413261", "f": "hk_int"}
 {"t": "17:38", "m": "이데일리", "h": "“97만 교육가족 재산권 지킨다”…교직원공제회 노사 '강제 지방이전 반대' 한목소리", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04667446645681800", "f": "edaily"}
+{"t": "17:39", "m": "파이낸셜뉴스", "h": "KB증권, AI·디지털본부 대표 직속으로…IB 2그룹 체제 재편", "u": "https://www.fnnews.com/news/202612241733474282", "f": "fn"}
+{"t": "17:40", "m": "매일경제", "h": "트럼프 \"보호 받으려면 美제품 사라\"", "u": "https://www.mk.co.kr/news/world/12242507", "f": "mk_int"}
+{"t": "17:40", "m": "매일경제", "h": "미중 사이에 낀 韓반도체 …'매치법' 中공장 예외 적용 주목", "u": "https://www.mk.co.kr/news/world/12242508", "f": "mk_int"}
+{"t": "17:40", "m": "뉴시스", "h": "교직원공제회 이사장도 지방이전 유감 표명…\"노사 한마음으로 대응\"", "u": "https://www.newsis.com/view/NISX20261224_0003923583", "f": "nsis_b"}
+{"t": "17:40", "m": "뉴시스", "h": "KB금융, AI·디지털에 힘 실은 조직개편…'리딩 플랫폼' 도약 속도", "u": "https://www.newsis.com/view/NISX20261224_0003923641", "f": "nsis_b"}
+{"t": "17:42", "m": "연합뉴스", "h": "일본은행 총재 \"AI 동향, 금리인상 시기·속도 결정시 중요변수\"", "u": "https://www.yna.co.kr/view/AKR20261224156600073", "f": "yna_int"}
+{"t": "17:42", "m": "매일경제", "h": "학생들이 정권 바꾼 세르비아 … 새 총리에 前 중앙은행 총재", "u": "https://www.mk.co.kr/news/world/12242526", "f": "mk_int"}
+{"t": "17:42", "m": "매일경제", "h": "佛, 대선 일주일 앞당겨 노동절 집회 변수 '차단'", "u": "https://www.mk.co.kr/news/world/12242523", "f": "mk_int"}
+{"t": "17:42", "m": "매일경제", "h": "자산 불평등 요인 94%가 '부동산'… 주식 불려도 못 따라잡아", "u": "https://www.mk.co.kr/news/economy/12242531", "f": "mk_eco"}
+{"t": "17:42", "m": "매일경제", "h": "[포토] 신한은행, 장나라와 '유기동물 사랑 나눔'", "u": "https://www.mk.co.kr/news/economy/12242512", "f": "mk_eco"}
+{"t": "17:43", "m": "매일경제", "h": "[단독] 첫돌 앞둔 기획처, 몸집 키운다…1급 재정관리관 부활 추진", "u": "https://www.mk.co.kr/news/economy/12242549", "f": "mk_eco"}
+{"t": "17:43", "m": "조선비즈", "h": "예보·서울보증보험 간부, 지방 이전 반발… “이전 결정 철회하라”", "u": "https://biz.chosun.com/stock/finance/2026/12/24/XGDW7SE6UJEXZJ7BMEGLZTKJBU/", "f": "cbiz"}
+{"t": "17:44", "m": "뉴시스", "h": "서한, 1838억 규모 주상복합 신축공사 수주", "u": "https://www.newsis.com/view/NISX20261224_0003923653", "f": "nsis_b"}
+{"t": "17:46", "m": "연합뉴스", "h": "中관영매체 일제히 장진호 전투 부각…\"오늘은 승리 76주년\"", "u": "https://www.yna.co.kr/view/AKR20261224157100083", "f": "yna_int"}
+{"t": "17:46", "m": "매일경제", "h": "美中 무역휴전, 6개월 살얼음판 연장", "u": "https://www.mk.co.kr/news/world/12242556", "f": "mk_int"}
+{"t": "17:46", "m": "뉴시스", "h": "[인사]KB자산운용", "u": "https://www.newsis.com/view/NISX20261224_0003923651", "f": "nsis_b"}
+{"t": "17:48", "m": "이데일리", "h": "KB증권, 핵심사업 강화·성장동력 확보차 조직개편 단행", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04710086645681800", "f": "edaily"}
+{"t": "17:49", "m": "매일경제", "h": "[포토] 농협銀·신보 '상생' … 청년창업 금융지원", "u": "https://www.mk.co.kr/news/economy/12242573", "f": "mk_eco"}
+{"t": "17:49", "m": "매일경제", "h": "NH 보험계열사 차기대표 … 생보 백남성·손보 김철회", "u": "https://www.mk.co.kr/news/economy/12242572", "f": "mk_eco"}
+{"t": "17:49", "m": "매일경제", "h": "국민소득 4만불 눈앞인데 소비심리는 8개월來 최저", "u": "https://www.mk.co.kr/news/economy/12242570", "f": "mk_eco"}
+{"t": "17:49", "m": "매일경제", "h": "몸집 키우는 기획처 … 미래기금 전담조직 만든다", "u": "https://www.mk.co.kr/news/economy/12242569", "f": "mk_eco"}
+{"t": "17:49", "m": "매일경제", "h": "\"이자장사 힘드네\" 은행 예대차 1%P 깨져", "u": "https://www.mk.co.kr/news/economy/12242568", "f": "mk_eco"}
+{"t": "17:53", "m": "연합뉴스", "h": "상하이 '무허가 차량호출 퇴출'에 혼란…\"택시 1만대 늘릴 것\"", "u": "https://www.yna.co.kr/view/AKR20261224153200089", "f": "yna_int"}
+{"t": "17:54", "m": "연합뉴스", "h": "[인사] 농협중앙회·NH농협은행·농협경제지주 충북본부", "u": "https://www.yna.co.kr/view/AKR20261224158600064", "f": "yna_eco"}
+{"t": "17:54", "m": "서울경제", "h": "“협동조합 이전은 정치적 나눠먹기…민간 자율성 침해”", "u": "https://www.sedaily.com/article/20130929", "f": "sed"}
+{"t": "18:00", "m": "경향신문", "h": "석유 최고가격 동결하며 ‘단계적 정상화’ 군불 땐 정부", "u": "https://www.khan.co.kr/article/202612241800001/?utm_source=khan_rss&utm_medium=rss&utm_campaign=economy_news", "f": "khan"}
+{"t": "18:00", "m": "블록미디어", "h": "[퇴근길시황] 비트코인 4만8000달러 돌파…산타랠리, 성탄절 오후 5시가 분수령", "u": "https://www.blockmedia.co.kr/archives/1183348?utm_source=general&utm_medium=rss", "f": "block"}
