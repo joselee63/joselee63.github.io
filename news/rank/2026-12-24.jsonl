@@ -377,6 +377,7 @@
 {"t": "08:32", "m": "연합뉴스", "h": "\"美매치법, 中 SMIC·화웨이 생산능력 확장 늦출 수 있다\"", "u": "https://www.yna.co.kr/view/AKR20261224023400009", "f": "yna_mkt"}
 {"t": "08:32", "m": "매일경제", "h": "“78만원 찍고 31만원까지 밀렸다”…현대차, 로봇 사업 새 성장동력 될까", "u": "https://www.mk.co.kr/news/stock/12241914", "f": "mk_stk"}
 {"t": "08:33", "m": "한국경제", "h": "\"스페이스X 스타십, 다음 단계는 회수 기체의 재비행 입증\"-유진", "u": "https://www.hankyung.com/article/2026122495976", "f": "hk_fin"}
+{"t": "08:33", "m": "전자신문", "h": "NYT “스페이스X, 내년 엔비디아 칩 334조원치 구매”", "u": "https://www.etnews.com/20261224000003", "f": "etnews"}
 {"t": "08:34", "m": "연합뉴스", "h": "신한증권 \"LX인터내셔널, 실적 눈높이 낮아져\"…목표가↓", "u": "https://www.yna.co.kr/view/AKR20261224024400008", "f": "yna_eco"}
 {"t": "08:34", "m": "매일경제", "h": "머스크 “27년은 기괴할 것” ... 올트먼, AI 규제필요", "u": "https://www.mk.co.kr/news/business/12241916", "f": "mk_stk"}
 {"t": "08:34", "m": "동아일보", "h": "우즈, PGA 투어 통산 상금 출전권 사용…내년 출전 대회 늘렸다", "u": "https://www.donga.com/news/Sports/article/all/20261224/135259960/1", "f": "donga"}
@@ -451,3 +452,17 @@
 {"t": "09:08", "m": "뉴시스", "h": "'올해 마지막 IPO' 제논, 코스닥 상장 첫날 170%대 급등", "u": "https://www.newsis.com/view/NISX20261224_0003922353", "f": "nsis_b"}
 {"t": "09:08", "m": "헤럴드경제", "h": "중·저신용자 이자·수수료 연 6875만원 줄였다", "u": "https://biz.heraldcorp.com/article/10979263", "f": "herald"}
 {"t": "09:09", "m": "코인리더스", "h": "[시세] 이더리움(ETH) 1.26% 밀렸다…1,525.33달러 시험대", "u": "https://www.coinreaders.com/280916", "f": "coinr"}
+{"t": "09:09", "m": "매일경제", "h": "“1.6조 청구에도 램프사업 판다”…현대모비스, 로봇·전장으로 체질 바꾼다 [오늘 나온 보고서]", "u": "https://www.mk.co.kr/news/stock/12241936", "f": "mk_stk"}
+{"t": "09:09", "m": "조선비즈", "h": "[특징주] 제논, 코스닥 상장 첫날 175%대 강세", "u": "https://biz.chosun.com/stock/stock_general/2026/12/24/3HS2LH55CBEX3LD6YNDXMXZSNU/", "f": "cbiz"}
+{"t": "09:10", "m": "코인리더스", "h": "[시세] 리플(XRP) 반등분 상당 부분 반납…0.7964달러 넘을까", "u": "https://www.coinreaders.com/280917", "f": "coinr"}
+{"t": "09:11", "m": "동아일보", "h": "AI 쓰면 뭐하나…매출 늘어난 중기는 ‘4곳 중 1곳’", "u": "https://www.donga.com/news/Economy/article/all/20261224/135260114/1", "f": "donga"}
+{"t": "09:11", "m": "동아일보", "h": "증시 조정·반도체 불확실성에…소비자심리 석 달째 하락", "u": "https://www.donga.com/news/Economy/article/all/20261224/135260104/1", "f": "donga"}
+{"t": "09:12", "m": "동아일보", "h": "SK하이닉스, AI 투자 보폭 넓힌다…13.4조원 펀드 출자", "u": "https://www.donga.com/news/Economy/article/all/20261224/135260125/1", "f": "donga"}
+{"t": "09:12", "m": "뉴시스", "h": "코스피, 성탄절 휴장 앞두고 장 초반 1% 안팎 상승…5270선 등락", "u": "https://www.newsis.com/view/NISX20261224_0003922363", "f": "nsis_b"}
+{"t": "09:12", "m": "코인리더스", "h": "[시세] 펌프펀(PUMP) 6% 넘게 뛰었다…0.0026달러 지킬까", "u": "https://www.coinreaders.com/280918", "f": "coinr"}
+{"t": "09:13", "m": "연합뉴스", "h": "군산시, 지역사랑상품권 평가 '우수'…특별교부세 확보", "u": "https://www.yna.co.kr/view/AKR20261224033900055", "f": "yna_eco"}
+{"t": "09:13", "m": "코인리더스", "h": "[시세] 캔톤(CC) 6% 털렸다…0.0860달러 넘을까", "u": "https://www.coinreaders.com/280919", "f": "coinr"}
+{"t": "09:14", "m": "연합뉴스", "h": "[게시판] 한화 건설부문, 서울형 친환경 공사장 표창 수상", "u": "https://www.yna.co.kr/view/AKR20261224034100003", "f": "yna_eco"}
+{"t": "09:15", "m": "매일경제", "h": "“운전석서 의식 잃은 채 발견”…47세 유명 방송인 또 체포, 옆엔 빈 술병", "u": "https://www.mk.co.kr/news/world/12241940", "f": "mk_int"}
+{"t": "09:15", "m": "디지털애셋", "h": "인피닛블록, 서울시장 표창 수상", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45148", "f": "dasset"}
+{"t": "09:16", "m": "뉴시스", "h": "국토차관 \"한은 세종 이전, 시기·범위 충분히 논의할 것\"[공공기관 이전]", "u": "https://www.newsis.com/view/NISX20261224_0003922370", "f": "nsis_e"}
