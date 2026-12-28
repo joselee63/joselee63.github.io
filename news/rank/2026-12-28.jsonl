@@ -1454,11 +1454,13 @@
 {"t": "18:48", "m": "매일경제", "h": "[단독] “저기는 성과급 520% 준대요”…눈치싸움 시작된 ‘호실적’ 은행권", "u": "https://www.mk.co.kr/news/economy/12244487", "f": "mk_eco"}
 {"t": "18:49", "m": "뉴시스", "h": "HUG, 지역대학과 공공감사 감사 석사과정 개설 논의", "u": "https://www.newsis.com/view/NISX20261228_0003926395", "f": "nsis_e"}
 {"t": "18:50", "m": "연합뉴스", "h": "식약처, '카드뮴 초과' 중국산 고사리 일부 제품 회수", "u": "https://www.yna.co.kr/view/AKR20261228153100017", "f": "yna_eco"}
+{"t": "18:51", "m": "동아일보", "h": "보편형 임대 3만가구, 문턱은 낮췄지만… “내년 물량 한계”", "u": "https://www.donga.com/news/list/article/all/20261228/135279443/2", "f": "donga"}
 {"t": "18:52", "m": "연합뉴스", "h": "대기업 내년 R&D 채용 축소 전망…'AI 인력 대체' IT서 가속", "u": "https://www.yna.co.kr/view/AKR20261228151900017", "f": "yna_eco"}
 {"t": "18:54", "m": "매일경제", "h": "[단독] “공무원도 9천피는 못참죠”…마통 빚투 4년만에 늘었다는데", "u": "https://www.mk.co.kr/news/economy/12244488", "f": "mk_eco"}
 {"t": "18:54", "m": "연합뉴스", "h": "지아이이노베이션, 유한양행에 알레르기치료제 후보 기술이전", "u": "https://www.yna.co.kr/view/AKR20261228155500017", "f": "yna_eco"}
 {"t": "18:55", "m": "한국경제", "h": "AI 시대에도 돈 번 건 가치주…뒤집힌 성장주 공식", "u": "https://www.hankyung.com/article/202612286713i", "f": "hk_fin"}
 {"t": "18:56", "m": "한국경제", "h": "케이뱅크, 구로에 AI 전용 데이터센터 신설", "u": "https://www.hankyung.com/article/202612286725i", "f": "hk_eco"}
+{"t": "18:59", "m": "한국경제", "h": "\"나 몰래 찍을라\"…英 성인 60% 스마트 안경에 '거부감'", "u": "https://www.hankyung.com/article/2026122868237", "f": "hk_int"}
 {"t": "19:00", "m": "디지털애셋", "h": "4대 거래소 비트코인 김프 평균 '0.89%'", "u": "https://www.digitalasset.works/news/articleView.html?idxno=45207", "f": "dasset"}
 {"t": "19:00", "m": "코인리더스", "h": "[경제스냅] NH올원뱅크, 국내외 가상자산 모아보는 서비스 오픈", "u": "https://www.coinreaders.com/281618", "f": "coinr"}
 {"t": "19:02", "m": "코인리더스", "h": "[코인 예측] 비트코인(BTC) 4만 7,500달러 터치 확률 77%…하루 25%p 상승", "u": "https://www.coinreaders.com/281619", "f": "coinr"}
@@ -1479,3 +1481,20 @@
 {"t": "19:26", "m": "연합뉴스", "h": "[속보] 쿠바 외교부 \"美 공격은 노골적 유엔 헌장 위반…정당화 불가\"", "u": "https://www.yna.co.kr/view/AKR20261228159800087", "f": "yna_int"}
 {"t": "19:26", "m": "이데일리", "h": "지아이이노베이션, 유한양행에 알레르기치료제 후보 기술이전", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04391926645683112", "f": "edaily"}
 {"t": "19:27", "m": "연합뉴스", "h": "[美 쿠바 공격] 한밤중 기습 폭격에 아바나 혼란 속 '공포 도가니'", "u": "https://www.yna.co.kr/view/AKR20261228157900087", "f": "yna_int"}
+{"t": "19:28", "m": "한국경제", "h": "[속보] 쿠바 외교부 \"美 공격은 노골적 유엔 헌장 위반…정당화 불가\"", "u": "https://www.hankyung.com/article/2026122868517", "f": "hk_int"}
+{"t": "19:28", "m": "매일경제", "h": "[속보] 쿠바 외교부 “미국 공격은 노골적 유엔 헌장 위반…정당화 불가”", "u": "https://www.mk.co.kr/news/world/12244500", "f": "mk_int"}
+{"t": "19:30", "m": "매일경제", "h": "[속보] 트럼프 “쿠바 추가 공격할 생각 없다”…보복에는 ‘강력 대응’ 경고", "u": "https://www.mk.co.kr/news/world/12244503", "f": "mk_int"}
+{"t": "19:30", "m": "매일경제", "h": "우크라 선제공격 러, 내로남불…“미국 쿠바 공격은 정당성 없는 침략 행위”", "u": "https://www.mk.co.kr/news/world/12244502", "f": "mk_int"}
+{"t": "19:30", "m": "블록미디어", "h": "테라·루나 피해금 분배 또 미뤄지나⋯ 청산관리인, 법인 해산 연장 요청", "u": "https://www.blockmedia.co.kr/archives/1184128?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "19:31", "m": "뉴시스", "h": "[올댓차이나] 홍콩 증시, 미중 반도체 대립 우려에 반락 마감…H주 1.8%↓", "u": "https://www.newsis.com/view/NISX20261228_0003926598", "f": "nsis_e"}
+{"t": "19:35", "m": "이데일리", "h": "[마켓인]고려아연 이사 6인 직무정지 가처분 기각…MBK·영풍 “즉시항고”", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04418166645683112", "f": "edaily"}
+{"t": "19:37", "m": "코인리더스", "h": "체인링크 준비금 12월 58만 LINK 추가", "u": "https://www.coinreaders.com/281624", "f": "coinr"}
+{"t": "19:38", "m": "매일경제", "h": "“쿠바 공습에 위험회피”…달러 강세·가상화폐 가격 하락", "u": "https://www.mk.co.kr/news/world/12244508", "f": "mk_int"}
+{"t": "19:41", "m": "코인리더스", "h": "라이도, 보안 사고 운영사서 ETH 26만개 이전…스테이킹 보상 손실 $65만 추산", "u": "https://www.coinreaders.com/281625", "f": "coinr"}
+{"t": "19:42", "m": "한국경제", "h": "러시아 \"美 쿠바 공격, 정당한 이유 없는 침략 행위\"", "u": "https://www.hankyung.com/article/2026122868477", "f": "hk_int"}
+{"t": "19:43", "m": "동아일보", "h": "도요타 가주레이싱, 도쿄오토살롱서 ‘GR 코롤라 모리조 RR·셀리카 랠리1’ 첫선", "u": "https://www.donga.com/news/Economy/article/all/20261228/135279720/1", "f": "donga"}
+{"t": "19:45", "m": "코인리더스", "h": "이번주 비트코인 관전 포인트 TOP 3", "u": "https://www.coinreaders.com/281626", "f": "coinr"}
+{"t": "19:50", "m": "뉴시스", "h": "떠난 외국인 돌아올까…삼성전자 주주환원에 쏠린 눈", "u": "https://www.newsis.com/view/NISX20261228_0003925983", "f": "nsis_b"}
+{"t": "19:56", "m": "이데일리", "h": "'트럼프 거부권 기대 꺾인' 美 기술주, 개장전 '하락'…쿠바 정밀 타격에 지정학적...", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04503446645683112", "f": "edaily"}
+{"t": "20:00", "m": "코인리더스", "h": "경찰, 화공안전사 'AI 부정행위' 수사…관세사 수석 합격자의 남편", "u": "https://www.coinreaders.com/281628", "f": "coinr"}
+{"t": "20:00", "m": "코인리더스", "h": "싱가포르, 엔비디아 칩 밀수 의혹 메가스피드 기소", "u": "https://www.coinreaders.com/281627", "f": "coinr"}
