@@ -1324,18 +1324,21 @@ def fill_results_nxt(kw, opens):
 
 
 P0800_COLS = ["date", "code", "sell_d", "p0800", "n", "closes"]
+NO_NXT = "NXT불가"                                                  # closes 칸 표시 — 그날 NXT 에서 거래되지 않는 종목
+JB_TOP = 10                                                        # 매매 이력 ①에 쓰는 목록별 상위 종목 수
 P0800_FROM, P0800_TO = "080000", "080359"                         # NXT 프리 08:00·08:01·08:02·08:03 1분봉 (cntr_tm = 봉 시작 시각)
 
 
 def nxt_0800(kw, code, day):
     """그날 NXT 프리 08:00~08:03 1분봉 종가 평균 (키움 ka10080 '코드_NX', 수정 안 한 가격)
-    한 번 조회 = 기준일 20시부터 거꾸로 900봉 → 그날 08시 봉까지 들어옴. 체결 없는 분은 봉이 없어 있는 봉만 평균"""
+    한 번 조회 = 기준일 20시부터 거꾸로 900봉 → 그날 08시 봉까지 들어옴. 체결 없는 분은 봉이 없어 있는 봉만 평균
+    → (평균 또는 None, 종가들, 그날 NXT 에서 거래된 종목인지 — 하루 종일 봉이 하나도 없으면 NXT 불가)"""
     ds = day.strftime("%Y%m%d")
     d, _ = kw.call("ka10080", "/api/dostk/chart", {"stk_cd": f"{code}_NX", "tic_scope": "1", "upd_stkpc_tp": "0", "base_dt": ds})
-    cs = sorted((str(r.get("cntr_tm"))[8:14], KW.num(r.get("cur_prc"), absval=True)) for r in d.get("stk_min_pole_chart_qry") or []
-                if str(r.get("cntr_tm"))[:8] == ds and P0800_FROM <= str(r.get("cntr_tm"))[8:14] <= P0800_TO)
+    L = [r for r in d.get("stk_min_pole_chart_qry") or [] if str(r.get("cntr_tm"))[:8] == ds]
+    cs = sorted((str(r.get("cntr_tm"))[8:14], KW.num(r.get("cur_prc"), absval=True)) for r in L if P0800_FROM <= str(r.get("cntr_tm"))[8:14] <= P0800_TO)
     cs = [c for _, c in cs if c]
-    return (round(sum(cs) / len(cs), 2) if cs else None), cs
+    return (round(sum(cs) / len(cs), 2) if cs else None), cs, bool(L)
 
 
 def _nxt_flags(d):
@@ -1361,39 +1364,55 @@ def read_0800():
         return {(r["date"], r["code"]): r for r in csv.DictReader(fh)}
 
 
+def _cand_rows():
+    """종베 후보 기록(results.csv) 중 매매 이력에 쓰는 것 — 시가가 채워진 상위 JB_TOP"""
+    rf = OUT / "results.csv"
+    if not rf.exists():
+        return []
+    with rf.open(encoding="utf-8-sig") as fh:
+        return [r for r in csv.DictReader(fh) if r["gap"] not in ("", None) and r["rank"] and int(r["rank"]) <= JB_TOP]
+
+
 def fill_0800(kw, pause=0.0):
-    """장후 급등(NXT 있음) 종목의 다음날 08:00~08:03 NXT 평균가 → results_0800.csv (매매 이력의 매도가)
-    아직 없는 (날짜, 종목)만 받음 → 처음 돌면 옛 기록까지 채움. 체결이 없던 종목도 빈 값으로 남겨 다시 안 받음"""
-    have, today, rows = read_0800(), now().date(), []
+    """종베 후보 전부 + 장후 급등(NXT 있음) 종목의 다음날 08:00~08:03 NXT 평균가 → results_0800.csv (매매 이력의 프리장 매도가)
+    아직 없는 (날짜, 종목)만 받음 → 처음 돌면 옛 기록까지 채움. 체결이 없던 종목도 빈 값으로 남겨 다시 안 받음 (NXT 불가면 closes = NO_NXT)"""
+    have, today, todo, rows = read_0800(), now().date(), {}, []
     flags = {}
     for r in _mover_rows():
-        if (r["date"], r["code"]) in have:
-            continue
         if r["src"] != "NXT 장후":
             if r["date"] not in flags:
                 flags[r["date"]] = _nxt_flags(r["date"])
             if not flags[r["date"]].get(r["code"]):
                 continue
-        sd = next_trading(dt.date.fromisoformat(r["date"]))
-        if sd > today or (sd == today and now().strftime("%H%M") < "0805"):
-            continue
-        try:
-            p, cs = nxt_0800(kw, r["code"], sd)
-        except Exception as e:  # noqa: BLE001
-            log(f"08시 매도가 {r['code']} {sd}: {e!r}"[:160]); continue
-        rows.append({"date": r["date"], "code": r["code"], "sell_d": str(sd), "p0800": p if p else "", "n": len(cs),
-                     "closes": "/".join(str(int(c)) for c in cs)})
-        have[(r["date"], r["code"])] = rows[-1]
-        if pause:
-            time.sleep(pause)
-    if rows:
-        f = OUT / "results_0800.csv"
+        todo[(r["date"], r["code"])] = 1
+    todo.update({(r["date"], r["code"]): 1 for r in _cand_rows()})
+    f = OUT / "results_0800.csv"
+
+    def save(part):
         new = not f.exists()
-        with f.open("a", encoding="utf-8-sig", newline="") as fh:
+        with f.open("a", encoding="utf-8-sig" if new else "utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=P0800_COLS)
             if new:
                 w.writeheader()
-            w.writerows(rows)
+            w.writerows(part)
+    part = []
+    for d, c in sorted(k for k in todo if k not in have):
+        sd = next_trading(dt.date.fromisoformat(d))
+        if sd > today or (sd == today and now().strftime("%H%M") < "0805"):
+            continue
+        try:
+            p, cs, on = nxt_0800(kw, c, sd)
+        except Exception as e:  # noqa: BLE001
+            log(f"08시 매도가 {c} {sd}: {e!r}"[:160]); continue
+        part.append({"date": d, "code": c, "sell_d": str(sd), "p0800": p if p else "", "n": len(cs),
+                     "closes": "/".join(str(int(x)) for x in cs) if on else NO_NXT})
+        rows.append(part[-1])
+        if len(part) >= 40:                                       # 오래 걸리는 첫 채우기가 중간에 끊겨도 받은 만큼 남게
+            save(part); part = []
+        if pause:
+            time.sleep(pause)
+    if part:
+        save(part)
     log(f"08시 매도가 채우기: {len(rows)}행 (체결 없음 {sum(1 for x in rows if not x['p0800'])})")
     return rows
 
@@ -1549,28 +1568,35 @@ def _day_market(day):
 
 def history():
     """매매 이력 (보드 '매매 이력' 화면)
-    · jb: 종베 후보 — 15:36 종가 매수 → 다음날 09:00 시가 매도. 날마다 그날 화면의 비중(계단20 × 배수 × FOMC)과 후보 순위(상위 10)
+    · jb: 종베 후보 — 15:36 종가 매수 → 다음날 매도. 날마다 그날 화면의 비중(계단20 × 배수 × FOMC)과 후보 순위(상위 10)
+      매도 두 가지: s·r = 09:00 시가 · s8·r8 = NXT 프리 08:00~08:03 1분봉 종가 평균
+      t8 = '08' 프리 매도 · 'x' NXT 불가 · '0' NXT 종목인데 그 시각 체결 없음 · '?' 아직 못 받음 → '08' 말고는 s8·r8 도 09:00 시가
     · mv: 장후 급등 — 19:55 장후가 매수 → 다음날 매도. 종목마다 NXT 가격 유무(x)
       2026-12-08 전 기록은 NXT 장후 급등만 모았으므로 모두 x=True, 12-08 부터는 19:55 스냅샷의 NXT 가격으로 구분
       매도: NXT 있음 = 다음날 NXT 프리 08:00~08:03 1분봉 종가 평균(results_0800.csv, t='08'),
             NXT 없음·그 시각 체결 없음·아직 못 받음 = 09:00 시가(t='09'). r9 = 09:00 시가였다면
     수익 r 은 비용(COST) 뺀 값 %"""
     out = {"cost": COST, "jb": [], "mv": []}
-    rf = OUT / "results.csv"
-    if rf.exists():
-        with rf.open(encoding="utf-8-sig") as fh:
-            R = [r for r in csv.DictReader(fh) if r["gap"] not in ("", None) and r["rank"]]
+    R, P8 = _cand_rows(), read_0800()
+
+    def pre8(d, r):
+        b, a = _f(r["close"]), P8.get((d, r["code"]))
+        p = _f((a or {}).get("p0800"))
+        if p and b:
+            return {"s8": p, "r8": round((p / b - 1) * 100 - COST, 3), "t8": "08"}
+        return {"s8": _f(r["open_next"]), "r8": round(_f(r["gap"]) - COST, 3), "t8": "?" if a is None else "x" if a["closes"] == NO_NXT else "0"}
+    if R:
         by = {}
         for r in R:
             by.setdefault(r["date"], []).append(r)
         for d in sorted(by):
             day = {"d": d, **_day_market(d)}
             for lst in ("large", "wide"):
-                sel = sorted((r for r in by[d] if r["list"] == lst and int(r["rank"]) <= 10), key=lambda r: int(r["rank"]))
+                sel = sorted((r for r in by[d] if r["list"] == lst), key=lambda r: int(r["rank"]))
                 day[lst] = [{"c": r["code"], "n": r["name"], "k": int(r["rank"]), "b": _f(r["close"]), "s": _f(r["open_next"]),
-                             "r": round(_f(r["gap"]) - COST, 3), "p": r["picked"] == "1"} for r in sel]
+                             "r": round(_f(r["gap"]) - COST, 3), "p": r["picked"] == "1", **pre8(d, r)} for r in sel]
             out["jb"].append(day)
-    N, P8 = _mover_rows(), read_0800()
+    N = _mover_rows()
     by = {}
     for r in N:
         by.setdefault(r["date"], []).append(r)

@@ -103,6 +103,12 @@ input[type=checkbox]{width:16px;height:16px;cursor:pointer;accent-color:var(--ac
 .ii:hover,.ii:focus-visible,.ii.on{background:var(--fg);border-color:var(--fg);color:var(--card);outline:none}
 #tipPop{position:fixed;z-index:9999;max-width:min(340px,calc(100vw - 16px));padding:8px 11px;border-radius:10px;background:var(--fg);color:var(--card);font-size:12.5px;font-weight:500;line-height:1.55;white-space:pre-line;box-shadow:0 6px 20px rgba(0,0,0,.18);pointer-events:none;display:none;text-align:left;word-break:keep-all}
 /* 매매 이력 */
+#hjCmp{margin:0 0 12px}
+#hjCmp td,#hjCmp th{white-space:nowrap}
+#hjKpi > div{min-width:128px}
+@media(max-width:560px){#hjCmp td,#hjCmp th{padding-left:5px;padding-right:5px;font-size:12.5px} #hjCmp .ii{display:none}}
+.two{line-height:1.5}
+.two .k{color:var(--mu);font-size:11px;font-weight:500;margin-right:5px}
 .hhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .hk{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 10px}
 .hk > div{flex:1;min-width:150px;background:var(--soft);border-radius:10px;padding:9px 12px}
@@ -281,7 +287,10 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
 <div id="m-hist" hidden>
   <div class="card">
     <div class="hhead">
-      <h2 style="margin:0">① 종베 후보 — 규칙대로 했을 때 <span id="hjPeriod" class="small"></span><span class="ii" tabindex="0" data-tip="15:36 확정 후보 중 상위 종목을 종가에 같은 금액씩 사서 다음날 09:00 시가에 전량 매도.
+      <h2 style="margin:0">① 종베 후보 — 규칙대로 했을 때 <span id="hjPeriod" class="small"></span><span class="ii" tabindex="0" data-tip="15:36 확정 후보 중 상위 종목을 종가에 같은 금액씩 사서 다음날 전량 매도. 매도 방식 두 가지를 나란히 비교.
+시가 매도 = 전 종목 09:00 시가.
+프리장 매도 = NXT 가능 종목은 NXT 프리 08:00·08:01·08:02·08:03 1분봉 종가 평균 (체결 없는 분은 빼고 평균), NXT 불가 종목은 09:00 시가.
+NXT 가능인데 08:00~08:03 체결이 없었거나 프리장이 쉰 날(수능일 등)도 09:00 시가.
 그날 화면의 권장 투입(기본 투입 × 계단20 × 요일·뜨거운 날 배수 × FOMC)만큼만 넣고, 권장 투입이 0%인 날은 쉼.
 기본 투입·종목 수는 '15시 종가' 화면의 설정을 따릅니다.
 수익은 왕복 비용 0.25%를 뺀 값. 계좌 = 투입 비율 × 종목 평균, 누적은 복리.">i</span></h2>
@@ -290,6 +299,7 @@ tr.rest td{color:var(--mu)} tr.rest .hs{opacity:.75}
         <button data-l="wide">전체 (연구 규칙)</button>
       </div>
     </div>
+    <div class="scroll"><table id="hjCmp"></table></div>
     <div id="hjKpi" class="hk"></div>
     <div id="hjChart" class="hc"></div>
     <div class="scroll"><table id="hjTbl"></table></div>
@@ -846,41 +856,64 @@ NXT 있음 = 19:55에 NXT 애프터 가격이 있던 종목 · NXT 없음 = KRX 
     var b = (+$("basePct").value || 0) / 100, k = Math.max(1, +$("kStocks").value || 3);
     Array.prototype.forEach.call($("hjTabs").children, function(x){ x.classList.toggle("on", x.getAttribute("data-l") === hList); });
     // ---------------------------------------------------------------- ① 종베 후보
-    var cum = 1, cumA = 1;
+    // 매도 방식 두 가지 — o: 09:00 시가 · p: NXT 프리 08:00~08:03 평균(NXT 불가는 시가). 서버가 옛 버전이면 r8 이 없어 시가만
+    var has8 = (H.jb || []).some(function(d){ return (d.large || []).concat(d.wide || []).some(function(s){ return s.r8 != null; }); });
+    var SELL = [{k: "o", n: "시가 매도", t: "09:00", s: "시가", c: "var(--acc)", r: function(s){ return s.r; }}];
+    if (has8) SELL.push({k: "p", n: "프리장 매도", t: "08:00~08:03 평균", s: "프리", c: "var(--warn)", r: function(s){ return s.r8; }});
+    function avgBy(a, f){ return a.length ? a.reduce(function(t, x){ return t + f(x); }, 0) / a.length : null; }
+    SELL.forEach(function(m){ m.cum = 1; m.cumA = 1; });
     var J = (H.jb || []).map(function(d){
-      var st = (d[hList] || []).slice(0, k), avg = avgOf(st), w = d.weight, inv = b * (w || 0);
-      var acc = avg == null ? 0 : inv * avg, all = avg == null ? 0 : b * avg;
-      cum *= 1 + acc / 100; cumA *= 1 + all / 100;
-      return {d: d.d, st: st, avg: avg, w: w, w20: d.w20, mult: d.mult, fomc: d.fomc, inv: inv, acc: acc, cum: (cum - 1) * 100, cumA: (cumA - 1) * 100};
+      var st = (d[hList] || []).slice(0, k), w = d.weight, inv = b * (w || 0);
+      var o = {d: d.d, st: st, w: w, w20: d.w20, mult: d.mult, fomc: d.fomc, inv: inv, m: {}};
+      SELL.forEach(function(m){
+        var avg = avgBy(st, m.r), acc = avg == null ? 0 : inv * avg, all = avg == null ? 0 : b * avg;
+        m.cum *= 1 + acc / 100; m.cumA *= 1 + all / 100;
+        o.m[m.k] = {avg: avg, acc: acc, cum: (m.cum - 1) * 100, cumA: (m.cumA - 1) * 100};
+      });
+      return o;
     });
-    var tr = J.filter(function(x){ return x.inv > 0 && x.avg != null; });
-    var trades = [].concat.apply([], tr.map(function(x){ return x.st; })), tavg = avgOf(trades), last = J[J.length - 1];
+    var tr = J.filter(function(x){ return x.inv > 0 && x.st.length; });
+    var trades = [].concat.apply([], tr.map(function(x){ return x.st; })), last = J[J.length - 1];
     $("hjPeriod").textContent = J.length ? "· " + J[0].d.slice(5).replace("-", "/") + " ~ " + last.d.slice(5).replace("-", "/") + " " + J.length + "거래일 " : "";
-    if (!J.length) { $("hjKpi").innerHTML = '<div class="empty">아직 기록이 없습니다</div>'; $("hjChart").innerHTML = ""; $("hjTbl").innerHTML = ""; }
+    if (!J.length) { $("hjKpi").innerHTML = '<div class="empty">아직 기록이 없습니다</div>'; $("hjCmp").innerHTML = ""; $("hjChart").innerHTML = ""; $("hjTbl").innerHTML = ""; }
     else {
+      var n8 = trades.filter(function(s){ return s.t8 === "08"; }).length, nx = trades.filter(function(s){ return s.t8 === "x"; }).length, nz = trades.filter(function(s){ return s.t8 === "0"; }).length, nq = trades.filter(function(s){ return s.t8 === "?"; }).length;
+      $("hjCmp").innerHTML = '<tr><th>매도 방식</th>' + th("계좌 누적", "규칙대로 — 기본 투입 × 그날 비중, 권장 투입 0%인 날은 쉼", 1) + th("매일 샀다면", "그날 비중을 무시하고 기본 투입 그대로 매일", 1) +
+        th("종목 평균", "매매한 날 종목들의 비용 뒤 평균 수익", 1) + '<th class="n">승률</th><th class="n">이긴 날</th></tr>' +
+        SELL.map(function(m){ var v = last.m[m.k], a = avgBy(trades, m.r), won = trades.filter(function(s){ return m.r(s) > 0; }).length;
+          return '<tr><td><i class="sw" style="border-color:' + m.c + '"></i><b>' + m.n + '</b><div class="cd" style="margin-left:21px">' + m.t + '</div></td>' +
+            '<td class="n ' + cls(v.cum) + '" style="font-weight:800;font-size:16px">' + pct(v.cum) + '</td><td class="n ' + cls(v.cumA) + '">' + pct(v.cumA) + '</td>' +
+            '<td class="n ' + cls(a) + '">' + pct(a) + '</td><td class="n">' + (trades.length ? Math.round(won / trades.length * 100) + '%' : '—') + '</td>' +
+            '<td class="n">' + tr.filter(function(x){ return x.m[m.k].acc > 0; }).length + ' / ' + tr.length + '</td></tr>'; }).join("");
+      var on8 = trades.filter(function(s){ return s.t8 === "08"; }), d8 = has8 ? avgBy(on8, function(s){ return s.r8 - s.r; }) : null;
       $("hjKpi").innerHTML =
-        kbox("계좌 누적 · 규칙대로", pct(last.cum), "기본 투입 " + Math.round(b * 100) + "% × 그날 비중 · 상위 " + k + "종목", cls(last.cum)) +
-        kbox("규칙 무시하고 매일 샀다면", pct(last.cumA), "기본 투입 " + Math.round(b * 100) + "% 그대로 매일", cls(last.cumA)) +
         kbox("매매한 날", tr.length + "일 <span style=\"font-size:14px;font-weight:600\">/ " + J.length + "일</span>", "나머지 " + (J.length - tr.length) + "일은 권장 투입 0% → 쉼") +
-        kbox("매매한 날 종목 평균", pct(tavg), trades.length + "건 · 승률 " + winOf(trades) + " · 이긴 날 " + tr.filter(function(x){ return x.acc > 0; }).length + "/" + tr.length, cls(tavg));
-      lineChart($("hjChart"), J.map(function(x){ return x.d; }), [
-        {n: "규칙대로 (그날 비중)", short: "규칙대로", c: "var(--acc)", v: J.map(function(x){ return x.cum; })},
-        {n: "매일 샀다면 (비중 무시)", short: "매일 샀다면", c: "var(--mu)", dash: 1, v: J.map(function(x){ return x.cumA; })}
-      ], function(i){ var x = J[i];
-        return '<div class="mu" style="margin-top:3px">' + (x.inv > 0 ? '투입 ' + Math.round(x.inv * 100) + '% · 종목 평균 ' + pct(x.avg) : '쉼' + (x.avg != null ? ' (샀다면 종목 평균 ' + pct(x.avg) + ')' : '')) + '</div>'; });
-      $("hjTbl").innerHTML = '<tr><th>날짜</th><th class="n">투입</th><th>종목 — 종가 매수 → 다음날 시가 (비용 후)</th><th class="n">종목 평균</th><th class="n">계좌</th><th class="n">누적</th></tr>' +
+        kbox("매매 건수", trades.length + "건", "기본 투입 " + Math.round(b * 100) + "% · 상위 " + k + "종목") +
+        (has8 ? kbox("프리장에서 판 종목", n8 + "건", "NXT 불가 " + nx + "건" + (nz ? " · 프리 체결 없음 " + nz + "건" : "") + (nq ? " · 아직 못 받음 " + nq + "건" : "") + "은 시가 매도") +
+          kbox("프리 − 시가 (프리 매도 종목만)", d8 == null ? "—" : pct(d8) + "p", d8 == null ? "" : "프리가 나았던 종목 " + on8.filter(function(s){ return s.r8 > s.r; }).length + "/" + on8.length, cls(d8)) : "");
+      var SR = [];
+      SELL.forEach(function(m){ SR.push({n: "규칙대로 · " + m.s + " 매도", short: "규칙 " + m.s, c: m.c, v: J.map(function(x){ return x.m[m.k].cum; })}); });
+      SELL.forEach(function(m){ SR.push({n: "매일 샀다면 · " + m.s + " 매도", short: "매일 " + m.s, c: m.c, dash: 1, v: J.map(function(x){ return x.m[m.k].cumA; })}); });
+      lineChart($("hjChart"), J.map(function(x){ return x.d; }), SR, function(i){ var x = J[i];
+        var a = x.st.length ? SELL.map(function(m){ return m.s + ' ' + pct(x.m[m.k].avg); }).join(" · ") : '';
+        return '<div class="mu" style="margin-top:3px">' + (x.inv > 0 ? '투입 ' + Math.round(x.inv * 100) + '% · 종목 평균 ' + a : '쉼' + (a ? ' (샀다면 ' + a + ')' : '')) + '</div>'; });
+      function two(x, f, color){ return '<div class="two">' + SELL.map(function(m){ var v = f(x.m[m.k]); return '<div>' + (has8 ? '<span class="k">' + m.s + '</span>' : '') + '<span class="' + (color ? cls(v) : '') + '">' + (v == null ? '—' : pct(v)) + '</span></div>'; }).join("") + '</div>'; }
+      $("hjTbl").innerHTML = '<tr><th>날짜</th><th class="n">투입</th><th>종목 — 종가 매수 → 다음날 ' + (has8 ? '시가 매도 / 프리장 매도' : '시가') + ' (비용 후)</th><th class="n">종목 평균</th><th class="n">계좌</th><th class="n">누적</th></tr>' +
         J.slice().reverse().map(function(x){
           var on = x.inv > 0;
           var stx = x.st.length ? x.st.map(function(s){
-            return '<span class="hs" title="' + esc(s.k + '위 · 종가 ' + num(s.b) + ' → 시가 ' + num(s.s)) + '"><b>' + esc(s.n) + '</b> <span class="' + cls(s.r) + '">' + pct(s.r) + '</span>' + (s.p ? ' <span class="pill acc">선택</span>' : '') + '</span>';
+            var tip = s.k + '위 · 종가 ' + num(s.b) + ' → 시가 ' + num(s.s) + (s.t8 === "08" ? ' / 프리 08:00~08:03 평균 ' + num(Math.round(s.s8)) : s.t8 === "x" ? ' / NXT 불가 → 시가 매도' : s.t8 === "0" ? ' / 08:00~08:03 프리 체결 없음 → 시가 매도' : s.t8 === "?" ? ' / 프리 가격을 아직 못 받음 → 시가로 셈' : '');
+            return '<span class="hs" title="' + esc(tip) + '"><b>' + esc(s.n) + '</b> <span class="' + cls(s.r) + '">' + pct(s.r) + '</span>' +
+              (!has8 ? '' : s.t8 === "08" ? ' <span class="mu">/</span> <span class="' + cls(s.r8) + '">' + pct(s.r8) + '</span>' : ' <span class="cd">' + (s.t8 === "x" ? 'NXT 불가' : s.t8 === "0" ? '프리 체결 없음' : '프리 미확인') + '</span>') +
+              (s.p ? ' <span class="pill acc">선택</span>' : '') + '</span>';
           }).join("") : '<span class="mu">후보 없음</span>';
           var wtx = x.w == null ? '<span class="mu">기록 없음</span>' :
             (on ? '<b>' + Math.round(x.inv * 100) + '%</b>' : '<span class="pill un">쉼</span>') +
             '<div class="cd">계단20 ' + Math.round((x.w20 || 0) * 100) + '% × ' + (x.mult || 0).toFixed(1) + '배' + (x.fomc ? ' × FOMC' : '') + '</div>';
           return '<tr' + (on ? '' : ' class="rest"') + '><td class="nm">' + wdTxt(x.d) + '</td><td class="n">' + wtx + '</td><td>' + stx + '</td>' +
-            '<td class="n ' + (on ? cls(x.avg) : '') + '">' + (on ? pct(x.avg) : (x.avg == null ? '—' : '<span class="small">샀다면</span> ' + pct(x.avg))) + '</td>' +
-            '<td class="n ' + (on ? cls(x.acc) : '') + '">' + (on ? pct(x.acc) : '0') + '</td>' +
-            '<td class="n ' + cls(x.cum) + '" style="font-weight:700">' + pct(x.cum) + '</td></tr>';
+            '<td class="n">' + (x.st.length ? (on ? '' : '<span class="small">샀다면</span>') + two(x, function(v){ return v.avg; }, on) : '—') + '</td>' +
+            '<td class="n">' + (on && x.st.length ? two(x, function(v){ return v.acc; }, 1) : '0') + '</td>' +
+            '<td class="n" style="font-weight:700">' + two(x, function(v){ return v.cum; }, 1) + '</td></tr>';
         }).join("");
     }
     // ---------------------------------------------------------------- ② 장후 급등 — NXT 있음 / 없음
