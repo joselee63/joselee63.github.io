@@ -1140,6 +1140,7 @@
 {"t": "15:03", "m": "조선비즈", "h": "두나무 지분 2.2조원어치 산 금융권… 투자금 회수도 불투명", "u": "https://biz.chosun.com/stock/finance/2026/12/30/Q7NJ3TFVDFDLDEXUQ2UV7FKX2A/", "f": "cbiz"}
 {"t": "15:03", "m": "코인리더스", "h": "업비트, TAO 입출금 중단", "u": "https://www.coinreaders.com/282034", "f": "coinr"}
 {"t": "15:04", "m": "코인리더스", "h": "[시세] 비트코인(BTC) 4만 8,647달러 숨고르기…연준 의사록이 변수", "u": "https://www.coinreaders.com/282025", "f": "coinr"}
+{"t": "15:04", "m": "코인리더스", "h": "비트코인(BTC) 44% 털렸다…금도 17% 빠진 2022년 판박이?", "u": "https://www.coinreaders.com/282060", "f": "coinr"}
 {"t": "15:05", "m": "연합뉴스", "h": "[인사] ABL생명", "u": "https://www.yna.co.kr/view/AKR20261230125300002", "f": "yna_eco"}
 {"t": "15:05", "m": "코인리더스", "h": "[시세] 시바이누(SHIB) 낙폭 줄였다…0.000003153달러 넘을까", "u": "https://www.coinreaders.com/282026", "f": "coinr"}
 {"t": "15:06", "m": "연합뉴스", "h": "[경제스냅] IBK기업은행, 법인사업자 대상 간편인증서 비대면 발급 서비스", "u": "https://www.yna.co.kr/view/AKR20261230124500002", "f": "yna_eco"}
@@ -1460,6 +1461,10 @@
 {"t": "17:23", "m": "뉴시스", "h": "12월 영국 주택가격 0.1%↓…\"3년 만에 하락\"", "u": "https://www.newsis.com/view/NISX20261230_0003930078", "f": "nsis_e"}
 {"t": "17:24", "m": "뉴시스", "h": "거래소, 올해 ETF 순자산 400조 돌파…하루 거래대금 4배로 급증", "u": "https://www.newsis.com/view/NISX20261230_0003930075", "f": "nsis_b"}
 {"t": "17:24", "m": "이데일리", "h": "민동욱 상장사협회장 \"기업가치 제고·선진 지배구조 확립 지원\"", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04818326645683768", "f": "edaily"}
+{"t": "17:24", "m": "한국경제", "h": "일시금 대신 할부로 받겠다…석탄발전사 18조 손실 해법", "u": "https://www.hankyung.com/article/202612301801i", "f": "hk_eco"}
+{"t": "17:24", "m": "한국경제", "h": "입학식 아직 멀었는데…책가방 판매 불티", "u": "https://www.hankyung.com/article/2026123017991", "f": "hk_eco"}
+{"t": "17:24", "m": "한국경제", "h": "세계적인 셀럽도 못 지나치는 올리브영", "u": "https://www.hankyung.com/article/2026123017971", "f": "hk_eco"}
+{"t": "17:25", "m": "한국경제", "h": "2026년 마지막 밤을 팝니다…유통가 '카운트다운' 쟁탈전", "u": "https://www.hankyung.com/article/2026123017941", "f": "hk_eco"}
 {"t": "17:28", "m": "매일경제", "h": "北 IT공작원, AI로 신분 속여 日기업 취업", "u": "https://www.mk.co.kr/news/world/12246231", "f": "mk_int"}
 {"t": "17:28", "m": "매일경제", "h": "中의 대미 보복 '히든카드'…의약품 원료·변압기 거론", "u": "https://www.mk.co.kr/news/world/12246230", "f": "mk_int"}
 {"t": "17:28", "m": "매일경제", "h": "'버티기' 돌입한 쿠바 지도부 … 밖으론 항전, 안으론 주민 단속", "u": "https://www.mk.co.kr/news/world/12246229", "f": "mk_int"}
@@ -1467,10 +1472,59 @@
 {"t": "17:28", "m": "매일경제", "h": "“사모펀드 투자 성패, AX 역량이 가를 것”", "u": "https://www.mk.co.kr/news/stock/12246186", "f": "mk_stk"}
 {"t": "17:28", "m": "이데일리", "h": "ETF 순자산 413조원 돌파…거래대금 4배 늘고 외국인 비중 확대", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04838006645683768", "f": "edaily"}
 {"t": "17:28", "m": "전자신문", "h": "SK하이닉스, ASML서 9.3조 규모 DUV 노광장비 도입…올해만 21조 베팅", "u": "https://www.etnews.com/20261230000441", "f": "etnews"}
+{"t": "17:28", "m": "한국경제", "h": "'軍적금' 꼬박꼬박 낸 장병에…금융위, 신용평가 가점 추진", "u": "https://www.hankyung.com/article/2026123018321", "f": "hk_eco"}
+{"t": "17:29", "m": "한국경제", "h": "보험설계사 판매수수료 최대 7년간 나눠 준다", "u": "https://www.hankyung.com/article/2026123018311", "f": "hk_eco"}
+{"t": "17:29", "m": "한국경제", "h": "철강·석화 구조조정 딜레마…줄이자니 시장 놓치고, 버티자니 적자", "u": "https://www.hankyung.com/article/2026123018401", "f": "hk_eco"}
+{"t": "17:29", "m": "한국경제", "h": "살벌한 물가에 주식 계좌도 박살…\"車도 가방도 다 못 사요\"", "u": "https://www.hankyung.com/article/2026123018391", "f": "hk_eco"}
+{"t": "17:29", "m": "한국경제", "h": "신협, 햇빛소득마을에 상호금융업계 첫 대출", "u": "https://www.hankyung.com/article/2026123018281", "f": "hk_eco"}
 {"t": "17:30", "m": "코인리더스", "h": "비트코인(BTC), 올해는 '반토막'...전문가들이 본 내년 목표가는?", "u": "https://www.coinreaders.com/282058", "f": "coinr"}
 {"t": "17:30", "m": "블록미디어", "h": "비텐서, 520억원 규모 TAO 이동⋯해킹 의혹에 거래소 4곳 입출금 중단", "u": "https://www.blockmedia.co.kr/archives/1185210?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "17:30", "m": "한국경제", "h": "금융도 'AI 비서' 시대 열린다…사람 대신 카드결제·계좌이체", "u": "https://www.hankyung.com/article/2026123018271", "f": "hk_eco"}
 {"t": "17:31", "m": "전자신문", "h": "테크엘, 156억원에 디지티 경영권 인수 추진…AI 가전 부품 공략", "u": "https://www.etnews.com/20261230000303", "f": "etnews"}
+{"t": "17:31", "m": "한국경제", "h": "4대 금융지주 '생산적 금융' 첫해 119조 공급", "u": "https://www.hankyung.com/article/2026123018291", "f": "hk_eco"}
 {"t": "17:32", "m": "연합뉴스", "h": "해양진흥공사 \"내년 해양산업에 3조6천억…선박조각투자 본격화\"", "u": "https://www.yna.co.kr/view/AKR20261230159300051", "f": "yna_eco"}
+{"t": "17:32", "m": "한국경제", "h": "민영화된 은행…부실 줄었지만 '관치금융'은 여전", "u": "https://www.hankyung.com/article/2026123018481", "f": "hk_eco"}
+{"t": "17:32", "m": "한국경제", "h": "흩어져있던 금융감독기구, 위기 이후 통폐합 빨라져", "u": "https://www.hankyung.com/article/2026123018491", "f": "hk_eco"}
+{"t": "17:32", "m": "한국경제", "h": "코트라 부서장들, 부산 이전 반대…\"투자 기회 경쟁국에 갈 것\"", "u": "https://www.hankyung.com/article/202612301777i", "f": "hk_eco"}
 {"t": "17:33", "m": "이데일리", "h": "롤러코스피 한 해…코스피 22.9%↑·코스닥 15.8%↓", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04864246645683768", "f": "edaily"}
+{"t": "17:34", "m": "한국경제", "h": "'대기업 부도' 트라우마…은행들 30년간 주담대만 늘렸다", "u": "https://www.hankyung.com/article/2026123018501", "f": "hk_eco"}
 {"t": "17:35", "m": "연합뉴스", "h": "한국가스공사 \"마셜제도 자회사에 9천196억원 출자\"", "u": "https://www.yna.co.kr/view/AKR20261230162400008", "f": "yna_eco"}
 {"t": "17:35", "m": "동아일보", "h": "‘조건부 승인’ 예상 깬 공정위…네이버·두나무 결합 막판에 뒤집힌 까닭은", "u": "https://www.donga.com/news/Economy/article/all/20261230/135291948/1", "f": "donga"}
+{"t": "17:38", "m": "연합뉴스", "h": "안양시, 평촌신도시 6개 구역 모두 특별정비구역 지정", "u": "https://www.yna.co.kr/view/AKR20261230160900061", "f": "yna_eco"}
+{"t": "17:40", "m": "연합뉴스", "h": "[인사] KB손해보험", "u": "https://www.yna.co.kr/view/AKR20261230160500002", "f": "yna_eco"}
+{"t": "17:40", "m": "매일경제", "h": "“유럽이 예전 같지 않다고?”…내년 빠르게 성장할 국가 3곳 ‘주목’ [MK Biz Review]", "u": "https://www.mk.co.kr/news/world/12246284", "f": "mk_int"}
+{"t": "17:40", "m": "동아일보", "h": "메타 29세 AI 책임자 “인간 너무 멍청…AI가 더 잘 벌어”", "u": "https://www.donga.com/news/Inter/article/all/20261230/135293127/2", "f": "donga"}
+{"t": "17:41", "m": "매일경제", "h": "\"사모펀드 투자 성패, AX 역량이 가를 것\"", "u": "https://www.mk.co.kr/news/stock/12246292", "f": "mk_stk"}
+{"t": "17:41", "m": "코인리더스", "h": "네이트, 개발자 플랫폼 ‘nPossible’ 출시… 해커톤부터 개발 결과물 수익화까지", "u": "https://www.coinreaders.com/282059", "f": "coinr"}
+{"t": "17:42", "m": "매일경제", "h": "\"그런 이익 낼줄\" \"그게 고점이었네\" … 신영증권, 5년째 연말 반성문 냈다", "u": "https://www.mk.co.kr/news/stock/12246301", "f": "mk_stk"}
+{"t": "17:42", "m": "매일경제", "h": "한여름밤 꿈처럼 사라진 9천피 … 외국인, 232조원 던지고 대탈출", "u": "https://www.mk.co.kr/news/stock/12246298", "f": "mk_stk"}
+{"t": "17:42", "m": "매일경제", "h": "동학·서학개미 둘다 울린 '단종레'", "u": "https://www.mk.co.kr/news/stock/12246299", "f": "mk_stk"}
+{"t": "17:42", "m": "매일경제", "h": "6월말 수익률 27% 넘었는데 국민연금 10월말 8.25% 그쳐", "u": "https://www.mk.co.kr/news/economy/12246300", "f": "mk_eco"}
+{"t": "17:43", "m": "연합뉴스", "h": "[영상] 대만군 F-16 2대, 美 공항서 지상 충돌…\"앞 전투기 들이받아\"", "u": "https://www.yna.co.kr/view/AKR20261230163100704", "f": "yna_int"}
+{"t": "17:43", "m": "매일경제", "h": "한투證, 6년만에 주식발행 1위 탈환 … 채권은 KB證 14년째 수성", "u": "https://www.mk.co.kr/news/stock/12246305", "f": "mk_stk"}
+{"t": "17:43", "m": "매일경제", "h": "1조넘는 빅딜 19건…M&A 최대", "u": "https://www.mk.co.kr/news/stock/12246304", "f": "mk_stk"}
+{"t": "17:43", "m": "매일경제", "h": "JP모건, M&A 재무자문 '왕좌'… 회계 삼일, 법률 김앤장 1위", "u": "https://www.mk.co.kr/news/stock/12246303", "f": "mk_stk"}
+{"t": "17:46", "m": "매일경제", "h": "“마두로처럼 끌려가란 말이냐”…95세 카스트로가 가족에 내린 지시는", "u": "https://www.mk.co.kr/news/world/12246311", "f": "mk_int"}
+{"t": "17:46", "m": "뉴시스", "h": "호텔 대신 한 달 살기…외국인 단기임대 비중 1년 새 4%→24%", "u": "https://www.newsis.com/view/NISX20261230_0003930054", "f": "nsis_e"}
+{"t": "17:46", "m": "이데일리", "h": "코스피 22.9% 상승해 5177 마감…코스닥은 15.8% 하락", "u": "http://www.edaily.co.kr/news/newspath.asp?newsid=04926566645683768", "f": "edaily"}
+{"t": "17:47", "m": "서울경제", "h": "美 지니어스법 내달 시행…달러코인 종속 빨라진다", "u": "https://www.sedaily.com/article/20132808", "f": "sed"}
+{"t": "17:47", "m": "서울경제", "h": "우리금융, AI로 내부통제 취약점 찾는다…통합 플랫폼 가동", "u": "https://www.sedaily.com/article/20132806", "f": "sed"}
+{"t": "17:48", "m": "매일경제", "h": "중남미 우파 소집한 트럼프 … 쿠바에 \"인내심 한계있다\" 압박", "u": "https://www.mk.co.kr/news/world/12246333", "f": "mk_int"}
+{"t": "17:48", "m": "매일경제", "h": "\"쿠바 정권이 협상 끌면…트럼프 재공습 나설 것\"", "u": "https://www.mk.co.kr/news/world/12246332", "f": "mk_int"}
+{"t": "17:48", "m": "매일경제", "h": "'화염과 분노' 다시 꺼낸 트럼프 … \"자유 쿠바 만들것\"", "u": "https://www.mk.co.kr/news/world/12246327", "f": "mk_int"}
+{"t": "17:48", "m": "매일경제", "h": "金 \"트럼프에 좋은 감정 … 韓은 무조건 배척\"", "u": "https://www.mk.co.kr/news/world/12246323", "f": "mk_int"}
+{"t": "17:48", "m": "매일경제", "h": "[2027 신년기획] 정부지원 업고 물량 공세 … 中 기술 쓰나미에 韓 제조업 '벼랑끝'", "u": "https://www.mk.co.kr/news/economy/12246346", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "[2027 신년기획] 美日 앞다퉈 첨단산업 지원 … 韓 최우선 과제는 '세액공제'", "u": "https://www.mk.co.kr/news/economy/12246345", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "AI비서가 같은 민원전화 3번 걸면 끊는다", "u": "https://www.mk.co.kr/news/economy/12246342", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "코로나급 내수 절벽 … 소매판매 6년4개월 만에 최저", "u": "https://www.mk.co.kr/news/economy/12246340", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "中서 번 돈 해외이동 쉬워져 韓기업 자금운용 숨통 기대", "u": "https://www.mk.co.kr/news/economy/12246341", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "'3대 메가프로젝트' 힘싣는 산은 … 전용대출 신설", "u": "https://www.mk.co.kr/news/economy/12246338", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "계약직만 늘리는 기업들 … 청년들 한숨", "u": "https://www.mk.co.kr/news/economy/12246339", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "[표] 당좌거래정지", "u": "https://www.mk.co.kr/news/economy/12246336", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "[포토] 현대해상·변협, 변호사 선택권 확대 협약", "u": "https://www.mk.co.kr/news/economy/12246337", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "[표] 외국환율고시표", "u": "https://www.mk.co.kr/news/economy/12246335", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "네카오·구글 등 포털업체 '정보유출 면책' 약관 없애", "u": "https://www.mk.co.kr/news/economy/12246334", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "[2027 신년기획] 차이나 기술 쇼크 … 5년뒤 반도체도 추월", "u": "https://www.mk.co.kr/news/economy/12246329", "f": "mk_eco"}
+{"t": "17:48", "m": "매일경제", "h": "결국 해넘긴 석화 구조조정 … 정부 \"내년 1분기 종합지원 발표\"", "u": "https://www.mk.co.kr/news/economy/12246318", "f": "mk_eco"}
+{"t": "17:48", "m": "동아일보", "h": "삼성SDI, 스텔란티스 합작법인 1조821억에 전량 인수", "u": "https://www.donga.com/news/Economy/article/all/20261230/135293153/1", "f": "donga"}
+{"t": "17:48", "m": "서울경제", "h": "법도 시장도 아직 없는데…‘글로벌 웹3 기업’ 시작 전부터 좌초", "u": "https://www.sedaily.com/article/20132809", "f": "sed"}
