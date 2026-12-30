@@ -357,12 +357,36 @@ header .lnk,header .status{color:var(--hd-mu)}
 .tab.qnt{text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
 .tab.qnt.on{box-shadow:none}
 /* ---------- 퀀트 백테스트 ---------- */
-.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px 22px;margin-bottom:6px}
-.qf{display:flex;flex-direction:column;gap:6px;min-width:0}
-.qf > .lbl{font-size:12px;font-weight:600;color:var(--muted)}
-.qf .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-bottom:6px}
+.qf{display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px 12px}
+.qf > .lbl{font-size:12px;font-weight:700;color:var(--muted);line-height:1.45}
+.qf .line{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:13px;min-width:0}
+.qf .line > *{min-width:0;max-width:100%}
 .qf input[type=number]{width:72px}
-.qf input,.qf select{font:inherit;font-size:13px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+.qf input,.qf select{font:inherit;font-size:13px;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 9px}
+.qf select{max-width:100%;text-overflow:ellipsis}
+#q-common{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 12px;background:var(--soft)}
+.qgh{grid-column:1/-1;margin:0;font-size:13px;font-weight:700}
+/* 내 조합 (필터 조합 저장 — 이 브라우저 localStorage) */
+.cmbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
+.cmb{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden;max-width:100%}
+.cmb button{font:inherit;font-size:12.5px;border:0;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.cmb .ap{padding:6px 4px 6px 12px;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.cmb .ap small{color:var(--muted);font-size:11.5px;font-weight:500;margin-right:6px}
+.cmb .x{padding:6px 11px 6px 6px;color:var(--muted);font-size:14px;line-height:1}
+@media (hover:hover){ .cmb:hover{border-color:var(--hoverline)} .cmb .x:hover{color:var(--up)} }
+.cmb.on{background:var(--accent);border-color:var(--accent)} .cmb.on button,.cmb.on .ap small{color:var(--accent-fg)} .cmb.on .ap small{opacity:.7}
+.cmb.arm .x{background:var(--up);color:#fff;font-size:12px;font-weight:700;padding:6px 11px}
+.cmbempty{font-size:12.5px;color:var(--muted)}
+.cmbsave{display:inline-flex;gap:6px;margin-left:auto;align-items:center}
+.krow .cmbsave input{width:160px;padding:6px 10px}
+.krow .cmbsave input.err{border-color:var(--up);box-shadow:0 0 0 2px rgba(229,56,59,.18)}
+.cmbsave button{font:inherit;font-size:13px;font-weight:700;border:0;background:var(--accent);color:var(--accent-fg);border-radius:999px;padding:7px 15px;cursor:pointer;white-space:nowrap}
+@media (max-width:1000px){ .cmbsave{margin-left:0;width:100%} .krow .cmbsave input{flex:1;width:auto} }
+.ii{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid var(--muted);color:var(--muted);font-size:10.5px;font-weight:700;font-style:italic;cursor:help;flex:none;letter-spacing:0;vertical-align:-3px;margin-left:3px}
+.ii::after{content:attr(data-tip);display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:max-content;max-width:min(340px,86vw);white-space:pre-line;
+  padding:9px 11px;border-radius:9px;background:var(--fg);color:var(--bg);font-size:12.5px;line-height:1.55;font-weight:400;font-style:normal;text-align:left;word-break:keep-all}
+.ii:hover::after,.ii:focus::after,.ii.open::after{display:block}
 .qf label{display:inline-flex;gap:5px;align-items:center}
 .qbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:6px 0 12px;background:var(--soft)}
 .qbox .qgrid{margin:0}
@@ -530,6 +554,15 @@ header .lnk,header .status{color:var(--hd-mu)}
           <button type="button" disabled title="준비 중">밸류 (준비 중)</button>
           <button type="button" disabled title="준비 중">저변동성 (준비 중)</button>
         </div>
+      </div>
+      <div class="krow" id="row-combo">
+        <span class="lbl">내 조합<span class="ii" tabindex="0" data-tip="지금 고른 전략과 조건을 이름 붙여 저장합니다.
+· 조합을 누르면 그 전략으로 바뀌고 조건이 바로 채워집니다 (실행은 '백테스트 실행').
+· 끝 날짜는 저장하지 않고 늘 최신 날짜로 둡니다. 시작 날짜는 저장합니다.
+· 같은 전략에 같은 이름으로 저장하면 덮어씁니다.
+· 이 브라우저에만 저장됩니다 — 다른 기기·브라우저에서는 보이지 않습니다.">i</span></span>
+        <div class="cmbs" id="cmbs"></div>
+        <div class="cmbsave"><input type="text" id="cmbname" maxlength="30" placeholder="조합 이름" autocomplete="off"><button type="button" id="cmbsave">현재 조건 저장</button></div>
       </div>
       <div class="krow" id="row-mode">
         <span class="lbl">상대 모멘텀 방식</span>
@@ -775,6 +808,7 @@ header .lnk,header .status{color:var(--hd-mu)}
         </div>
       </div>
       <div class="qgrid" id="q-common">
+        <h3 class="qgh">보유 · 리밸런싱 · 기간</h3>
         <div class="qf"><span class="lbl">보유 종목 수</span><div class="line"><input type="number" id="qtop" min="1" max="50" value="10"><span>개 · 동일 비중</span></div></div>
         <div class="qf"><span class="lbl">리밸런싱 주기</span><div class="line"><select id="qreb">
           <option value="5">1주</option><option value="10">2주</option><option value="21" selected>1개월</option><option value="63">3개월</option><option value="126">6개월</option></select>
@@ -1068,6 +1102,85 @@ header .lnk,header .status{color:var(--hd-mu)}
   if (COIN) { $("nhbothw").hidden = true; $("nhreg").value = "none"; }
   else if (US) { $("nhreg").options[0].text = "계단20 비중 — S&P 500·나스닥 중 약한 쪽이 60·90·120·180·250일선을 하나 깰 때마다 −20%"; $("nhreg").options[1].text = "S&P 500·나스닥 둘 다 60일선 위일 때만 편입 (아니면 현금)"; }
   $("nhreg").addEventListener("change", desc);   // 종가베팅·패닉 낙주는 한국 전 종목 데이터 전용
+
+  // ---------- 내 조합 — 전략 + 조건을 이름 붙여 이 브라우저(localStorage)에 저장 ----------
+  var CMBKEY = "quant-combos-" + (MKT.market || "kr"), CMB = [], CMBACT = -1, CMBARM = -1, CMBAPPLY = false;
+  var CMBBOX = { dual: ["box-mom", "box-pull", "box-wrs", "q-common", "box-guard"], nh: ["box-nh", "box-wrs", "q-common", "box-guard"],
+                 cb: ["box-cb"], panic: ["box-pn"], ma: ["box-ma"], tt: ["box-tt"], ts: ["box-ts"] };
+  var CMBSN = { dual: "듀얼", nh: "신고가", cb: "종베", panic: "패닉", ma: "이평각도", tt: "터틀", ts: "수프" };
+  var CMBSKIP = /^(qto|cbto|pnto|mato|ttto|tsto|cmbname)$/;            // 끝 날짜는 늘 최신
+  try { CMB = JSON.parse(localStorage.getItem(CMBKEY) || "[]"); if (!Array.isArray(CMB)) CMB = []; } catch (e) { CMB = []; }
+  function cmbKeep(){ try { localStorage.setItem(CMBKEY, JSON.stringify(CMB)); } catch (e) {} }
+  function cmbId(el){ return el.id || (el.classList.contains("qwi") ? "qwi" + el.getAttribute("data-i") : ""); }
+  function cmbCtl(s){
+    var out = [];
+    (CMBBOX[s] || []).forEach(function(b){ [].forEach.call($(b).querySelectorAll("input, select"), function(el){ var k = cmbId(el); if (k && !CMBSKIP.test(k)) out.push(el); }); });
+    return out;
+  }
+  function cmbAvail(s){ var b = $("qstrat").querySelector('[data-s="' + s + '"]'); return b && !b.disabled && b.style.display !== "none"; }
+  function cmbDraw(){
+    var h = CMB.map(function(c, i){
+      if (!cmbAvail(c.s)) return "";
+      return '<span class="cmb' + (i === CMBACT ? " on" : "") + (i === CMBARM ? " arm" : "") + '" data-i="' + i + '"><button type="button" class="ap" title="' + esc(c.n) + ' — 누르면 조건에 바로 반영"><small>' + CMBSN[c.s] + "</small>" + esc(c.n) + '</button>' +
+             '<button type="button" class="x" title="삭제">' + (i === CMBARM ? "삭제" : "×") + "</button></span>";
+    }).join("");
+    $("cmbs").innerHTML = h || '<span class="cmbempty">저장한 조합 없음 — 조건을 맞춘 뒤 이름을 적고 저장하세요</span>';
+  }
+  function cmbApply(i){
+    var c = CMB[i]; if (!c || !cmbAvail(c.s)) return;
+    CMBAPPLY = true;
+    try {
+      if (STRAT !== c.s) $("qstrat").querySelector('[data-s="' + c.s + '"]').click();
+      if (c.m && c.m !== MODE) $("qmode").querySelector('[data-m="' + c.m + '"]').click();
+      cmbCtl(c.s).forEach(function(el){                   // 화면 순서대로 — 앞 칸이 뒤 칸 기본값을 바꾸는 경우(랭킹 기준→가중치 등)도 맞게
+        var k = cmbId(el); if (!(k in c.v) || el.disabled) return;
+        var x = c.v[k];
+        if (el.type === "checkbox") { if (el.checked === !!x) return; el.checked = !!x; }
+        else {
+          x = String(x); if (el.value === x) return;
+          if (el.tagName === "SELECT" && ![].some.call(el.options, function(o){ return o.value === x; })) return;
+          el.value = x;
+        }
+        el.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    } finally { CMBAPPLY = false; }
+    CMBACT = i; CMBARM = -1; cmbDraw();
+  }
+  $("cmbsave").addEventListener("click", function(){
+    var nm = $("cmbname").value.trim();
+    if (!nm) { $("cmbname").classList.add("err"); $("cmbname").placeholder = "이름을 먼저 적어 주세요"; $("cmbname").focus(); return; }
+    var v = {};
+    cmbCtl(STRAT).forEach(function(el){ v[cmbId(el)] = el.type === "checkbox" ? el.checked : el.value; });
+    var c = { n: nm, s: STRAT, m: STRAT === "dual" ? MODE : null, v: v, t: Date.now() };
+    var at = -1; CMB.forEach(function(x, i){ if (x.s === c.s && x.n === c.n) at = i; });
+    if (at >= 0) CMB[at] = c; else { CMB.push(c); at = CMB.length - 1; }
+    cmbKeep(); CMBACT = at; CMBARM = -1; $("cmbname").value = ""; $("cmbname").placeholder = "조합 이름"; cmbDraw();
+  });
+  $("cmbname").addEventListener("input", function(){ this.classList.remove("err"); });
+  $("cmbname").addEventListener("keydown", function(e){ if (e.key === "Enter") $("cmbsave").click(); });
+  $("cmbs").addEventListener("click", function(e){
+    var w = e.target.closest(".cmb"); if (!w) return;
+    var i = +w.getAttribute("data-i");
+    if (e.target.closest(".x")) {
+      if (CMBARM !== i) { CMBARM = i; cmbDraw(); return; }   // 한 번 더 누르면 삭제
+      CMB.splice(i, 1); cmbKeep();
+      if (CMBACT === i) CMBACT = -1; else if (CMBACT > i) CMBACT--;
+      CMBARM = -1; cmbDraw(); return;
+    }
+    cmbApply(i);
+  });
+  document.addEventListener("click", function(e){
+    if (CMBARM >= 0 && !e.target.closest(".cmb .x")) { CMBARM = -1; cmbDraw(); }
+    var t = e.target.closest && e.target.closest(".ii");          // 'i' 말풍선 — 휴대폰은 눌러서 열고 닫기
+    document.querySelectorAll(".ii.open").forEach(function(x){ if (x !== t) x.classList.remove("open"); });
+    if (t) t.classList.toggle("open");
+  });
+  function cmbOff(){ if (!CMBAPPLY && CMBACT >= 0) { CMBACT = -1; cmbDraw(); } }   // 조건을 손대면 '적용 중' 표시 끔
+  document.querySelector(".kbody").addEventListener("change", function(e){ if (!e.target.closest("#row-combo")) cmbOff(); });
+  $("qstrat").addEventListener("click", cmbOff);
+  $("qmode").addEventListener("click", cmbOff);
+  [].forEach.call(document.querySelectorAll(".cbpre"), function(x){ x.addEventListener("click", cmbOff); });
+  cmbDraw();
   if (BPY !== 252) ["qreb", "qabslook", "dhold"].forEach(function(id){ [].forEach.call($(id).options, function(o){ o.value = DD(+o.value); }); });   // 기간 선택값을 이 시장 봉 수로
 
   // ======================================================================
