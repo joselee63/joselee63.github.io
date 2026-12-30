@@ -573,12 +573,14 @@ header .lnk,header .status{color:var(--hd-mu)}
       </div>
 
       <div class="qbox" id="box-mom">
-        <h3>상대 모멘텀 — 기간 수익률이 높은 순서로 매수</h3>
+        <h3>상대 모멘텀 — 기간 수익률(또는 고른 정렬 기준)이 높은 순서로 매수</h3>
         <div class="qgrid">
           <div class="qf"><span class="lbl">랭킹 기준</span><div class="line"><select id="qrank">
             <option value="single">단일 기간</option><option value="short">가중 모멘텀 — 단기 중시</option>
-            <option value="long">가중 모멘텀 — 장기 중시</option><option value="equal">가중 모멘텀 — 균등</option></select></div></div>
+            <option value="long">가중 모멘텀 — 장기 중시</option><option value="equal">가중 모멘텀 — 균등</option>
+            <option value="fac">정렬 기준으로 고르기 (10분위 기준 목록)</option></select></div></div>
           <div class="qf" id="f-single"><span class="lbl">모멘텀 기간</span><div class="line"><select id="qlook"></select></div></div>
+          <div class="qf" id="f-fac" hidden><span class="lbl">정렬 기준 — 값이 높은 순으로 상위 종목 매수</span><div class="line"><select id="qfac"></select></div><span class="kdesc" id="qfacdesc"></span></div>
           <div class="qf" id="f-w" hidden style="grid-column:1/-1"><span class="lbl">기간별 가중치 (%) — 기간마다 수익률 순위를 매긴 뒤 가중 평균한 점수로 랭킹</span><div class="line" id="qw"></div></div>
         </div>
       </div>
@@ -978,9 +980,13 @@ header .lnk,header .status{color:var(--hd-mu)}
       <p class="sub">기간마다 전체 종목을 기준값 순으로 10개 묶음(D1 낮음 ~ D10 높음)으로 나누고 다음 기간 수익률(전체 평균 대비)을 평균 · 좋은 기준이면 D1 → D10 으로 갈수록 올라갑니다 · 기간은 위 백테스트 기간</p></div>
     <div class="kbody">
       <div class="krow">
-        <span class="lbl">정렬 기준</span><select id="dfac" style="max-width:100%"></select>
+        <span class="lbl">정렬 기준<span class="ii" tabindex="0" data-tip="여기서 고른 기준은 아래 10분위 그래프에만 쓰입니다 (위 백테스트 결과는 그대로).
+그 기준으로 실제로 종목을 사서 백테스트하려면 오른쪽 '이 기준으로 백테스트'를 누르세요.
+· 듀얼 모멘텀: 랭킹 기준이 '정렬 기준으로 고르기'로 바뀌고 이 기준 상위 종목을 삽니다.
+· 52주 신고가: 후보 정렬 기준이 이 기준으로 바뀝니다.">i</span></span><select id="dfac" style="max-width:100%"></select>
         <span class="lbl">보유 기간</span><select id="dhold"><option value="5">1주</option><option value="10">2주</option><option value="21" selected>1개월</option><option value="63">3개월</option></select>
         <button class="pill" id="dall" type="button">모든 기준 비교</button>
+        <button class="pill" id="dbt" type="button">이 기준으로 백테스트</button>
         <button class="kgo" id="dgo" type="button">분석</button>
       </div>
       <div id="dout"></div>
@@ -1034,8 +1040,8 @@ header .lnk,header .status{color:var(--hd-mu)}
   function setW(pre){ [].forEach.call(document.querySelectorAll(".qwi"), function(x, i){ x.value = WPRE[pre][i]; }); }
   setW("short");
   $("qrank").addEventListener("change", function(){
-    var v = this.value; $("f-single").hidden = v !== "single"; $("f-w").hidden = v === "single";
-    if (v !== "single") setW(v);
+    var v = this.value; $("f-single").hidden = v !== "single"; $("f-w").hidden = v === "single" || v === "fac"; $("f-fac").hidden = v !== "fac";
+    if (v !== "single" && v !== "fac") setW(v);
     desc();
   });
   $("qw").addEventListener("change", desc);
@@ -1074,7 +1080,10 @@ header .lnk,header .status{color:var(--hd-mu)}
   ];
   var FACN = {}; FAC.forEach(function(f){ FACN[f[0]] = f; });
   var facOpts = FAC.map(function(f){ return '<option value="' + f[0] + '">' + f[1] + "</option>"; }).join("");
-  $("nhsort").innerHTML = facOpts; $("dfac").innerHTML = facOpts;
+  $("nhsort").innerHTML = facOpts; $("dfac").innerHTML = facOpts; $("qfac").innerHTML = facOpts;
+  function qfacDesc(){ $("qfacdesc").textContent = FACN[$("qfac").value][2]; }
+  qfacDesc();
+  $("qfac").addEventListener("change", function(){ qfacDesc(); desc(); });
   function sortDesc(){ $("nhsortdesc").textContent = FACN[$("nhsort").value][2]; }
   sortDesc();
   $("nhsort").addEventListener("change", function(){ sortDesc(); $("dfac").value = this.value; desc(); });
@@ -2216,7 +2225,7 @@ header .lnk,header .status{color:var(--hd-mu)}
   function cfg(){
     var w = [].map.call(document.querySelectorAll(".qwi"), function(x){ return Math.max(0, +x.value || 0); });
     return { strat: STRAT, both: $("nhreg").value === "both", nhReg: $("nhreg").value, nhCond: $("nhcond").value, nhV: Math.max(0, +$("nhv").value || 0), nhSort: $("nhsort").value,
-             mode: MODE, rank: $("qrank").value, w: w, look: +$("qlook").value, mid: +$("qmid").value, midPct: Math.max(1, Math.min(100, +$("qmidpct").value || 20)),
+             mode: MODE, rank: $("qrank").value, fac: $("qfac").value, w: w, look: +$("qlook").value, mid: +$("qmid").value, midPct: Math.max(1, Math.min(100, +$("qmidpct").value || 20)),
              short: +$("qshort").value, top: Math.max(1, Math.min(50, Math.round(+$("qtop").value || 10))), reb: +$("qreb").value,
              abs: $("qabs").checked, absLook: +$("qabslook").value, absMin: (+$("qabsmin").value || 0) / 100, mkt: $("qmkt").checked,
              ma: $("gma").checked ? +$("gman").value : 0, stop: $("gstop").checked ? (+$("gstopv").value || 10) / 100 : 0,
@@ -2233,7 +2242,7 @@ header .lnk,header .status{color:var(--hd-mu)}
     var s = (c.abs ? "지난 " + perName(c.absLook) + " 수익률 " + (c.absMin * 100) + "% 이하 종목은 제외하고, " : "") +
       (c.strat === "nh" ? (c.nhCond === "near" ? "52주 최고가의 " + c.nhV + "% 이내" : "최근 " + c.nhV + "일 안에 52주 신고가를 낸") + " 종목 중 " +
                           FACN[c.nhSort][1].replace("★ ", "") + " 상위 " + c.top + "개" :
-       c.mode === "mom" ? (c.rank === "single" ? perName(c.look) + " 수익률" : "가중 모멘텀(" + wText(c) + ")") + " 상위 " + c.top + "개"
+       c.mode === "mom" ? (c.rank === "single" ? perName(c.look) + " 수익률" : c.rank === "fac" ? FACN[c.fac][1].replace("★ ", "") : "가중 모멘텀(" + wText(c) + ")") + " 상위 " + c.top + "개"
                         : perName(c.mid) + " 수익률 상위 " + c.midPct + "% 안에서 " + perName(c.short) + " 수익률이 가장 낮은 " + c.top + "개") +
       "를 동일 비중으로 " + rb + "마다 교체" + (c.split > 1 ? " (자금 " + c.split + "묶음으로 나눠 교체일 분산)" : "");
     s += wrsText(c);
@@ -2251,7 +2260,7 @@ header .lnk,header .status{color:var(--hd-mu)}
   }
   function wText(c){ return WP.map(function(p, i){ return c.w[i] ? perName(p) + " " + c.w[i] : ""; }).filter(Boolean).join(" · "); }
   function wLook(c){ var L = 0; WP.forEach(function(p, i){ if (c.w[i] > 0) L = Math.max(L, p); }); return L; }
-  function momLook(c){ return c.rank === "single" ? c.look : wLook(c); }
+  function momLook(c){ return c.rank === "single" ? c.look : c.rank === "fac" ? YEAR : wLook(c); }   // 정렬 기준은 52주 값이 많아 1년치 필요
   function desc(){
     var c0 = cfg(); if ($("qwsum")) { var sm = c0.w.reduce(function(a, b){ return a + b; }, 0); $("qwsum").textContent = "합계 " + sm + (sm !== 100 ? " (비율로 자동 환산)" : ""); } $("qdesc").textContent = ruleText(cfg()) + ". 신호는 리밸런싱일 종가로 계산하고 다음 거래일 종가에 매매합니다. 조건을 통과한 종목이 모자라면 남는 비중은 현금으로 둡니다."; }
 
@@ -2300,6 +2309,16 @@ header .lnk,header .status{color:var(--hd-mu)}
       });
       var sc = scoreSet(c.nhSort, set, t).sort(function(x, y){ return y.v - x.v; });
       return { list: sc.slice(0, c.top), pool: sc.length, w: nhw };
+    }
+    if (c.mode === "mom" && c.rank === "fac") {          // 정렬 기준 값이 높은 순 (10분위 분석과 같은 계산)
+      var fs = U.filter(function(s){
+        if (!(P[s][t] > 0)) return false;
+        if ((c.wz || c.wv) && !wrsPass(c, s, t)) return false;
+        if (!c.abs) return true;
+        var a = ret(s, t, c.absLook); return a !== null && a > c.absMin;
+      });
+      var fsc = scoreSet(c.fac, fs, t).sort(function(x, y){ return y.v - x.v; });
+      return { list: fsc.slice(0, c.top), pool: fsc.length };
     }
     for (var k = 0; k < U.length; k++) {
       var s = U[k]; if (!(P[s][t] > 0)) continue;
@@ -2511,6 +2530,7 @@ header .lnk,header .status{color:var(--hd-mu)}
     picks(c);
     $("qdecsec").style.display = "";
     if (c.strat === "nh") $("dfac").value = c.nhSort;
+    else if (c.mode === "mom" && c.rank === "fac") $("dfac").value = c.fac;
     showDecile();
     draw();
   }
@@ -2593,11 +2613,13 @@ header .lnk,header .status{color:var(--hd-mu)}
     $("qpsub").textContent = ruleText(c) + (pk.cash ? "" : " · 조건 통과 " + pk.pool + "개 중 상위 " + pk.list.length + "개");
     if (pk.cash) { $("qpick").innerHTML = '<tbody><tr><td class="l" style="padding:20px">벤치마크 12개월 수익률이 0 이하라 이 전략은 지금 전량 현금입니다.</td></tr></tbody>'; $("qpnote").textContent = ""; return; }
     if (!pk.list.length) { $("qpick").innerHTML = '<tbody><tr><td class="l" style="padding:20px">조건을 통과한 종목이 없습니다.</td></tr></tbody>'; $("qpnote").textContent = ""; return; }
-    if (c.strat === "nh") {
+    var fk = c.strat === "nh" ? c.nhSort : c.mode === "mom" && c.rank === "fac" ? c.fac : null;
+    if (fk) {
       $("qpick").innerHTML = '<thead><tr><th>순위</th><th class="l">종목</th><th class="l">섹터</th><th>현재가</th><th>정렬 점수</th><th>52주 고가 대비</th><th>52주 저가 대비</th><th>12개월</th><th>1개월</th><th>와인스타인 RS</th><th>비중</th></tr></thead><tbody>' +
         pk.list.map(function(x, i){
-          var s = x.s, sv = COMP[c.nhSort] ? Math.round(x.v * 100) : c.nhSort === "freq" ? x.v + "일" : c.nhSort === "fresh" ? -x.v + "일 전" :
-                 /^(lowgain|r252|r126|r21)$/.test(c.nhSort) ? pc(x.v) : c.nhSort === "near" ? pc(x.v - 1) : x.v.toFixed(2);
+          var s = x.s, sv = COMP[fk] ? Math.round(x.v * 100) : fk === "freq" ? x.v + "일" : fk === "fresh" ? -x.v + "일 전" :
+                 /^(lowgain|r252|r126|r21)$/.test(fk) ? pc(x.v) : fk === "near" ? pc(x.v - 1) :
+                 fk === "lowvol" ? "연 " + Math.round(-x.v * Math.sqrt(YEAR) * 100) + "%" : fk === "calm" ? "이격 " + pc(-x.v) : fk === "tight" ? "폭 " + pc(-x.v) : x.v.toFixed(2);
           return "<tr><td>" + (i + 1) + '</td><td class="l"><b>' + esc(ST[s].n) + '</b><span class="c">' + esc(ST[s].c) + '</span></td><td class="l">' + esc(ST[s].s || "") + "</td><td>" + px(P[s][t]) +
             "</td><td><b>" + sv + "</b></td><td>" + pc(P[s][t] / HI[s][t] - 1) + "</td><td>" + cpc(P[s][t] / LO[s][t] - 1) + "</td><td>" + cpc(ret(s, t, DD(252))) + "</td><td>" + cpc(ret(s, t, DD(21))) +
             "</td><td>" + mrsCell(c, s, t) + "</td><td>" + (100 / c.top).toFixed(1) + "%</td></tr>";
@@ -2689,6 +2711,17 @@ header .lnk,header .status{color:var(--hd-mu)}
     }, 30);
   }
   $("dgo").addEventListener("click", showDecile);
+  $("dbt").addEventListener("click", function(){            // 10분위에서 고른 기준을 위 전략에 넣고 바로 실행
+    var k = $("dfac").value, fire = function(id){ $(id).dispatchEvent(new Event("change", { bubbles: true })); };
+    if (STRAT === "nh") { $("nhsort").value = k; fire("nhsort"); }
+    else {
+      if (MODE !== "mom") $("qmode").querySelector('[data-m="mom"]').click();
+      if ($("qrank").value !== "fac") { $("qrank").value = "fac"; fire("qrank"); }
+      $("qfac").value = k; fire("qfac");
+    }
+    run();
+    $("qres").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("dall").addEventListener("click", showAll);
   $("dfac").addEventListener("change", showDecile);
   $("dhold").addEventListener("change", showDecile);
