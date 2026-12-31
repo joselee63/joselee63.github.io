@@ -10,7 +10,9 @@
 {"t": "00:00", "m": "뉴시스", "h": "\"韓 반도체, 골든타임 2년 남았다…생존 전략은 '메모리 + α'\"", "u": "https://www.newsis.com/view/NISX20261229_0003927564", "f": "nsis_b"}
 {"t": "00:00", "m": "뉴시스", "h": "\"전쟁·금리 변수에 증시 출렁…긴축 종료 시 코스피 8000 가능\"", "u": "https://www.newsis.com/view/NISX20261228_0003926123", "f": "nsis_b"}
 {"t": "00:00", "m": "뉴시스", "h": "\"2027년 코스피 전고점 뚫는다…단 빠져나올 기회는 한 번뿐\"", "u": "https://www.newsis.com/view/NISX20261228_0003925947", "f": "nsis_b"}
+{"t": "00:00", "m": "한국경제", "h": "붉은 양의 해…반도체 기세 살려 한국 경제 더 높이 뛴다", "u": "https://www.hankyung.com/article/2026123127681", "f": "hk_eco"}
 {"t": "00:01", "m": "연합뉴스", "h": "美 \"北 완전한 비핵화에 전념…전제조건 없는 대화에 열려있어\"", "u": "https://www.yna.co.kr/view/AKR20261231169500071", "f": "yna_int"}
+{"t": "00:01", "m": "한국경제", "h": "트럼프, 이란 재공습 검토에 유가 6% 급등…뉴욕증시 하락세 [월가 업&다운]", "u": "https://www.hankyung.com/article/202701014463i", "f": "hk_fin"}
 {"t": "00:11", "m": "뉴시스", "h": "뉴욕증시, 美 이란 추가 공격 가능성에 하락 출발…나스닥 0.15%↓", "u": "https://www.newsis.com/view/NISX20261231_0003932020", "f": "nsis_e"}
 {"t": "00:21", "m": "코인리더스", "h": "백악관 NEC 위원장, 양자내성 암호화 기술 전환 가속화 권고", "u": "https://www.coinreaders.com/282343", "f": "coinr"}
 {"t": "00:30", "m": "동아일보", "h": "전국 주택 인허가 1년새 20% 감소, 역대 최저", "u": "https://www.donga.com/news/Economy/article/all/20261231/135300113/2", "f": "donga"}
@@ -34,8 +36,10 @@
 {"t": "00:30", "m": "동아일보", "h": "서울 6호선 상월곡역-돌곶이역 인근서 분양", "u": "https://www.donga.com/news/Economy/article/all/20261231/135299782/2", "f": "donga"}
 {"t": "00:30", "m": "동아일보", "h": "부산 1호선 역세권에 750채 규모 아파트", "u": "https://www.donga.com/news/Economy/article/all/20261231/135299779/2", "f": "donga"}
 {"t": "00:30", "m": "동아일보", "h": "[아파트 미리보기]반포 한강변 대단지… 아이스링크-공연장 갖춰", "u": "https://www.donga.com/news/Economy/article/all/20261231/135299790/2", "f": "donga"}
+{"t": "00:36", "m": "한국경제", "h": "트럼프의 연말 기습에 인플레 비상…팔란티어, 2배 성장할 사업은?[박신영의 개장전 요것만]", "u": "https://www.hankyung.com/article/202701014475i", "f": "hk_eco"}
 {"t": "00:47", "m": "연합뉴스", "h": "폴란드 \"30년 전으로 나토 축소? 러도 우크라에 핵탄두 반환하라\"", "u": "https://www.yna.co.kr/view/AKR20270101000900098", "f": "yna_int"}
 {"t": "00:49", "m": "연합뉴스", "h": "트럼프의 '워싱턴 정원 가꾸기' 사업들, 새해 전 몰아치기 표결", "u": "https://www.yna.co.kr/view/AKR20270101000800071", "f": "yna_int"}
+{"t": "00:49", "m": "한국경제", "h": "김명식 임피리얼대 교수, 英훈장 수훈", "u": "https://www.hankyung.com/article/2026123143411", "f": "hk_int"}
 {"t": "00:52", "m": "코인리더스", "h": "BTC $50,000 하회", "u": "https://www.coinreaders.com/282344", "f": "coinr"}
 {"t": "00:53", "m": "코인리더스", "h": "이더리움, 구형 0x00 검증자 퇴출…신규 생성 곧 금지 예정", "u": "https://www.coinreaders.com/282345", "f": "coinr"}
 {"t": "00:54", "m": "연합뉴스", "h": "美밴스 길어지는 침묵…트럼프 쿠바 공격, 대권도전 '족쇄' 되나", "u": "https://www.yna.co.kr/view/AKR20270101001100071", "f": "yna_int"}
@@ -67,4 +71,37 @@
 {"t": "02:49", "m": "코인리더스", "h": "비탈릭, 비공개 정보 반영 탈중앙화 거버넌스 제안... AI 활용 구상", "u": "https://www.coinreaders.com/282357", "f": "coinr"}
 {"t": "02:57", "m": "연합뉴스", "h": "네덜란드 은행들도 해킹 우려에 비상…서비스 제한 잇따라", "u": "https://www.yna.co.kr/view/AKR20270101004300098", "f": "yna_int"}
 {"t": "03:07", "m": "연합뉴스", "h": "美 새 우주전략 \"中·러의 적대활동 무력격퇴\"…돈로주의 확장판", "u": "https://www.yna.co.kr/view/AKR20270101003800071", "f": "yna_int"}
+{"t": "03:10", "m": "코인리더스", "h": "코인베이스 CSO \"솔라나 입금 처리 버그 악용... 고객 자금 피해 없어\"", "u": "https://www.coinreaders.com/282358", "f": "coinr"}
 {"t": "03:18", "m": "블록미디어", "h": "이란 공습 우려에 다우 710p 하락…비트코인 4만9000달러 방어", "u": "https://www.blockmedia.co.kr/archives/1185811?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "03:22", "m": "연합뉴스", "h": "가깝고도 먼 미국과 쿠바…정권 따라 표변한 '90마일' 정치학", "u": "https://www.yna.co.kr/view/AKR20270101003900087", "f": "yna_int"}
+{"t": "03:30", "m": "연합뉴스", "h": "美 이란 재공격 가능성에…중재국 카타르·오만, 긴장 완화 논의", "u": "https://www.yna.co.kr/view/AKR20270101004700099", "f": "yna_int"}
+{"t": "03:32", "m": "뉴시스", "h": "美·캐나다 무역 갈등에 中 반사이익…경제·외교적 영향력 확대", "u": "https://www.newsis.com/view/NISX20270101_0003932052", "f": "nsis_e"}
+{"t": "03:38", "m": "연합뉴스", "h": "프랑스 신분증 발급 사이트도 사이버 공격 받아", "u": "https://www.yna.co.kr/view/AKR20270101004800081", "f": "yna_int"}
+{"t": "03:40", "m": "코인리더스", "h": "마이클 세일러 \"비트코인 가격 바닥마다 매수\"", "u": "https://www.coinreaders.com/282359", "f": "coinr"}
+{"t": "03:41", "m": "연합뉴스", "h": "美FCC, 스페이스X 이어 스타클라우드 우주 데이터센터 승인", "u": "https://www.yna.co.kr/view/AKR20270101004900091", "f": "yna_int"}
+{"t": "03:43", "m": "연합뉴스", "h": "트럼프, 이란 대규모 폭격 재개 여부에 \"아직 결정 안해\"", "u": "https://www.yna.co.kr/view/AKR20270101005500071", "f": "yna_int"}
+{"t": "03:46", "m": "연합뉴스", "h": "이란 공격설·관세에 美국채금리 급등…27년만 연말 최고치 전망", "u": "https://www.yna.co.kr/view/AKR20270101005700072", "f": "yna_int"}
+{"t": "03:53", "m": "뉴시스", "h": "[美 쿠바 공습] 쿠바 진출 광산업체 주가 급등…트럼프 일가도 관심", "u": "https://www.newsis.com/view/NISX20270101_0003932055", "f": "nsis_e"}
+{"t": "04:00", "m": "코인리더스", "h": "이란 공격설·관세에 美국채금리 급등…27년만 연말 최고치 전망", "u": "https://www.coinreaders.com/282360", "f": "coinr"}
+{"t": "04:10", "m": "블록미디어", "h": "미 국채금리 11일째 상승…비트코인 내년 1월 시험대", "u": "https://www.blockmedia.co.kr/archives/1185769?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:12", "m": "블록미디어", "h": "WSJ “비트코인, 모든 시험에서 낙제…남은 건 투기뿐”", "u": "https://www.blockmedia.co.kr/archives/1185776?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:15", "m": "블록미디어", "h": "리피오, 해킹 여파 내부 및 클라우드 시스템까지 노출… 고객 정보 유출 여부는 ‘신중’", "u": "https://www.blockmedia.co.kr/archives/1185789?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:17", "m": "블록미디어", "h": "머스크 “클로드 무단 학습 보도는 거짓”…그록5 공개", "u": "https://www.blockmedia.co.kr/archives/1185805?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:18", "m": "연합뉴스", "h": "잇단 드론 출몰에…美, 핵시설에 드론 방어용 레이저 도입 추진", "u": "https://www.yna.co.kr/view/AKR20270101006100071", "f": "yna_int"}
+{"t": "04:20", "m": "블록미디어", "h": "월가 토큰화 확산…디지털자산 중심지 뉴욕 재부상", "u": "https://www.blockmedia.co.kr/archives/1185816?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:21", "m": "블록미디어", "h": "미국, 이란 연계 4억7500만달러 압류…테러 피해자 보상", "u": "https://www.blockmedia.co.kr/archives/1185824?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:22", "m": "블록미디어", "h": "트럼프, 정제구리 15% 관세…구리 선물 18% 폭등", "u": "https://www.blockmedia.co.kr/archives/1185818?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:30", "m": "연합뉴스", "h": "2027년서 2026년으로 '시간여행'…새해 두번 맞는 항공기 37편", "u": "https://www.yna.co.kr/view/AKR20270101006500071", "f": "yna_int"}
+{"t": "04:30", "m": "매일경제", "h": "“돈 아끼려고 마트 갔더니 입장료 내라?” … 전 세계 홀린 변호사의 장사법", "u": "https://www.mk.co.kr/news/stock/12246977", "f": "mk_stk"}
+{"t": "04:38", "m": "블록미디어", "h": "앤트로픽, 상장 28일 만에 37%↑…미 대형 IPO 최고 기록", "u": "https://www.blockmedia.co.kr/archives/1185828?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "04:44", "m": "연합뉴스", "h": "'해리 포터' 틀었다가 살해 협박까지…\"성전환자 실망시켜 죄송\"", "u": "https://www.yna.co.kr/view/AKR20270101007100075", "f": "yna_int"}
+{"t": "04:44", "m": "코인리더스", "h": "코인베이스, 미국 주식 무기한 선물에 만기일 도입 신청", "u": "https://www.coinreaders.com/282361", "f": "coinr"}
+{"t": "04:47", "m": "매일경제", "h": "“일단 시작해” 하더니 문화청 하나 옮기고 끝 … 일본 부처 지방 이전의 교훈", "u": "https://www.mk.co.kr/news/world/12246972", "f": "mk_int"}
+{"t": "04:49", "m": "연합뉴스", "h": "쿠바 이어 이란…힘으로 양보 얻겠단 트럼프 전략 효과 있나", "u": "https://www.yna.co.kr/view/AKR20270101007200071", "f": "yna_int"}
+{"t": "05:00", "m": "연합뉴스", "h": "세계 부자 1위 머스크…이재용 95위·조정호 343위", "u": "https://www.yna.co.kr/view/AKR20261231132600009", "f": "yna_mkt"}
+{"t": "05:00", "m": "전자신문", "h": "[신년사] 李, “민생 역전” 선언…“양극화 완화에 모든 역량 투입”", "u": "https://www.etnews.com/20261231000135", "f": "etnews"}
+{"t": "05:04", "m": "연합뉴스", "h": "이스라엘 공항 검문소 돌파 시도…보안요원 총격에 운전자 부상", "u": "https://www.yna.co.kr/view/AKR20270101007400099", "f": "yna_int"}
+{"t": "05:09", "m": "블록미디어", "h": "2027 디지털자산 업계 5대 과제…실생활 활용·양자 보안 강화", "u": "https://www.blockmedia.co.kr/archives/1185830?utm_source=general&utm_medium=rss", "f": "block"}
+{"t": "05:13", "m": "코인리더스", "h": "시버트, 스트래티지 내년 3Q까지 104만 BTC 보유 전망", "u": "https://www.coinreaders.com/282362", "f": "coinr"}
+{"t": "05:20", "m": "매일경제", "h": "불륜으로 떠들썩했지만 “사랑해요 젠슨” … 대만인들이 그를 감쌀 수 밖에 없는 이유", "u": "https://www.mk.co.kr/news/stock/12246976", "f": "mk_stk"}
+{"t": "05:22", "m": "블록미디어", "h": "미 FCC, 스페이스X 이어 스타클라우드 우주 데이터센터 승인", "u": "https://www.blockmedia.co.kr/archives/1185835?utm_source=general&utm_medium=rss", "f": "block"}
