@@ -474,7 +474,21 @@ header .lnk,header .status{color:var(--hd-mu)}
 .spop .x{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:18px;line-height:1;cursor:pointer}
 @media (hover:hover){ .spop .x:hover{background:var(--soft);color:var(--fg)} }
 .spop .qchart{margin-bottom:10px}
-#spc{display:block;width:100%;height:min(430px,52vh);touch-action:none;cursor:crosshair}
+#spc{display:block;width:100%;height:min(430px,52vh);touch-action:none;cursor:crosshair;user-select:none}
+#spc.zoomed{cursor:grab} #spc.drag{cursor:grabbing}
+.spbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:12.5px;margin:0 0 8px}
+.spbar .lg{display:inline-flex;align-items:center;gap:5px;color:var(--fg)}
+.spbar .lg i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-left:6px}
+.spbar .lg i:first-child{margin-left:0}
+.spbar .zm{display:inline-flex;gap:4px;margin-left:auto}
+.spbar .zm button{font:inherit;font-size:12.5px;font-weight:700;min-width:30px;height:28px;padding:0 9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+@media (hover:hover){ .spbar .zm button:hover{background:var(--soft);border-color:var(--hoverline)} }
+.spbar .zm button:disabled{opacity:.4;cursor:default}
+.spbar .zl{color:var(--muted);font-variant-numeric:tabular-nums;min-width:150px}
+.spbar label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.spop .runs > span{cursor:pointer}
+@media (hover:hover){ .spop .runs > span:hover{border-color:var(--hoverline)} }
+@media (max-width:600px){ .spbar .zm{margin-left:0} .spbar .zl{min-width:0;width:100%;order:9} }
 .spop .rh{font-size:13px;font-weight:700;margin:2px 0 6px}
 .spop .rh span{font-weight:500;color:var(--muted);font-size:12px;margin-left:4px}
 .spop .runs{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-variant-numeric:tabular-nums}
@@ -1033,9 +1047,18 @@ header .lnk,header .status{color:var(--hd-mu)}
       <div><h3 id="sptitle"></h3><div class="sub" id="spsub"></div></div>
       <button class="x" id="spx" type="button" aria-label="닫기">×</button>
     </div>
+    <div class="spbar">
+      <span class="lg"><i style="background:var(--dn)"></i>보유 구간<i style="background:var(--muted)"></i>미보유<span class="ii" tabindex="0" id="sptip" data-tip=""></span></span>
+      <span class="zm" role="group" aria-label="차트 구간">
+        <button type="button" id="spzo" title="축소 (더 긴 구간)" aria-label="축소">−</button><button type="button" id="spzi" title="확대 (더 짧은 구간)" aria-label="확대">+</button><button type="button" id="spzc" title="누른 기간 주변으로 확대">누른 기간</button><button type="button" id="spzr" title="전체 구간">전체</button>
+      </span>
+      <span class="zl" id="spzl"></span>
+      <label><input type="checkbox" id="spfull"> 끝까지 보기</label>
+      <label><input type="checkbox" id="splog"> 로그 축</label>
+    </div>
     <div class="qchart">
       <div class="qi" id="spinfo"></div>
-      <canvas id="spc" aria-label="종목 주가와 편입 구간 차트"></canvas>
+      <canvas id="spc" aria-label="종목 주가와 편입 구간 차트 — 휠·두 손가락으로 확대 축소, 끌어서 이동, 두 번 누르면 전체"></canvas>
     </div>
     <div class="rh" id="sprh"></div>
     <div class="runs" id="spruns"></div>
@@ -2823,42 +2846,82 @@ header .lnk,header .status{color:var(--hd-mu)}
   });
   $("qc").addEventListener("mouseleave", function(){ HOV = -1; draw(); });
 
-  // ---------- 리밸런싱 내역 종목 → 주가 팝업 (백테스트 시작 ~ 그 기간 끝, 편입 구간 음영) ----------
+  // ---------- 리밸런싱 내역 종목 → 주가 팝업 (백테스트 시작 ~ 그 기간 끝, 편입 구간 음영 · 확대/축소) ----------
   var SP = null, SPH = -1;
   $("qlog").addEventListener("click", function(e){
     var h = e.target.closest && e.target.closest(".hp[data-s]"); if (!h || !LAST) return;
     var L = LAST.logs[+h.getAttribute("data-li")], en = L && L.ent[+h.getAttribute("data-ei")]; if (!en) return;
     spOpen(LAST, L, en);
   });
+  function spEnd(){ return SP.e.out !== undefined ? SP.e.out : SP.L.end; }       // 누른 기간 끝날
+  function spN(){ return (SP.full ? SP.R.t1 : spEnd()) - SP.R.t0 + 1; }           // 차트 날 수
   function spOpen(R, L, en){
     var s = +en.s, K = R.K || 1, cur = L.at;
-    SP = { R: R, L: L, e: en, s: s, K: K, full: false, log: false, tr: L.tr || 0, segs: [] };
+    SP = { R: R, L: L, e: en, s: s, K: K, full: false, log: false, tr: L.tr || 0, segs: [], vw: null };
     R.logs.forEach(function(L2){ L2.ent.forEach(function(e2){ if (+e2.s === s) SP.segs.push([L2.at, e2.out !== undefined ? e2.out : L2.end]); }); });
-    var st = ST[s], end = en.out !== undefined ? en.out : L.end;
+    var st = ST[s], end = spEnd();
     $("sptitle").innerHTML = esc(st.n) + "<small>" + esc(st.c) + (st.s ? " · " + esc(st.s) : "") + "</small>";
     $("spsub").innerHTML = "누른 기간 " + ymd(D[cur]) + " ~ " + ymd(D[end]) + (L.open && en.out === undefined ? " (보유 중)" : en.why ? " (" + esc(en.why) + ")" : "") + " · 이 기간 수익률 " + cpc(en.r, 1) +
       (K > 1 ? " · 묶음 " + SP.tr + "/" + K : "");
+    $("sptip").setAttribute("data-tip", "파란 음영과 굵은 파란 선이 이 종목을 포트폴리오에 담고 있던 구간입니다 (매수일 종가 다음 날부터 매도일까지)." +
+      (K > 1 ? "\n자금을 " + K + "묶음으로 나눠 교체일을 엇갈리게 하므로, 음영이 짙을수록 그날 이 종목을 가진 묶음이 많다는 뜻입니다." : "") +
+      "\n점선 두 개와 점 = 누른 기간의 시작(채운 점: 매수한 날)·끝(빈 점: 다음 교체일이나 매도일).\n오른쪽 끝은 누른 기간이 끝난 날입니다. '끝까지 보기'를 켜면 그 뒤도 봅니다." +
+      "\n\n확대·축소: 마우스 휠(휴대폰은 두 손가락) 또는 − · + 버튼. 확대한 뒤에는 끌어서 옆으로 옮깁니다. 두 번 누르면 전체로 돌아갑니다.\n아래 편입 구간을 누르면 그 구간으로 확대합니다.");
+    $("sptip").textContent = "i";
+    $("spfull").checked = false; $("splog").checked = false;
     SPH = -1; $("spop").classList.add("on"); document.body.style.overflow = "hidden";
     spDraw(); $("spx").focus();
   }
   function spClose(){ SP = null; $("spop").classList.remove("on"); document.body.style.overflow = ""; }
   $("spx").addEventListener("click", spClose);
   $("spop").addEventListener("click", function(e){ if (e.target === this) spClose(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && SP) spClose(); });
+  document.addEventListener("keydown", function(e){
+    if (!SP) return;
+    if (e.key === "Escape") spClose();
+    else if ((e.key === "+" || e.key === "=") && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) spZoomBy(0.6);
+    else if ((e.key === "-" || e.key === "_") && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) spZoomBy(1 / 0.6);
+  });
+  // ---- 보이는 구간 (날 인덱스 0..n-1, 소수 허용) ----
+  var SP_MIN = 15;                                        // 가장 좁게: 15거래일
+  function spView(){ var n = spN(); if (!SP.vw) return [0, n - 1]; return [Math.max(0, SP.vw[0]), Math.min(n - 1, SP.vw[1])]; }
+  function spSetView(a, b){
+    var n = spN(), mx = n - 1, sp = b - a;
+    if (sp >= mx || mx <= SP_MIN) { SP.vw = null; spDraw(); return; }
+    if (sp < SP_MIN) { var c = (a + b) / 2; a = c - SP_MIN / 2; b = c + SP_MIN / 2; sp = SP_MIN; }
+    if (a < 0) { a = 0; b = sp; } if (b > mx) { b = mx; a = mx - sp; }
+    SP.vw = [a, b]; spDraw();
+  }
+  function spZoomBy(f, c){ var v = spView(); if (c === undefined) c = (v[0] + v[1]) / 2; spSetView(c - (c - v[0]) * f, c + (v[1] - c) * f); }
+  function spZoomTo(b0, e0){                             // 날 인덱스 구간(절대 t)을 여유를 두고 보이게
+    var t0 = SP.R.t0, a = b0 - t0, b = e0 - t0, pad = Math.max(15, (b - a) * 0.6); spSetView(a - pad, b + pad);
+  }
+  $("spzi").addEventListener("click", function(){ spZoomBy(0.6); });
+  $("spzo").addEventListener("click", function(){ spZoomBy(1 / 0.6); });
+  $("spzr").addEventListener("click", function(){ if (SP) { SP.vw = null; spDraw(); } });
+  $("spzc").addEventListener("click", function(){ if (!SP) return; var b = SP.L.at, e = spEnd(), pad = Math.max(60, e - b); spSetView(b - SP.R.t0 - pad, e - SP.R.t0 + pad); });
+  $("spfull").addEventListener("change", function(){ if (!SP) return; SP.full = this.checked; SPH = -1; if (SP.vw) spSetView(SP.vw[0], SP.vw[1]); else spDraw(); });
+  $("splog").addEventListener("change", function(){ if (!SP) return; SP.log = this.checked; spDraw(); });
+  $("spruns").addEventListener("click", function(e){ var c = e.target.closest && e.target.closest("span[data-b]"); if (c && SP) spZoomTo(+c.getAttribute("data-b"), +c.getAttribute("data-e")); });
   function spDraw(){
     if (!SP) return;
     var R = SP.R, s = SP.s, K = SP.K, t0 = R.t0, en = SP.e, L0 = SP.L;
-    var cEnd = en.out !== undefined ? en.out : L0.end, tEnd = SP.full ? R.t1 : cEnd, n = tEnd - t0 + 1;
+    var cEnd = spEnd(), tEnd = SP.full ? R.t1 : cEnd, n = tEnd - t0 + 1;
     var cnt = [], i, t; for (i = 0; i < n; i++) cnt.push(0);   // cnt[i] = t0+i 날 수익을 가진 묶음 수 (매수일 종가 다음 날부터 매도일까지)
     SP.segs.forEach(function(g){ for (t = Math.max(g[0] + 1, t0); t <= Math.min(g[1], tEnd); t++) cnt[t - t0]++; });
     var cv = $("spc"), dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-    var Lm = 8, Rr = 84, T = 10, B = 20, Hh = H - T - B;
+    var Lm = 8, Rr = 84, T = 10, B = 20, Hh = H - T - B, PW = W - Lm - Rr;
+    var v = spView(), v0 = v[0], v1 = v[1], vs = Math.max(1e-9, v1 - v0);
+    SP.geo = { v0: v0, v1: v1, Lm: Lm, PW: PW, n: n };
+    cv.classList.toggle("zoomed", !!SP.vw);
     var cH = css("--dn"), cN = css("--muted"), grid = css("--grid") || css("--line"), mu = css("--muted"), card = css("--card") || "#fff";
-    var x = function(j){ return Lm + (W - Lm - Rr) * j / Math.max(1, n - 1); };
+    var x = function(j){ return Lm + PW * (j - v0) / vs; };
+    var j0 = Math.max(0, Math.floor(v0) - 1), j1 = Math.min(n - 1, Math.ceil(v1) + 1);
     var pv = []; for (i = 0; i < n; i++) pv.push(P[s][t0 + i] > 0 ? P[s][t0 + i] : NaN);
-    var fin = pv.filter(isFinite); if (!fin.length) return;
+    var fin = []; for (i = Math.max(0, Math.floor(v0)); i <= Math.min(n - 1, Math.ceil(v1)); i++) if (isFinite(pv[i])) fin.push(pv[i]);   // 세로축 = 보이는 구간 기준
+    if (!fin.length) fin = pv.filter(isFinite);
+    if (!fin.length) return;
     var tf = SP.log ? Math.log : function(v){ return v; };
     var a = tf(Math.min.apply(null, fin)), b = tf(Math.max.apply(null, fin)); if (a === b) { a -= 0.01; b += 0.01; }
     var pad = (b - a) * 0.07; a -= pad; b += pad; if (!SP.log && a < 0) a = 0;
@@ -2873,10 +2936,22 @@ header .lnk,header .status{color:var(--hd-mu)}
       g.strokeStyle = grid; g.lineWidth = 1; g.beginPath(); g.moveTo(Lm, yy); g.lineTo(W - Rr, yy); g.stroke();
       g.fillStyle = mu; g.fillText(px(vv), W - Rr + 6, yy);
     });
+    // 날짜 눈금: 연도 경계, 좁게 보면 월 경계도 (글자가 겹치면 건너뜀)
+    g.textBaseline = "top";
+    var monthly = vs < 320, lastLbl = -1e9, shortY = PW < 420 && !monthly;
+    for (i = Math.max(1, j0); i <= j1; i++) {
+      var yA = Math.floor(D[t0 + i] / 10000), yB = Math.floor(D[t0 + i - 1] / 10000), mA = Math.floor(D[t0 + i] / 100) % 100, mB = Math.floor(D[t0 + i - 1] / 100) % 100;
+      var isY = yA !== yB, isM = mA !== mB; if (!isY && !(monthly && isM)) continue;
+      var X = x(i); if (X < Lm || X > W - Rr) continue;
+      g.strokeStyle = grid; g.lineWidth = 1; g.beginPath(); g.moveTo(X, T); g.lineTo(X, T + Hh); g.stroke();
+      var lbl = isY ? (shortY ? "'" + String(yA).slice(2) : String(yA)) : mA + "월", lw = g.measureText(lbl).width + 6;
+      if (X + 3 - lastLbl >= lw && X + 3 + lw - 6 <= W - Rr + 4) { g.fillStyle = isY ? css("--fg") || mu : mu; g.fillText(lbl, X + 3, H - 15); lastLbl = X + 3; }
+    }
+    g.save(); g.beginPath(); g.rect(Lm, T - 6, PW, Hh + 12); g.clip();
     // 편입 구간 음영 — 가진 묶음이 많을수록 짙게
     g.fillStyle = cH;
-    for (i = 1; i < n; i++) {
-      if (!cnt[i]) continue; var j = i; while (j + 1 < n && cnt[j + 1] === cnt[i]) j++;
+    for (i = Math.max(1, j0); i <= j1; i++) {
+      if (!cnt[i]) continue; var j = i; while (j + 1 <= j1 && cnt[j + 1] === cnt[i]) j++;
       g.globalAlpha = 0.07 + 0.2 * cnt[i] / K; g.fillRect(x(i - 1), T, x(j) - x(i - 1), Hh); i = j;
     }
     g.globalAlpha = 1;
@@ -2885,51 +2960,75 @@ header .lnk,header .status{color:var(--hd-mu)}
     g.strokeStyle = cH; g.lineWidth = 1; g.setLineDash([3, 3]);
     [ia, ib].forEach(function(q){ if (q < 0 || q >= n) return; g.beginPath(); g.moveTo(x(q), T); g.lineTo(x(q), T + Hh); g.stroke(); });
     g.setLineDash([]);
-    // 연도 경계
-    g.textBaseline = "top";
-    var lastLbl = -1e9, shortY = W - Lm - Rr < 420, yw = g.measureText(shortY ? "'26" : "2026").width + 6;   // 좁은 화면: '26 처럼 줄이고, 그래도 겹치면 건너뜀
-    for (i = 1; i < n; i++) if (Math.floor(D[t0 + i] / 10000) !== Math.floor(D[t0 + i - 1] / 10000)) {
-      g.strokeStyle = grid; g.beginPath(); g.moveTo(x(i), T); g.lineTo(x(i), T + Hh); g.stroke();
-      var yl = String(Math.floor(D[t0 + i] / 10000)), lx = x(i) + 3;
-      if (lx - lastLbl >= yw && lx + yw - 6 <= W - Rr + 4) { g.fillStyle = mu; g.fillText(shortY ? "'" + yl.slice(2) : yl, lx, H - 15); lastLbl = lx; }
-    }
     // 주가 선: 보유 구간은 파랑 굵게, 나머지는 회색
-    var seg = function(held){ g.strokeStyle = held ? cH : cN; g.lineWidth = held ? 2.2 : 1.3; g.beginPath(); var on = false;
-      for (var q = 1; q < n; q++) { var hq = cnt[q] > 0; if (hq !== held || !isFinite(pv[q]) || !isFinite(pv[q - 1])) { on = false; continue; }
+    var seg = function(held){ g.strokeStyle = held ? cH : cN; g.lineWidth = held ? 2.2 : 1.3; g.lineJoin = "round"; g.beginPath(); var on = false;
+      for (var q = Math.max(1, j0); q <= j1; q++) { var hq = cnt[q] > 0; if (hq !== held || !isFinite(pv[q]) || !isFinite(pv[q - 1])) { on = false; continue; }
         if (!on) { g.moveTo(x(q - 1), y(pv[q - 1])); on = true; } g.lineTo(x(q), y(pv[q])); }
       g.stroke(); };
     seg(false); seg(true);
     var dot = function(q, fill){ if (q < 0 || q >= n || !isFinite(pv[q])) return; g.beginPath(); g.arc(x(q), y(pv[q]), 4.5, 0, 7); g.fillStyle = fill ? cH : card; g.fill(); g.lineWidth = 2; g.strokeStyle = cH; g.stroke(); };
     dot(ia, true); dot(ib, false);
     // 십자선
-    var hv = SPH >= 0 && SPH < n ? SPH : -1;
+    var hv = SPH >= Math.floor(v0) && SPH <= Math.ceil(v1) && SPH < n ? SPH : -1;
     if (hv >= 0) { g.strokeStyle = mu; g.setLineDash([2, 3]); g.beginPath(); g.moveTo(x(hv), T); g.lineTo(x(hv), T + Hh); g.stroke(); g.setLineDash([]);
       if (isFinite(pv[hv])) { g.fillStyle = cnt[hv] ? cH : cN; g.beginPath(); g.arc(x(hv), y(pv[hv]), 3.5, 0, 7); g.fill(); } }
-    var q0 = hv >= 0 ? hv : n - 1, f0 = 0; while (f0 < n && !isFinite(pv[f0])) f0++;
-    $("spinfo").innerHTML = "<span><b>" + ymd(D[t0 + q0]) + "</b></span><span>종가 " + (isFinite(pv[q0]) ? px(pv[q0]) : "-") + ' <span style="color:var(--muted)">차트 시작 대비</span> ' + cpc(pv[q0] / pv[f0] - 1, 0) + "</span>" +
-      "<span>" + (cnt[q0] ? '<b style="color:' + cH + '">보유</b>' + (K > 1 ? ' <span style="color:var(--muted)">' + cnt[q0] + "/" + K + "묶음</span>" : "") : '<span style="color:var(--muted)">미보유</span>') + "</span>" +
-      '<span><i style="background:' + cH + '"></i>보유 구간 <i style="background:' + cN + ';margin-left:8px"></i>미보유' +
-      '<span class="ii" tabindex="0" data-tip="파란 음영과 굵은 파란 선이 이 종목을 포트폴리오에 담고 있던 구간입니다 (매수일 종가 다음 날부터 매도일까지).' +
-      (K > 1 ? "\n자금을 " + K + "묶음으로 나눠 교체일을 엇갈리게 하므로, 음영이 짙을수록 그날 이 종목을 가진 묶음이 많다는 뜻입니다." : "") +
-      '\n점선 두 개와 점 = 누른 기간의 시작(채운 점: 매수한 날)·끝(빈 점: 다음 교체일이나 매도일).\n오른쪽 끝은 누른 기간이 끝난 날입니다. \'끝까지 보기\'를 켜면 그 뒤도 봅니다.">i</span></span>' +
-      '<label class="r" style="margin-left:auto"><input type="checkbox" id="spfull"' + (SP.full ? " checked" : "") + '> 끝까지 보기</label>' +
-      '<label class="r" style="margin-left:10px"><input type="checkbox" id="splog"' + (SP.log ? " checked" : "") + "> 로그 축</label>";
-    $("spfull").addEventListener("change", function(){ SP.full = this.checked; SPH = -1; spDraw(); });
-    $("splog").addEventListener("change", function(){ SP.log = this.checked; spDraw(); });
-    // 편입 구간 목록 (묶음 합친 연속 구간)
+    g.restore();
+    var q0 = hv >= 0 ? hv : Math.min(n - 1, Math.floor(v1)), f0 = Math.max(0, Math.ceil(v0)); while (f0 < n && !isFinite(pv[f0])) f0++;
+    $("spinfo").innerHTML = "<span><b>" + ymd(D[t0 + q0]) + "</b></span><span>종가 " + (isFinite(pv[q0]) ? px(pv[q0]) : "-") + ' <span style="color:var(--muted)">' + (SP.vw ? "보는 구간 시작 대비" : "차트 시작 대비") + "</span> " + cpc(pv[q0] / pv[f0] - 1, 0) + "</span>" +
+      "<span>" + (cnt[q0] ? '<b style="color:' + cH + '">보유</b>' + (K > 1 ? ' <span style="color:var(--muted)">' + cnt[q0] + "/" + K + "묶음</span>" : "") : '<span style="color:var(--muted)">미보유</span>') + "</span>";
+    var a0 = Math.max(0, Math.ceil(v0)), b0 = Math.min(n - 1, Math.floor(v1));
+    $("spzl").textContent = SP.vw ? "보는 구간 " + ymd(D[t0 + a0]).slice(2) + " ~ " + ymd(D[t0 + b0]).slice(2) + " · " + (b0 - a0) + "거래일" : "전체 " + ymd(D[t0]).slice(2) + " ~ " + ymd(D[tEnd]).slice(2);
+    $("spzo").disabled = !SP.vw; $("spzr").disabled = !SP.vw; $("spzi").disabled = vs <= SP_MIN + 0.5;
+    // 편입 구간 목록 (묶음 합친 연속 구간) — 누르면 그 구간으로 확대
     var runs = [], held = 0;
     for (i = 1; i < n; i++) if (cnt[i]) { var j2 = i; while (j2 + 1 < n && cnt[j2 + 1]) j2++;
       var bs = t0 + i - 1, es = t0 + j2; runs.push({ b: bs, e: es, d: j2 - i + 1, r: P[s][es] / P[s][bs] - 1, cur: L0.at >= bs && L0.at < es,
         more: es === tEnd && !SP.full && SP.segs.some(function(q){ return q[0] < tEnd + 1 && tEnd + 1 <= q[1]; }) });
       held += j2 - i + 1; i = j2; }
-    $("sprh").innerHTML = "편입 구간 " + runs.length + "회<span>보유 " + held + "거래일 · 차트 기간의 " + Math.round(held / Math.max(1, n - 1) * 100) + "% · 묶음 합친 연속 구간 · 수익률은 주가 기준</span>";
-    $("spruns").innerHTML = runs.map(function(u){ return '<span' + (u.cur ? ' class="cur"' : "") + ">" + ymd(D[u.b]).slice(2) + " ~ " + ymd(D[u.e]).slice(2) + " · " + u.d + "일 · " + cpc(u.r, 1) + (u.more ? ' <span style="color:var(--muted)">이후에도 보유</span>' : "") + "</span>"; }).join("");
+    $("sprh").innerHTML = "편입 구간 " + runs.length + "회<span>보유 " + held + "거래일 · 차트 기간의 " + Math.round(held / Math.max(1, n - 1) * 100) + "% · 묶음 합친 연속 구간 · 수익률은 주가 기준 · 누르면 그 구간으로 확대</span>";
+    $("spruns").innerHTML = runs.map(function(u){ return '<span data-b="' + u.b + '" data-e="' + u.e + '"' + (u.cur ? ' class="cur"' : "") + ">" + ymd(D[u.b]).slice(2) + " ~ " + ymd(D[u.e]).slice(2) + " · " + u.d + "일 · " + cpc(u.r, 1) + (u.more ? ' <span style="color:var(--muted)">이후에도 보유</span>' : "") + "</span>"; }).join("");
   }
-  $("spc").addEventListener("pointermove", function(e){
-    if (!SP) return; var r = this.getBoundingClientRect(), R = SP.R, cEnd = SP.e.out !== undefined ? SP.e.out : SP.L.end, n = (SP.full ? R.t1 : cEnd) - R.t0 + 1;
-    SPH = Math.max(0, Math.min(n - 1, Math.round((e.clientX - r.left - 8) / (r.width - 92) * (n - 1)))); spDraw();
+  // ---- 마우스·터치: 휠 확대/축소, 끌어서 이동, 두 손가락 확대, 두 번 눌러 전체 ----
+  function spIdx(clientX){ var G = SP.geo, r = $("spc").getBoundingClientRect(); return G.v0 + (clientX - r.left - G.Lm) / G.PW * (G.v1 - G.v0); }
+  var SPP = {}, SPD = null;                              // 눌린 포인터들, 끌기 상태
+  $("spc").addEventListener("wheel", function(e){
+    if (!SP || !SP.geo) return; e.preventDefault();
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { var G = SP.geo, sh = e.deltaX / G.PW * (G.v1 - G.v0); spSetView(G.v0 + sh, G.v1 + sh); return; }
+    var dy = e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+    spZoomBy(Math.exp(Math.max(-300, Math.min(300, dy)) * 0.0022), spIdx(e.clientX));
+  }, { passive: false });
+  $("spc").addEventListener("pointerdown", function(e){
+    if (!SP || !SP.geo) return;
+    try { this.setPointerCapture(e.pointerId); } catch (err) {} SPP[e.pointerId] = e.clientX;
+    var ids = Object.keys(SPP);
+    if (ids.length === 2) { var xa = SPP[ids[0]], xb = SPP[ids[1]]; SPD = { pinch: true, d: Math.max(20, Math.abs(xa - xb)), c: spIdx((xa + xb) / 2), v: [SP.geo.v0, SP.geo.v1], moved: true }; }
+    else SPD = { x: e.clientX, v: [SP.geo.v0, SP.geo.v1], moved: false };
   });
-  $("spc").addEventListener("pointerleave", function(){ SPH = -1; spDraw(); });
+  $("spc").addEventListener("pointermove", function(e){
+    if (!SP || !SP.geo) return;
+    if (SPP[e.pointerId] !== undefined) SPP[e.pointerId] = e.clientX;
+    if (SPD && SPD.pinch) {
+      var ids = Object.keys(SPP); if (ids.length < 2) return;
+      var d = Math.max(20, Math.abs(SPP[ids[0]] - SPP[ids[1]])), f = SPD.d / d, c = SPD.c;
+      spSetView(c - (c - SPD.v[0]) * f, c + (SPD.v[1] - c) * f); return;
+    }
+    if (SPD && SPP[e.pointerId] !== undefined) {
+      var dx = e.clientX - SPD.x; if (Math.abs(dx) > 3) SPD.moved = true;
+      if (SPD.moved && SP.vw) { $("spc").classList.add("drag"); var sh = -dx / SP.geo.PW * (SPD.v[1] - SPD.v[0]); spSetView(SPD.v[0] + sh, SPD.v[1] + sh); return; }
+    }
+    var G = SP.geo; SPH = Math.max(0, Math.min(G.n - 1, Math.round(spIdx(e.clientX)))); spDraw();
+  });
+  function spUp(e){
+    if (SPP[e.pointerId] === undefined) return;
+    delete SPP[e.pointerId]; $("spc").classList.remove("drag");
+    if (SPD && !SPD.moved && SP && SP.geo) { SPH = Math.max(0, Math.min(SP.geo.n - 1, Math.round(spIdx(e.clientX)))); spDraw(); }
+    var ids = Object.keys(SPP);
+    SPD = ids.length === 1 && SP && SP.geo ? { x: SPP[ids[0]], v: [SP.geo.v0, SP.geo.v1], moved: true } : null;
+  }
+  $("spc").addEventListener("pointerup", spUp);
+  $("spc").addEventListener("pointercancel", spUp);
+  $("spc").addEventListener("pointerleave", function(e){ if (e.pointerType === "mouse" && !SPD) { SPH = -1; spDraw(); } });
+  $("spc").addEventListener("dblclick", function(){ if (SP) { SP.vw = null; spDraw(); } });
   window.addEventListener("resize", function(){ draw(); spDraw(); });
   if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", function(){ draw(); spDraw(); }); }
 })();
